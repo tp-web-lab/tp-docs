@@ -1,0 +1,16 @@
+Read [id="term",role="note",lang="fr",data-kind="term"]#the *term*#.
+
+[example,figure-layout="1:2:blocks;figure.id=plot;figure.class=wide;caption.class=description"]
+====
+image::/logo-tp.svg["Boat"]
+
+A *boat*.
+
+Second paragraph.
+
+Legend with _details_.
+====
+
+[list-label="@1.",list-item-markup="1=%2AA%2A; 2=_B_"]
+. First
+. Second

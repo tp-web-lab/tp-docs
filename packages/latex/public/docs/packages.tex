@@ -1,0 +1,202 @@
+\usepackage{tabularray,hyperref}
+
+\section*{Packages and limits}
+Package declarations select supported adaptations; they do not install or execute arbitrary TeX packages. The underlying LaTeX.js version is 0.12.6.
+\subsection*{LaTeX.js packages}
+These packages are supplied by LaTeX.js or recognised by its core. Recognition does not mean complete implementation of the corresponding TeX package. Names are sorted alphabetically. TP adapts image rendering for graphicx to the browser.
+
+\begin{tblr}{width=\linewidth,colspec={Q[l,wd=9em] X[l] X[l]}, hlines, vlines, row{1}={font=\bfseries}}
+Package & Description & Limits \\
+\mbox{\texttt{calc}} & Length calculations provided by the LaTeX.js core. & Only the arithmetic supported by the core length parser; not the complete TeX package. \\
+\mbox{\texttt{color}} & Legacy LaTeX.js colour package. & Upstream implementation is incomplete; prefer the TP xcolor adaptation for text colours. \\
+\mbox{\texttt{comment}} & Comment support provided by the LaTeX.js core. & Only the core comment syntax; no general conditional-processing package. \\
+\mbox{\texttt{echo}} & LaTeX.js parser-testing commands. & Internal diagnostic package, not a document-authoring feature. \\
+\mbox{\texttt{gensymb}} & Text symbols such as degree, Celsius, ohm and micro. & Small predefined Unicode symbol set; package options are not implemented. \\
+\mbox{\texttt{graphics}} & Legacy alias of the LaTeX.js graphics implementation. & Prefer graphicx; transformations and the full legacy bounding-box syntax are not implemented. \\
+\mbox{\texttt{graphicx}} & Image inclusion, dimensions, proportions, scaling, rotation, clipping and an image directory. & One graphicspath directory; CSS transforms and clipping preserve the layout box; no PDF-page selection. \\
+\mbox{\texttt{hyperref}} & Hyperlinks and URL text; TP also supports named targets with hypertarget. & Web links only; no PDF metadata, bookmarks or complete hyperref option set. \\
+\mbox{\texttt{keyval}} & Key-value parsing provided by the LaTeX.js core. & Supports the parser argument grammar, not arbitrary TeX key-definition machinery. \\
+\mbox{\texttt{latexsym}} & Legacy symbol commands mapped to Unicode. & Limited symbol set; mathematical rendering remains governed by MathJax. \\
+\mbox{\texttt{multicol}} & Multicolumn web content. & CSS columns rather than printed-page balancing; not the full TeX layout algorithm. \\
+\mbox{\texttt{pict2e}} & Picture drawing features provided by the LaTeX.js core. & Only the core picture implementation; not a general TeX graphics backend. \\
+\mbox{\texttt{picture}} & Picture environment provided by the LaTeX.js core. & Limited browser drawing implementation; no printed-page rendering engine. \\
+\mbox{\texttt{pspicture}} & Declaration recognised by the LaTeX.js core. & Does not load PSTricks or a PostScript engine; recognition does not imply full pspicture support. \\
+\mbox{\texttt{stix}} & A small set of supplementary symbol definitions. & Does not install the STIX font family; upstream KaTeX additions do not configure MathJax. \\
+\mbox{\texttt{textcomp}} & Additional text symbols mapped to Unicode. & Partial symbol set; glyph availability depends on the browser fonts. \\
+\mbox{\texttt{textgreek}} & Greek letters and variants in text. & Unicode text symbols, not a Greek-language or font configuration package. \\
+\end{tblr}
+
+\subsection*{Packages added or adapted by TP LaTeX}
+These declarations are handled by tp-latex. Some provide new features; others are compatibility declarations. The xcolor adaptation replaces the implementation supplied by LaTeX.js. Names are sorted alphabetically.
+
+\begin{tblr}{width=\linewidth,colspec={Q[l,wd=9em] X[l] X[l]}, hlines, vlines, row{1}={font=\bfseries}}
+Package & Description & Limits \\
+\mbox{\texttt{amsmath}} & Native equation, align, alignat, flalign, gather and multline environments, including starred forms, tags and references. & MathJax rendering; document-local counters and numberwithin for equation/section; no subequations; package options do not configure MathJax. \\
+\mbox{\texttt{amssymb}} & Compatibility declaration for mathematical symbols. & Available symbols depend on MathJax; no TeX package is loaded. \\
+\mbox{\texttt{amsthm}} & Theorems, definitions, remarks, proofs and shared or section-based counters. & Plain, definition and remark styles; no newtheoremstyle or arbitrary counter-reset hierarchy. \\
+\mbox{\texttt{array}} & Paragraph columns, repeated columns, column declarations and merged cells in tabular. & p/m/b, l/c/r, greater-than/less-than declarations, parameterised newcolumntype and multicolumn with l/c/r; no nested tables or nonempty intercolumn material. \\
+\mbox{\texttt{babel}} & French and English language selection, dates and standard captions. & Only French and English; no French punctuation spacing, active-character shortcuts or automatic hyphenation. \\
+\mbox{\texttt{booktabs}} & Publication-style horizontal rules in native tabular tables. & Top, middle, bottom and partial rules; cmidrule trimming letters are accepted without TeX-precise trimming. \\
+\mbox{\texttt{cleveref}} & Typed links to sections and theorem-like environments, including forward references. & cref/Cref, crefrange/Crefrange, custom singular/plural names and consecutive numeric ranges. \\
+\mbox{\texttt{csquotes}} & Language-aware inline and block quotations, nesting and inner quote forms. & enquote, foreignquote and displayquote; French, English, German, Spanish, Italian, Portuguese and Dutch; autostyle=true, no bibliography integration or custom quote styles. \\
+\mbox{\texttt{enumitem}} & List labels, starting values, continuation, nested lists and spacing. & Supported options only; document-wide defaults, no cloned environments, series or arbitrary label calculations. \\
+\mbox{\texttt{fontenc}} & Font encoding compatibility declaration. & Ignored for Unicode HTML; no font encoding conversion. \\
+\mbox{\texttt{geometry}} & Print page-layout compatibility declaration. & Accepted without applying print margins or injecting CSS. \\
+\mbox{\texttt{imakeidx}} & Multiple alphabetical indexes, three-level entries, sorting keys and see/see also links. & Links to occurrences instead of page numbers; plain text terms; no external engines, page ranges, print layout or indexsetup. \\
+\mbox{\texttt{inputenc}} & UTF-8 compatibility declaration; input is already Unicode. & Accepted without conversion or package loading; only utf8 or no option is supported. \\
+\mbox{\texttt{listings}} & Literal code blocks and inline code with optional syntax highlighting. & lstlisting, lstinline, lstset, named styles, line selection and asynchronous lstinputlisting; no TeX escapes or custom language definitions. \\
+\mbox{\texttt{lmodern}} & Latin Modern font-package compatibility declaration. & Accepted without changing web fonts. \\
+\mbox{\texttt{mathtools}} & Compatibility declaration for formulas using the supported AMS and MathJax subset. & No general mathtools implementation or package-option emulation. \\
+\mbox{\texttt{microtype}} & Print typography compatibility declaration. & No protrusion, font expansion or PDF typography emulation. \\
+\mbox{\texttt{multimedia}} & Browser video and audio players from movie and sound commands. & Supported options only; no PDF-specific playback or external viewer integration. \\
+\mbox{\texttt{siunitx}} & Numbers, quantities, common units, ranges, lists and decimal conventions. & Common units and prefixes, decimal/exponent input and rounding to places; no uncertainties, S columns or complete SI grammar. \\
+\mbox{\texttt{tabularray}} & Semantic tables with alignment, widths, multiline cells, merges and rules. & Q and flexible X columns, width, numeric row/column/cell selectors; no longtblr, pagination, arbitrary selectors or nested tables. \\
+\mbox{\texttt{tabularx}} & X columns share the space remaining in an explicitly sized table. & Browser table layout; supported array column syntax, no TeX iterative measuring algorithm. \\
+\mbox{\texttt{tikz}} & Extraction of tikzpicture drawings for the experimental TikZJax renderer. & Requires its browser runtime; library and font availability are limited, and compilation is asynchronous. \\
+\mbox{\texttt{ulem}} & Strikethrough text through sout; normalem declaration accepted. & No full ulem emphasis and decoration system. \\
+\mbox{\texttt{xcolor}} & Text colours and named colours using HTML, rgb and RGB models. & TP subset only; no complete colour-model, mixing or colour-box implementation. \\
+\end{tblr}
+
+\subsection*{Encoding and mathematics}
+Input is already Unicode, so inputenc is unnecessary. The declaration \verb|\usepackage[utf8]{inputenc}| is accepted without error as a no-op. Declaring inputenc without options is also accepted; other encodings are rejected explicitly. Amsmath provides the native display environments described below; amssymb is a compatibility declaration. Mathematical rendering is handled by MathJax. Package options do not configure MathJax.
+The core math, displaymath, eqnarray and eqnarray* environments also work without a package declaration; see the \href{base.tex}{Mathematics example in Base}. Eqnarray shares the counter and reference handling described below.
+\subsection*{AMS display environments}
+Use equation, align, alignat, flalign, gather or multline directly, with a starred form for unnumbered output. Their bodies are passed intact to MathJax, including nested matrices, cases and locally defined mathematical commands. Equation and multline have one number; align, alignat, flalign and gather number their rows. Notag and nonumber suppress a row number. Tag and tag* override a number without advancing the automatic counter; tags use plain text without nested groups. An explicit tag also works in a starred environment.
+Labels inside numbered rows support forward and backward ref, eqref and cleveref links. Eqref adds parentheses. Equation counters are local to each rendered document; setcounter for equation resets the counter. The numberwithin command supports equation within section, resetting only at numbered sections. There is no subequations, page breaking or cross-component MathJax reference registry. Place document cross-references in prose; a formula is an independent MathJax expression.
+\wcTpLatexViewer[lite,src={examples/ams-environments.tex}]{}
+
+\subsection*{Array and tabularx}
+Tabular accepts l/c/r and paragraph columns p, m and b, whose braced width is explicit. The paragraph types use top, middle and bottom alignment. Repeated column specifications use a star, a repeat count and a braced column specification. Empty intercolumn groups are accepted. A greater-than group supplies a column prefix; a less-than group supplies a suffix. Use centering, raggedleft or raggedright for horizontal alignment, arraybackslash for compatibility, and supported font declarations such as bfseries for cell text.
+Newcolumntype defines a single-letter alias, optionally with up to nine braced parameters. Declarations apply to the rendered document. Multicolumn takes a span, an l/c/r specification with optional vertical rules, and the cell content. Its rules override the spanned columns for that row.
+Tabularx takes a total width followed by its column specification. X columns share the remaining space after fixed-width columns. This uses browser layout, not the TeX measuring algorithm. Hline, cline and basic booktabs rules are supported; exact intercolumn spacing, nonempty intercolumn material, nested tables, row-spacing options and custom TeX column machinery are not implemented. Unsupported syntax produces an error.
+\wcTpLatexViewer[lite,src={examples/array-tabularx.tex}]{}
+
+\subsection*{Csquotes}
+Enquote uses the current Babel language and alternates quotation marks for nested quotations. Its starred form selects inner quotation marks. Foreignquote takes an explicit supported Babel language and a body; nested quotations inherit that language. Displayquote produces a semantic blockquote. Text and formatting inside quotes are parsed normally. Without Babel, the default is English. The autostyle=true option is accepted; bibliography-aware quotes, active-character shortcuts, other languages, regional variants and custom styles are not implemented.
+\wcTpLatexViewer[lite,src={examples/csquotes.tex}]{}
+
+\subsection*{Babel: language scopes}
+The last declared language is the default unless main explicitly overrides it. French aliases francais and frenchb are accepted. German (german/ngerman), Spanish (spanish), Italian (italian), Portuguese (portuguese) and Dutch (dutch) are also supported. Use selectlanguage, foreignlanguage and otherlanguage to switch languages. Dates, standard captions and HTML language metadata follow the active language.
+French punctuation spacing, active-character shortcuts, font configuration and automatic language-specific hyphenation are not implemented. Unsupported languages or options produce errors.
+\wcTpLatexViewer[lite,src={examples/packages.tex}]{}
+
+\subsection*{Tabularray}
+The supported tblr subset includes Q and flexible X column specifications, a total width, numeric row and column selectors, horizontal and vertical alignment, rectangular cell merges, column widths, multiline cells, grid rules and semantic heading rows. Indexes start at one. Covered merged cells must be empty.
+\wcTpLatexViewer[lite,src={examples/tables.tex}]{}
+
+Use \verb|\SetCell[r=2,c=2]{halign=c,valign=m}| for a rectangular merge. The Q option wd accepts a fixed length. Indexed hline and vline rules support width, colour and solid, dashed or dotted borders. Use width=\verb|\linewidth| with X columns to share the remaining space after fixed-width Q columns. X columns accept positive weights: \verb|X[2,r] X[1,r]| shares the remaining space in a 2:1 ratio. The host recalculates their widths when the container changes. The TP width subset also accepts rem and fractional linewidth lengths, such as \verb|wd=0.25\linewidth|, represented as table-relative percentages in HTML. Row and column selectors accept comma-separated positive indexes. The TP-specific option \verb|layout=auto| or \verb|layout=fixed| preserves an explicit HTML table-layout choice; \verb|width=auto| preserves automatic sizing. These web-layout options are not standard tabularray options. This subset does not implement arbitrary selectors, nested tables, longtblr or pagination.
+\wcTpLatexViewer[lite,src={examples/flexible-tables.tex}]{}
+\subsection*{Colours and text decorations}
+The xcolor subset provides definecolor with HTML, rgb and RGB models, and textcolor. The ulem adaptation provides sout; normalem is accepted. Textsubscript and textsuperscript express text indices and exponents. These are adaptations, not the complete TeX packages.
+\subsection*{Listings}
+Use lstlisting for a literal code block, like a fenced Markdown block, and lstinline with a punctuation delimiter for inline code. Unnumbered blocks use native pre/code elements. With numbers=left, blocks use a read-only tp-code-editor. All blocks share the TP code styles and follow the surrounding light or dark theme unless theme=light or theme=dark is specified; a caption adds a figure and its legend.
+\wcTpLatexViewer[lite,src={examples/listings.tex}]{}
+
+The supported options are literal-tail, language, theme (light or dark, a TP extension), caption, label, breaklines (true or false), tabsize (1 to 32), numbers (left or none), firstnumber (a positive integer, default 1), firstline, lastline, and style. The JavaScript example starts at line 100. Line numbering affects the gutter only, not the copied code. A grouped caption can contain commas. Caption text is plain text. The label becomes an HTML anchor, not a numbered LaTeX listing reference. Local options override document-wide lstset defaults, which are reset for each document and are not scoped by TeX groups.
+The body is literal: comments, braces, angle brackets and LaTeX commands remain code. A line break immediately after the opening and before the closing environment is removed; indentation is preserved. The closing lstlisting command terminates the block, including when it occurs inside a programming-language string.
+Numbered blocks use the editor’s syntax highlighting. For native code, Highlight.js loads only when a language is specified. Its bundled languages are supported; unknown languages and unavailable highlighting resources leave the code readable without colouring. The library conversion API returns HTML; numbered blocks require tp-code-editor from tp-components. JavaScript, Python, HTML, C++ and C-sharp names are normalised for the highlighter.
+Unsupported options are rejected explicitly. This subset does not implement frame, basicstyle, escapeinside, mathescape, lstdefinelanguage or arbitrary TeX styles. Use lstdefinestyle for a named set of supported options. Firstline and lastline select an inclusive range of source lines; firstnumber controls the displayed gutter independently.
+\wcTpLatexViewer[lite,src={examples/listing-file.tex}]{}
+The browser component loads lstinputlisting files relative to the containing LaTeX document and reports loading errors. Files remain literal code. The synchronous library API requires their contents through listingFiles; loadLatexListingFiles provides an asynchronous helper with a caller-supplied loader.
+
+The TP option \verb|literal-tail| preserves terminal whitespace, encoded as percent escapes; \verb|-| denotes an empty tail. It restores only the trailing whitespace of a converted listing.
+\wcTpLatexViewer[lite,src={examples/literal-code.tex}]{}
+
+\subsection*{Multimedia}
+The multimedia adaptation provides movie and sound commands, rendered as browser video and audio players. The files remain external resources. Controls are shown by default; dimensions, loop, autostart, start and duration are supported subject to browser playback policies.
+\wcTpLatexViewer[lite,src={examples/media.tex}]{}
+
+Alternative media sources and subtitle tracks use the sources and tracks options on movie and sound, supplied as JSON arrays inside braces. Sources accept src, type and media; tracks accept src, kind, srclang, label and default. The title option supplies the accessible label. Preload accepts none, metadata, auto or unset (no attribute). Rich fallback content can still use wcVideo or wcAudio with wcSource and wcTrack. PDF-specific multimedia commands, external viewers and palindrome playback are not supported.
+\wcTpLatexViewer[lite,src={examples/native-media.tex}]{}
+
+\subsection*{TikZ}
+The experimental TikZ integration recognises the tikz package, usetikzlibrary declarations and tikzpicture environments. Import the package entry \texttt{@tp/tp-latex/tikz} to register its renderer. Drawings compile asynchronously through TikZJax in an isolated frame; availability of libraries and fonts depends on that runtime.
+Place local macro definitions immediately before the drawing or inside it. The integration does not implement every TikZ environment or transfer all definitions scattered through a document preamble.
+
+\subsection*{Booktabs}
+Use toprule, midrule and bottomrule for horizontal rules with distinct weights, and cmidrule for an inclusive column range. Optional rule widths and addlinespace are supported. The l/r trimming markers of cmidrule are accepted, but their exact TeX spacing is not reproduced. These commands apply to tabular; tblr has its own line options.
+\wcTpLatexViewer[lite,src={examples/booktabs.tex}]{}
+
+\subsection*{Enumitem}
+Use setlist for document-wide defaults, optionally selecting itemize, enumerate or description and a nesting level. Local environment options override the defaults. Supported options are label, start, resume, nosep, itemsep, topsep and leftmargin. Labels support arabic, alph, Alph, roman and Roman with a star as the current item counter. Resume continues the preceding list of the same type and depth. Lengths are fixed CSS-compatible lengths; automatic margins, named series and cloned environments are not implemented.
+\wcTpLatexViewer[lite,src={examples/lists.tex}]{}
+
+\subsection*{Amsthm and cleveref}
+The parser represents theorem-like environments as semantic tp-theorem elements, preserving their type, title, number, counter, identifiers and references. The tp-latex component loads tp-theorem directly; standalone parser consumers must load that component to display the generated heading and end-of-proof symbol. Presentation belongs to the component, not to parser-injected styles.
+
+Declare theorem-like environments with newtheorem, optionally sharing a counter or resetting it within section or subsection. The starred form is unnumbered. Theoremstyle supports plain, definition and remark. The proof environment has an optional title and an end-of-proof symbol. Definitions and settings are document-wide; arbitrary theorem styles and custom counter hierarchies are not implemented.
+Cref and cref generate typed links. Section labels and theorem labels can be referenced before or after their definitions. Cref capitalises the type name; crefname and Crefname customise names. Standard section, chapter, figure, table and equation reference names follow the main Babel language in French, English, German, Spanish, Italian, Portuguese and Dutch. Explicit custom names take priority; author-defined theorem titles are not translated. Multiple targets are grouped by type, deduplicated and numerically sorted. Three consecutive numbers or more become a range; two use a localized conjunction. Crefrange and crefrange accept two labels of the same type and link both endpoints. The third argument of crefname/Crefname supplies the plural; define it for irregular custom names. Conversions preserve the rendered wording and links, not dynamic counters. Ordinary ref remains available for the number alone.
+\wcTpLatexViewer[lite,src={examples/theorems.tex}]{}
+
+The following example uses German reference names. Change ngerman to spanish, italian, portuguese, dutch, french or english to compare the labels.
+\wcTpLatexViewer[lite,src={examples/cleveref-languages.tex}]{}
+
+\subsection*{Siunitx}
+Use num for numbers, unit or si for units, qty or SI for quantities, numrange and qtyrange for ranges, and numlist for semicolon-separated numbers. Sisetup sets document-wide defaults. Supported settings are locale (FR, DE, UK or US), round-mode (none or places), round-precision (0 to 20), group-digits and output-decimal-marker. Common SI units and prefixes, squared and cubed are supported. Output uses the existing mathematical renderer. Uncertainties, significant-figure rounding, automatic unit conversion and S table columns are not implemented.
+\wcTpLatexViewer[lite,src={examples/units.tex}]{}
+
+\subsection*{Graphicx options}
+Includegraphics supports width, height, keepaspectratio, scale, angle, origin, trim and clip. The TP transform option preserves ordered 2D and 3D CSS transformations; it replaces scale/angle when used. The TP attributes option carries URI-encoded JSON image attributes, including responsive sources and accessibility metadata. Origin accepts the graphicx position codes and, as a TP extension, CSS pairs such as \verb|origin={25% 75%}| or \verb|origin={left top}|.
+Ordered 2D and 3D transforms are supported, including matrix3d, perspective, rotateX/Y/Z, rotate3d, translate3d and scale3d. Arguments may use balanced calc(), min(), max(), clamp() and var() expressions. Expressions are preserved, not evaluated; custom properties must exist in the destination page or provide a fallback. This is a restricted transform grammar, not arbitrary CSS: other style properties and important declarations still require an explicit representation.
+\wcTpLatexViewer[lite,src={examples/image-origin.tex}]{}
+Graphicspath currently accepts one directory. Relative image paths use that prefix; absolute paths and URLs are left unchanged. Trim takes four nonnegative lengths in the order left, bottom, right, top and clips when clip is present. Rotation, scaling and clipping use CSS and preserve the original layout box; they do not reproduce TeX's recalculated bounding box. PDF pages and arbitrary graphics drivers are not supported.
+\wcTpLatexViewer[lite,src={examples/graphics-options.tex}]{}
+
+\subsection*{Other document classes and packages}
+Do not assume that an arbitrary package, Beamer presentation or journal class can be compiled. Use the supported article-style web document model and report unsupported syntax explicitly. Prefer the language's supported native commands when converting content from another markup language.
+
+
+\subsection*{Mixed column widths}
+\begin{lstlisting}[language=latex]
+\usepackage{tabularray}
+\begin{tblr}{width=\linewidth,colspec={Q[l,wd=120px] X[2,r] X[1,r]},hlines,vlines,row{1}={font=\bfseries}}
+Item & First share & Second share \\
+Fixed column & 20 & 10 \\
+\end{tblr}
+\end{lstlisting}
+
+\subsection*{A citation in a theorem title}
+Optional theorem titles can contain formatted text, mathematics and citations. TP LaTeX uses the light-DOM heading slot of tp-theorem. In interactive TP hosts, bibliography entries use tp-biblio, references use tp-ref and the list uses tp-listof. Hover or focus the numeric reference below to inspect its entry.
+
+\wcTpLatexViewer[lite]{
+\wcScript[type=tp/latex]|
+\usepackage{amsthm}
+\newtheorem{proposition}{Proposition}
+\begin{proposition}[Companion input, {\cite[p. 12]{guide}}]
+The conclusion follows from the cited result.
+\end{proposition}
+\begin{thebibliography}{99}
+\bibitem{guide} Alex Example. \emph{A guide to reconstruction}. 2026.
+\end{thebibliography}
+|
+}
+
+\subsection*{Indexes with imakeidx}
+Declare an index with makeindex, mark occurrences with index and render it with printindex. The name option selects separate indexes; title sets the heading and intoc includes it in the native table of contents. Exclamation marks introduce subentries (up to three levels), and an at sign separates a sort key from its displayed label. See and seealso link to an entry identified by its sort-key path in the same index.
+The links numbered 1, 2 and so on point to occurrences of each entry, not printed pages. The entire rendered document is collected before the index is produced. JavaScript sorting uses the main Babel language; no external indexing program runs. Presentation uses the shared base styles.
+\wcTpLatexViewer[lite,src={examples/indexes.tex}]{}
+Names start with an ASCII letter and contain letters, digits, underscores or hyphens. Titles and entries are plain text. TeX formatting, quoted special characters, page ranges, custom encapsulators, columns, indexsetup and external makeindex/xindy programs are outside this subset. Unsupported options and unresolved cross-references fail explicitly. See and seealso labels currently use English.
+In tp-markup-converter, native index output becomes tp-index definitions, silent tp-ref occurrences and tp-listof. Returning to LaTeX reconstructs makeindex, index and printindex. Visible reference labels and descriptive content additionally use TP commands, since imakeidx has no interactive reference equivalent. Independent reference scopes retain TP commands to avoid merging their indexes. Edit the definitions and occurrences, rather than the generated list.
+
+
+\subsection*{Research-paper preambles}
+Fontenc, lmodern, geometry and microtype declarations are accepted without adding HTML styles. PDF-only glyph mapping, trailer and metadata settings have no web effect. The common TP stylesheet controls presentation. Their options do not alter the HTML layout. These four declarations can remain active or be commented out to document a web adaptation. Unknown packages are not silently ignored; supported packages in mixed declarations remain active.
+\wcTpLatexViewer[lite,src={examples/print-packages.tex}]{}
+
+Zero-argument document macros declared with newcommand, renewcommand and providecommand are expanded in inline and AMS mathematics. Recursive expansion and parameterized document macros fail explicitly. Parameterized MathJax definitions inside a formula and local TikZ definitions remain separate. This is not a general TeX macro interpreter.
+
+\wcTpLatexViewer[lite]{
+\wcScript[type=tp/latex]|
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb E}
+\numberwithin{equation}{section}
+\section{First}
+For $x\in[0,1]$, consider
+\begin{equation}\label{mean}\E X=x\end{equation}
+\section{Second}
+\begin{equation}\E Y=0\end{equation}
+See \eqref{mean}.
+|
+}
+
+The complete Math OpenAI example in tp-examples includes a detailed adaptation notice, preserved original source and bibliography, and automated MathJax and reference checks.

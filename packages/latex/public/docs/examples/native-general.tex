@@ -1,0 +1,32 @@
+\usepackage{graphicx,hyperref,multimedia,listings,csquotes}
+\tpAttributes[id={example}]{\begin{figure}
+\begin{lstlisting}[language=python,literal-tail=-]
+print(1)
+\end{lstlisting}
+
+\caption{A \textbf{listing}.}
+
+\begin{itemize}\item Detail\end{itemize}
+\end{figure}}
+\begin{figure}
+\includegraphics[alt={Boat}]{/logo-tp.svg}
+
+\tpAttributes[tp-unwrap={0,2}]{\caption{Before \textbf{caption}.
+
+A paragraph.
+
+After \textit{caption}.
+
+}}
+\end{figure}
+\tpAttributes[id={title},tp-attributes={\%7B\%22title\%22\%3A\%22First\%5CnSecond\%22\%7D}]{\section*{Title}}
+\tpAttributes[tp-attributes={\%7B\%22title\%22\%3A\%22Line\%201\%5Cn\%5CnLine\%203\%5Cttab\%22\%7D}]{A \tpAttributes*[class={note},tp-attributes={\%7B\%22data-value\%22\%3A\%22a\%5Cr\%5Cnb\%22\%7D}]{term}.}
+\tpAttributes[cite={https://example.org/}]{\begin{displayquote}
+\tpAttributes[id={quoted},class={note}]{\subsection*{Quoted heading}}
+
+Explanation.
+\end{displayquote}}
+\begin{itemize}\item \tpAttributes[id={listed},class={note}]{\subsubsection*{Nested heading}}
+Explanation.\end{itemize}\movie[showcontrols=true,tp-attributes={\%7B\%22class\%22\%3A\%22sample\%22\%2C\%22title\%22\%3A\%22Line\%201\%5CnLine\%202\%22\%7D},preload=unset,fallback=true]{Read the \href{/docs/adaptation-assets/waterfall.mp4}{video} \textbf{transcript}.}{/docs/adaptation-assets/waterfall.mp4}\sound[showcontrols=true,preload=unset,sources={[\{"src":"/docs/adaptation-assets/melody.wav","type":"audio/wav"\}]},fallback=true]{Read the \textbf{transcript}.
+
+\begin{itemize}\item \href{/docs/adaptation-assets/melody.wav}{Download}\end{itemize}}{}

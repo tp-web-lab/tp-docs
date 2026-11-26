@@ -15,25 +15,32 @@ Follow an extension name to read its description, syntax and available examples.
 | [Additional text formats](extensions-built-in.md#additional-text-formats) | Mark insertions, deletions, highlights, subscripts and superscripts. |
 | [Alphabetic and Roman lists](extensions-built-in.md#alphabetic-and-roman-lists) | Write lettered or Roman lists, task items and single-choice lists. |
 | [Attributes](extensions-built-in.md#attributes) | Attach IDs, CSS classes and attributes to document elements. |
+| [Audio and video](extensions-built-in.md#audio-and-video) | Preserve media sources, tracks and playback options. |
 | [Automatic links and typography](extensions-built-in.md#automatic-links-and-typography) | Recognize bare URLs and apply typographic substitutions. |
 | [Bibliography references](extensions-built-in.md#bibliography-references) | Cite defined entries and generate a bibliography. |
 | [Bracketed spans](extensions-built-in.md#bracketed-spans) | Apply attributes to an inline range of Markdown text. |
 | [Citation groups](extensions-built-in.md#citation-groups) | Combine several bibliography references in one citation. |
+| [Custom list markers and spacing](extensions-built-in.md#custom-list-markers-and-spacing) | Preserve explicit markers, counters and list spacing. |
 | [Data tables](extensions-built-in.md#data-tables) | Generate tables from CSV, JSON or newline-delimited JSON data. |
 | [Definition lists](extensions-built-in.md#definition-lists) | Associate terms with one or more definitions. |
+| [Exercise and example numbering](extensions-built-in.md#exercise-and-example-numbering) | Independently number exercise and example targets while preserving their IDs. |
+| [Figures, tables and code numbering](extensions-built-in.md#figures-tables-and-code-numbering) | Number captions with independent counters and configurable labels. |
 | [Glossary](extensions-built-in.md#glossary) | Define terms and link to their explanations. |
 | [Heading anchors](extensions-built-in.md#heading-anchors) | Generate heading IDs and link to named sections. |
 | [Highlight](extensions-built-in.md#code-language-hints) | Color the syntax of code blocks according to their language. |
 | [HTML and custom elements](extensions-built-in.md#html-and-custom-elements) | Create HTML and custom elements containing Markdown. |
+| [Image figures and captions](extensions-built-in.md#image-figures-and-captions) | Associate images with captions or explicit figure semantics. |
+| [Image transformations](extensions-built-in.md#image-transformations) | Preserve rotation, scale, clipping and origins. |
 | [Include](extensions-built-in.md#include) | Insert Markdown files into a document, including nested files. |
 | [Index and lists of elements](extensions-built-in.md#index-and-lists-of-elements) | Collect marked terms and lists of matching document elements. |
 | [Layout classes](extensions-built-in.md#layout-classes) | Arrange content using reusable CSS layout classes. |
 | [Line blocks](extensions-built-in.md#line-blocks) | Preserve authored line breaks and indentation. |
 | [List tables](extensions-built-in.md#list-tables) | Describe table rows and cells with nested lists. |
+| [Literal whitespace in converted code](extensions-built-in.md#literal-whitespace-in-converted-code) | Preserve terminal whitespace in code blocks. |
 | [Markdown and HTML preview widgets](extensions-built-in.md#markdown-and-html-preview-widgets) | Display source alongside selectable previews. |
 | [Math](extensions-built-in.md#math) | Render inline and block formulas in LaTeX or AsciiMath, loading MathJax on demand. |
 | [Metadata and expressions](extensions-built-in.md#metadata-and-expressions) | Define document data in YAML and insert values with expressions. |
-| [MultiMarkdown tables](extensions-built-in.md#multimarkdown-tables) | Add merged cells, multiline rows, multiple bodies and captions. |
+| [MultiMarkdown tables](extensions-built-in.md#multimarkdown-tables) | Add merged cells, multiline rows, multiple bodies, captions and per-cell horizontal/vertical alignment. |
 | [Notes](extensions-built-in.md#notes) | Create numbered note references and a notes list. |
 | [Page navigation](extensions-built-in.md#page-navigation) | Generate links to adjacent pages and the top of a document. |
 | [Pipe tables](extensions-built-in.md#pipe-tables) | Create tables with headings and column alignment. |

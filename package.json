@@ -25,7 +25,11 @@
     "dev:pint-of-science-rv": "pnpm --dir ../tp-examples dev:pint-of-science-rv",
     "dev:tcf": "pnpm --dir ../tp-examples dev:tcf",
     "dev:jazz": "pnpm --dir ../tp-examples dev:jazz",
-    "docs:markdown:compliance": "node scripts/build-commonmark-compliance.mjs"
+    "docs:markdown:compliance": "node scripts/build-commonmark-compliance.mjs",
+    "dev:latex": "pnpm --filter @tp/docs-latex dev",
+    "api:build:latex": "node scripts/build-api.mjs latex",
+    "docs:latex:check": "node scripts/check-latex-docs.mjs",
+    "dev:cheatsheet": "pnpm --filter @tp/docs-cheatsheet dev"
   },
   "devDependencies": {
     "vite": "8.1.5",

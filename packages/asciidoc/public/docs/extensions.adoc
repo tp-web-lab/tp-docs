@@ -136,3 +136,151 @@ This example defines a Vue counter with https://vuejs.org/api/custom-elements[`d
 Click the counter to increment it, or edit `start=3` to change its initial value. The render function uses `h()` and needs no `.vue` compiler. Its styles are applied inside the custom element's shadow root. The registration guard avoids defining the same element twice; a new definition requires a new document, as provided when the viewer refreshes its result.
 
 Both examples download their dependencies from public CDNs and require an internet connection. Their modules run inside each result iframe.
+
+== Explicit table column widths
+
+Native AsciiDoc tables accept the TP attributes `column-widths`, `table-width` and `table-layout`. Keep native `cols` for alignment, spans and ordinary proportional widths. Use `column-widths="120px,2*,*"` when combining fixed lengths with flexible columns. Supply one entry per logical column; `px`, `pt`, `em`, `rem`, `ex`, `cm`, `mm`, `in`, `%`, `auto`, `*` and positive weighted shares are supported. Percentages refer to the table width. Flexible columns share the remaining space after the other columns.
+
+`table-width` specifies the total width; flexible tables default to `100%`. `table-layout` accepts `auto` or `fixed`. Absolute column lengths follow the HTML table layout algorithm and can expand when the table is wider than their sum. The TP host recalculates flexible columns after container changes. These additional attributes are TP extensions; the table structure, content, alignment and merges remain native AsciiDoc.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/column-widths.adoc]
+====
+====
+
+
+== Native table cell borders
+
+The TP `cell-borders` attribute preserves explicit borders on native AsciiDoc tables.
+
+Coordinates are one-based row,column pairs, including header rows. Address a merged cell by its top-left origin. Separate entries with semicolons. Each entry uses row,column/property=value; properties are border, border-top/right/bottom/left and their width, style or color longhands. Supported values include lengths, solid/dashed/dotted/double/none/hidden, named and hexadecimal colors, rgb()/hsl() colors and var(--token) references without a fallback. Unspecified borders keep the shared presentation. Invalid syntax, duplicate properties and coordinates outside cell origins are rejected. Border images, rounded corners and !important declarations retain an explicit-element fallback during conversion.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/cell-borders.adoc]
+====
+====
+
+== Custom list markers and spacing
+
+The TP list options preserve explicit marker templates, starting values, continuation and spacing on native list items. Use list-label with @1, @a, @A, @i or @I for counters and @@ for a literal at sign. list-start sets the first counter; list-resume=true resumes the preceding list of the same kind and nesting depth. list-itemsep, list-topsep and list-leftmargin accept nonnegative lengths.
+
+Per-item markers use list-item-labels="1=Special; 3=!": positions start at 1 within the list, and omitted items retain their normal marker. Percent-encode semicolons, equals signs and other special characters inside a label. Rich per-item markers use list-item-markup instead of list-item-labels. Each value contains inline markup in the current language, percent-encoded when needed to protect attribute syntax (for example, Markdown bold uses 1=%2A%2AA%2A%2A). The marker is rendered by the same parser as the list. Plain labels remain literal. Positions are one-based, and nested lists have independent labels.
+
+Use named attributes before the native list.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/list-options.adoc]
+====
+====
+
+== Compound image figures
+
+The TP figure-layout option groups native content into a semantic figure. Its value starts with caption-index:count:inline or caption-index:count:blocks. The index is zero-based among the figure children, including the leading content blocks; count is the number of caption blocks. Optional figure.NAME=VALUE and caption.NAME=VALUE entries follow, separated by semicolons. Attribute values are percent-encoded. Content stays in native image, paragraph and list syntax; the option contains no HTML. The image-led form remains available; general figures and mixed captions use the native container forms described below.
+
+Use a compound example block with `[example,figure-layout="1:2:blocks"]` and `====` delimiters.
+
+[tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-complex.adoc"]
+====
+====
+
+== General figures and replacement content
+
+Nested and empty figures are supported, including an empty caption at its original position. In figure-layout, caption-present=true distinguishes an empty caption from no caption. Nested compound blocks retain independent caption ranges. In LaTeX, nested figure environments preserve the HTML structure; they do not implement TeX float placement.
+
+The sources and tracks JSON options accept valid HTML attribute names with string values; track default is boolean. Attribute line breaks are preserved. The children-order option lists each source (s0, s1), track (t0, t1) and replacement-content group (b0, b1) in its original order. Indices are zero-based within each group. Every child must occur exactly once; missing, duplicate and out-of-range references are rejected when the complete body is rendered. The optional fallback-unwrap list identifies native paragraphs whose inline content belongs directly inside the media element. These options contain grouping metadata, not HTML content. The parser consumes all grouping metadata.
+
+The following example includes nested figures, empty captions and interleaved media children. Empty figures intentionally have no visible content; inspect the source to compare their structure.
+
+[tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-nested.adoc"]
+====
+====
+
+General figures can start with a code block, a list or another native block instead of an image. Mixed captions retain both phrasing content and paragraphs. The figure-layout option keeps the caption range; unwrap=N,M identifies temporary paragraph positions whose phrasing content must remain directly inside the figure or caption. These are TP options on native structures, not raw HTML payloads. Default presentation remains the responsibility of the host styles.
+
+The tp-attributes option carries a percent-encoded JSON object when an attribute contains line breaks or tabs. This preserves LF, CRLF, blank lines and tabs exactly; the option is consumed by the parser and does not remain in the HTML pivot. Ordinary single-line attributes keep their usual native notation. The same envelope preserves additional attributes on native audio/video elements. It contains attribute values only, never document content.
+
+Native headings retain their levels and attributes inside quotations and list items. AsciiDoc uses discrete titles in these contexts. RST explicitly marked heading contexts have independent title-adornment scopes; heading-levels preserves the document-wide sequence. Duplicate exact anchors and ambiguous references remain errors.
+
+Native audio/video can retain rich replacement content: text, links, emphasis, paragraphs and lists. The replacement body is parsed in the source language. It is not automatically used as the accessible label or poster. Source and track children keep their existing validated options.
+
+A native compound example block with `[example,figure-layout="..."]` also accepts figures without images. For media, `[example,media-container="inline"]` or `blocks` groups a native media macro and its replacement body; the example wrapper is consumed.
+
+[tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-general.adoc"]
+====
+====
+
+== Images and transformations
+
+The TP image options image-angle (degrees, positive counterclockwise), image-scale (positive multiplier), image-trim (left bottom right top lengths), image-clip=true and image-fit=contain preserve explicit transformations on native images. Standard width, height and alternative text remain available. These options extend the parser; they are not standard markup syntax. Ordinary content retains the shared default presentation.
+
+Use image-origin="left top" or image-origin="25% 75%" to retain an explicit rotation/scaling origin. These are author options; ordinary lists and images receive no additional default presentation.
+
+Compound 2D image transformations use image-transform="translate(12px, -4px) rotate(20deg) scale(0.8, 1.2) skewX(10deg)". The order is preserved; matrix, translate/scale/skew (including X/Y forms) and rotate are supported. Do not combine this option with image-scale or image-angle. The image-attributes option carries a URI-encoded JSON object of explicit image attributes, including title, id, class, loading, decoding, fetchpriority, srcset, sizes, ARIA and data attributes. This metadata contains attributes only. These TP options decorate native images, including inline images and images inside tables; they are not standard upstream syntax. Ordered 2D and 3D transforms are supported, including matrix3d, perspective, rotateX/Y/Z, rotate3d, translate3d and scale3d. Arguments may use balanced calc(), min(), max(), clamp() and var() expressions. Expressions are preserved, not evaluated; custom properties must exist in the destination page or provide a fallback. This is a restricted transform grammar, not arbitrary CSS: other style properties and important declarations still require an explicit representation.
+
+Put image options inside the image macro.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/image-options.adoc]
+====
+====
+
+== Exact media options
+
+Native video and audio macros accept `tp-media=true` to preserve explicit browser media attributes without additional wrappers:
+
+[source,asciidoc]
+----
+video::clip.mp4[tp-media=true,controls=true,preload=metadata,aria-label="Waterfall"]
+----
+
+Options include autoplay, loop, muted, poster, width and height. `sources` and `tracks` accept JSON arrays: sources retain src/type/media, tracks retain src/kind/srclang/label/default. Use `tp-media-sources` as the target when only child sources are present. These are TP extensions to the native macro, emitting semantic audio/video elements.
+
+Try playback and enable English subtitles; edit sources or tracks to compare their effects.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/native-media.adoc]
+====
+====
+
+== Literal and numbered code
+
+Converted source and literal blocks accept ``literal-tail`` to preserve terminal whitespace: percent-encoded whitespace, or ``-`` for an empty tail. Native linenums and start preserve line numbering; role="tp-dark" selects a local theme.
+
+The example starts at line 20 and preserves the indentation of its first line.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/literal-code.adoc]
+====
+====
+
+
+== Native language scopes and attributes
+
+Native section headings, paragraphs and quote blocks retain named and boolean attributes. Use `[lang="fr"]` before a paragraph, `[quote,lang="en",cite="https://example.org"]` before a quote block, and `[lang="en"]#text#` for an attributed inline span. Class-only spans retain `[.note]#text#`. Attributed level-one headings can use `[discrete,...]` and `= Title`. Additional HTML attributes on these native constructs are TP adaptations, not portable upstream behavior.
+
+Attributed spans can use a longer matching hash delimiter to avoid collisions when nested: `[lang="en"]###outer [lang="de"]##middle [lang="es"]#inner# middle## outer###`. One and two hashes are native AsciiDoc forms; three or more extend the TP parser. Three levels are covered by the conversion tests. Literal code and escaped delimiters retain their literal content.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/native-metadata.adoc]
+====
+====
+
+=== Empty attributed spans
+
+An inline span can use `tp-empty=true` to retain its attributes while rendering no text. The required `empty` placeholder is consumed, and `tp-empty` is not emitted as an HTML attribute. This TP option is useful for invisible occurrence markers in converted indexes.
+
+[source,asciidoc]
+----
+Text[id="occurrence",data-example="index",tp-empty=true]##empty## continues.
+----
+
+== Automatic numbering
+
+Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Arbitrary TeX counter programs, alphabetic formats, per-chapter object resets and nested numbering scopes are outside this subset.
+
+Native `:sectnums:` and `:sectnumlevels:` are supported. The TP attribute `:sectnum-start: 2.3` resumes a split document. TP `:figure-numbering:`, `:table-numbering:` and `:code-numbering:` enable their independent counters. Each accepts `-start` and `-prefix` attributes. Labels use the native `:figure-caption:`, `:table-caption:` and `:listing-caption:` attributes, for example `:figure-caption: Fig.`; an empty value omits the label. Mark excluded objects with the `unnumbered` role. Native headings, figure macros, tables and source blocks remain unchanged.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/automatic-numbering.adoc]
+====
+====
+
+=== Exercises and examples
+
+TP `:exercise-numbering:` and `:example-numbering:` enable independent decimal counters on elements marked with `data-numbering="exercise"` or `data-numbering="example"`. Each accepts `-start`, `-caption` and `-prefix` attributes. The default labels are Exercise and Example. `.unnumbered` excludes a target; `data-number` resumes its counter. Native inline attributes retain targets through conversion.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/exercises-examples-numbering.adoc]
+====
+====

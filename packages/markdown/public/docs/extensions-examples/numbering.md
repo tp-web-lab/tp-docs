@@ -1,11 +1,12 @@
 ---
 sectionNumbering:
   enabled: true
-  maxLevel: 2
+  maxLevel: 3
+  start: [2, 3]
 ---
-# Preface {-}
-# Introduction
-## Background
-## A note {.unnumbered}
-## Objectives
-# Conclusion
+## Preface {-}
+## Introduction
+### Background
+### A note {.unnumbered}
+### Objectives
+## Conclusion

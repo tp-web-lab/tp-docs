@@ -1,0 +1,4 @@
+An inline image:/docs/cheatsheet-examples/shapes.svg[Shapes,24,24] in a sentence.
+
+.Geometric shapes
+image::/docs/cheatsheet-examples/shapes.svg[Shapes,160]

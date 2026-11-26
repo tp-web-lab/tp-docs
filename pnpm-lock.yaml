@@ -27,6 +27,12 @@ importers:
         specifier: link:../../../tp-components
         version: link:../../../tp-components
 
+  packages/cheatsheet:
+    dependencies:
+      '@tp/tp-components':
+        specifier: link:../../../tp-components
+        version: link:../../../tp-components
+
   packages/components:
     dependencies:
       '@tp/tp-components':
@@ -34,6 +40,12 @@ importers:
         version: link:../../../tp-components
 
   packages/home:
+    dependencies:
+      '@tp/tp-components':
+        specifier: link:../../../tp-components
+        version: link:../../../tp-components
+
+  packages/latex:
     dependencies:
       '@tp/tp-components':
         specifier: link:../../../tp-components

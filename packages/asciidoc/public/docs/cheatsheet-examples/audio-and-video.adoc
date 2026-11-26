@@ -1,0 +1,3 @@
+audio::/docs/adaptation-assets/sound.mp3[]
+
+video::/docs/adaptation-assets/waterfall.mp4[width=280]

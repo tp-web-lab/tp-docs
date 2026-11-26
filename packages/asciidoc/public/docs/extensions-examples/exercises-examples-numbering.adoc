@@ -1,0 +1,14 @@
+:exercise-numbering:
+:exercise-start: 7
+:exercise-caption: Exercise
+:exercise-prefix: "2."
+:example-numbering:
+:example-start: 1
+:example-caption: Example
+:example-prefix: ""
+
+[strong,id="exercise-a",data-numbering="exercise"]#` `# Compute the square of 5.
+
+[strong,id="example-a",data-numbering="example"]#` `# The square of 3 is 9.
+
+[strong,id="exercise-b",data-numbering="exercise"]#` `# Compute the square of 8.

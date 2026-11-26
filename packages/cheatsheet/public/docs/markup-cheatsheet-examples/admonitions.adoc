@@ -1,0 +1,8 @@
+NOTE: Save a copy before experimenting.
+
+TIP: Change one option at a time.
+
+[WARNING]
+====
+This example is **editable**.
+====

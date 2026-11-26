@@ -8,3 +8,5 @@ packages/components/public/api/
 packages/markdown/public/api/
 packages/asciidoc/public/api/
 packages/restructuredtext/public/api/
+
+packages/latex/public/api/

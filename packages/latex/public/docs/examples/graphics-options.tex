@@ -1,0 +1,13 @@
+\usepackage{graphicx}
+\graphicspath{{docs/examples/}}
+An image with a constrained box and preserved proportions:
+
+\includegraphics[width=180px,height=100px,keepaspectratio,alt={A canoe}]{canoe.svg}
+
+A rotated image:
+
+\includegraphics[width=120px,angle=15,alt={A rotated canoe}]{canoe.svg}
+
+A clipped image (its layout box is preserved):
+
+\includegraphics[width=180px,trim=12px 8px 12px 8px,clip,alt={A cropped canoe}]{canoe.svg}

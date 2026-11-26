@@ -1,0 +1,1813 @@
+{
+  "summary": {
+    "cases": 165,
+    "conversionPassed": 165,
+    "semanticPassed": 165,
+    "presentationPassed": 165
+  },
+  "results": [
+    {
+      "name": "paragraphs",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "paragraphs",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "paragraphs",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "paragraphs",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "paragraphs",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "text-formatting",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": [
+        {
+          "theme": "tp-light",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-light",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        }
+      ]
+    },
+    {
+      "name": "text-formatting",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": [
+        {
+          "theme": "tp-light",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-light",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        }
+      ]
+    },
+    {
+      "name": "text-formatting",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": [
+        {
+          "theme": "tp-light",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-light",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        }
+      ]
+    },
+    {
+      "name": "text-formatting",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": [
+        {
+          "theme": "tp-light",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-light",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        }
+      ]
+    },
+    {
+      "name": "text-formatting",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": [
+        {
+          "theme": "tp-light",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-light",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-default",
+          "color": "oklab(0.536687 -0.0362314 0.00703598)"
+        },
+        {
+          "theme": "tp-dark",
+          "brand": "tp-red",
+          "color": "oklab(0.486593 0.127406 0.0573681)"
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "links",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "links",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "links",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "links",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "document-header",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "document-header",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "document-header",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "document-header",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "document-header",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "section-titles",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "section-titles",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "section-titles",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "section-titles",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "section-titles",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "toc",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "toc",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "toc",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "toc",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "toc",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "includes",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "includes",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "includes",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "includes",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "includes",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "nested-lists",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "nested-lists",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "nested-lists",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "nested-lists",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "nested-lists",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "checklist",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "checklist",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "checklist",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "checklist",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "checklist",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "description-lists",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "description-lists",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "description-lists",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "description-lists",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "description-lists",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "images",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "images",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "img",
+          "style": "width: 24px; height: 24px;"
+        },
+        {
+          "tag": "img",
+          "style": "width: 160px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "images",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "img",
+          "style": "width: 24px; height: 24px;"
+        },
+        {
+          "tag": "img",
+          "style": "width: 160px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "images",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "images",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "img",
+          "style": "width: 24px; height: 24px;"
+        },
+        {
+          "tag": "img",
+          "style": "width: 160px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "audio",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "audio",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "audio",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "audio",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "audio",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "video",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "video",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "video",
+          "style": "width: 280px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "video",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "video",
+          "style": "width: 280px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "video",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "video",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "keyboard",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "keyboard",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "keyboard",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "keyboard",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "keyboard",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "literal",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "literal",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "literal",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "literal",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "literal",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "source-code",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "source-code",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "source-code",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "source-code",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "source-code",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "admonitions",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "admonitions",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "admonitions",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "admonitions",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "admonitions",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "quotation",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "quotation",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "quotation",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "quotation",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "quotation",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "blocks",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "blocks",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "blocks",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "blocks",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "blocks",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "table-caption-and-alignment",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "th",
+          "style": "text-align:right"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:center"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "table-caption-and-alignment",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "table-caption-and-alignment",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "th",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:right;vertical-align:top"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:center;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center;vertical-align:top"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "table-caption-and-alignment",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "caption",
+          "style": "caption-side: bottom"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:left"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:right"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:center"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "table-caption-and-alignment",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "th",
+          "style": "text-align:right;vertical-align:top"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:center;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:right;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:center;vertical-align:top"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "merged-cells",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "merged-cells",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "merged-cells",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "merged-cells",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "merged-cells",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "rich-table-cells",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "rich-table-cells",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "img",
+          "style": "width: 80px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "rich-table-cells",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "th",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "img",
+          "style": "width: 80px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "rich-table-cells",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "th",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "th",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left;vertical-align:top"
+        },
+        {
+          "tag": "td",
+          "style": "text-align:left;vertical-align:top"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "rich-table-cells",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [
+        {
+          "tag": "img",
+          "style": "width: 80px;"
+        }
+      ],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "ids-roles",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "ids-roles",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "ids-roles",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "ids-roles",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "ids-roles",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "comments",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "comments",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "comments",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "comments",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "comments",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "breaks",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "breaks",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "breaks",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "breaks",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "breaks",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "attributes",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "attributes",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "attributes",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "attributes",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "attributes",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "replacements",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "replacements",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "replacements",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "replacements",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "replacements",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "escaping",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "escaping",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "escaping",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "escaping",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "escaping",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "bibliography",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "bibliography",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "bibliography",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "bibliography",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "bibliography",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "footnotes",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "footnotes",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "footnotes",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "footnotes",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "footnotes",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "markdown-compatibility",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "markdown-compatibility",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "markdown-compatibility",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "markdown-compatibility",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "markdown-compatibility",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "mathematics",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "mathematics",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "mathematics",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "mathematics",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "mathematics",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "custom-elements",
+      "language": "html",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "custom-elements",
+      "language": "asciidoc",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "custom-elements",
+      "language": "latex",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "custom-elements",
+      "language": "markdown",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    },
+    {
+      "name": "custom-elements",
+      "language": "restructuredtext",
+      "conversionPass": true,
+      "unexpected": [],
+      "inlineStyles": [],
+      "differences": [],
+      "paletteSamples": []
+    }
+  ]
+}

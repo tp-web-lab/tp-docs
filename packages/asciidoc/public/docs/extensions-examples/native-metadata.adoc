@@ -1,0 +1,16 @@
+[role="note",lang="en",data-kind="example"]
+[[Part_A]]
+== A multilingual heading
+
+[lang="fr"]
+Bonjour [lang="en"]#world#.
+
+[quote,lang="en",cite="https://example.org"]
+____
+A quotation with *emphasis*.
+____
+
+link:#Part_A[Back to the heading]
+
+
+[lang="en"]###Outer [lang="de"]##middle [lang="es"]#*inner*# middle## outer###

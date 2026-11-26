@@ -3,7 +3,7 @@
     "specification": "CommonMark 0.31.2",
     "source": "https://spec.commonmark.org/0.31.2/spec.json",
     "corpusSha256": "d431b29d97b6f73e69d547109cf5081578fac931e72afe95639ebe766c1b2a20",
-    "parserBundleSha256": "d560e9e6df9129fb0fd5a873081349ec0def7083f268c3d4b631cae8da87b04f",
+    "parserBundleSha256": "b7b98fcaaf8d57878c0fac304144a8a04189de94f26944787bd733ee3cdfb7c1",
     "configuration": "TpMarkdownParser defaults; renderAsync; no Pandoc; no browser runtime",
     "comparison": "Official CommonMark 0.31.2 test/normalize.py",
     "onlyIntentionalDifferences": true,

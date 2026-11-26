@@ -23,7 +23,7 @@ for (const site of nav ? sites : []) {
   nav.append(link);
 }
 
-if (nav && current !== 'home') {
+if (nav && current !== 'home' && current !== 'cheatsheet') {
   const api = document.createElement('a');
   api.textContent = 'API reference';
   api.href = new URL('./api/index.html', window.location.href).href;
@@ -50,3 +50,25 @@ for (const [name, path] of [
   meta.content = new URL(path, componentRoot).href;
   document.head.append(meta);
 }
+
+
+// Site links can be inserted asynchronously by a document renderer.
+function linkDocumentationSites(container) {
+  const links = [...container.querySelectorAll('[data-doc-site]')];
+  if (container instanceof Element && container.hasAttribute('data-doc-site')) links.unshift(container);
+  for (const link of links) {
+    const site = sites.find(site => site.id === link.getAttribute('data-doc-site'));
+    if (!site) continue;
+    const base = import.meta.env.DEV
+      ? new URL(`http://${window.location.hostname}:${site.port}/`)
+      : new URL(site.id === 'home' ? './' : `${site.id}/`, root);
+    link.setAttribute('href', new URL(link.getAttribute('data-doc-path') || '', base).href);
+  }
+}
+linkDocumentationSites(document);
+new MutationObserver(records => {
+  for (const record of records) {
+    if (record.type === 'attributes') linkDocumentationSites(record.target);
+    for (const node of record.addedNodes) if (node instanceof Element) linkDocumentationSites(node);
+  }
+}).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-doc-site', 'data-doc-path']});

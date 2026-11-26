@@ -1,0 +1,37 @@
+\documentclass{report}
+\usepackage{graphicx,hyperref,tabularray}
+\usepackage{listings}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{lstlisting}{chapter}
+\setcounter{secnumdepth}{2}
+\setcounter{chapter}{2}
+\setcounter{section}{2}
+\setcounter{figure}{6}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\thefigure}{2.\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\tablename}{Table}
+\renewcommand{\thetable}{\arabic{table}}
+\setcounter{lstlisting}{0}
+\renewcommand{\lstlistingname}{Code}
+\renewcommand{\thelstlisting}{\arabic{lstlisting}}
+\section{\hypertarget{results}{Results}}
+\subsection{\hypertarget{detail}{Detail}}
+\begin{figure}
+\includegraphics[alt={Diagram}]{/docs/adaptation-assets/numbering.svg}
+
+\caption{An illustration}
+\end{figure}
+\begin{table}
+\begin{tblr}{
+  colspec={Q[l] Q[l]},
+  row{1}={font=\bfseries}
+}
+\SetCell{halign=l,valign=t} {Name} & \SetCell{halign=l,valign=t} {Value} \\
+\SetCell{halign=l,valign=t} {A} & \SetCell{halign=l,valign=t} {1} \\
+\end{tblr}
+\caption{Measurements}
+\end{table}\begin{lstlisting}[language=scheme,literal-tail=%0A,caption={Calculation}]
+(+ 1 2)
+\end{lstlisting}

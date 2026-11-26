@@ -1,0 +1,81 @@
+\usepackage{hyperref}
+\section*{Extensions}
+Prefer native LaTeX commands whenever they express the intended content. Use web-component commands for browser features without a suitable native equivalent. Raw HTML is a last resort.
+\subsection*{HTML and custom elements}
+The universal syntax is \verb|\webcomponent[attributes]{tag-name}{LaTeX body}|. It accepts standard HTML elements and custom elements from any library.
+The alias \verb|\wcTpCallout| creates \texttt{tp-callout}; \verb|\wcSpan| creates \texttt{span}; \verb|\wcSlButton| creates \texttt{sl-button}. Uppercase letters introduce hyphens, so use CamelCase rather than all-uppercase acronyms. For tag names containing digits, use the universal syntax.
+\wcTpLatexViewer[lite,src={examples/components.tex}]{}
+
+\subsection*{Block and inline content}
+A command is block-level by default. An asterisk immediately after its name selects inline mode, as in \verb|\wcTpIcon*[name=check]{}|. Inline bodies must remain compatible with a paragraph: no sections or multiple paragraphs. Empty elements still require an empty body.
+Balanced braces allow arbitrary nesting. Attributes use comma-separated key-value syntax, with bare boolean names and grouped values such as \verb|heading={Several words}|.
+The parser creates elements but does not import their JavaScript definitions. Load the component library in the host page; this guide uses the TP loader. A third-party element requires its own library.
+\subsection*{Literal scripts}
+The body of \verb|\wcScript| is literal text, not parsed LaTeX. It can use balanced braces, or a punctuation delimiter absent from its content. A vertical bar is a delimiter, not a JavaScript operator added to the script:
+\wcTpCodeEditor[language=stex,readonly]{
+\wcScript[type=tp/latex]!
+\wcScript[type=module]|
+import "/components/callout/callout.js";
+const callout = document.createElement("tp-callout");
+callout.textContent = "Created with JavaScript";
+document.body.append(callout);
+|
+!
+}
+Use another delimiter if the script itself contains a vertical bar. A viewer must explicitly allow script execution to run module scripts; source scripts such as \texttt{tp/latex} remain data.
+\subsection*{Notes, bibliography and glossary}
+The attributes of reference elements accept TP prefixes literally: a caret for notes, an at sign for bibliography entries, and a percent sign for glossary entries. Outside attributes, a percent sign remains a LaTeX comment and a caret retains its mathematical meaning.
+\wcTpLatexViewer[lite,src={examples/notes.tex}]{}
+
+\wcTpCodeEditor[language=stex,readonly]{
+\wcScript[type=tp/latex]!
+\wcTpRef*[href=@reference]{}
+\wcTpBiblio[ref=reference]{Bibliographic information.}
+\wcTpRef*[href=%term]{}
+\wcTpGlossary[ref=term]{Definition of the term.}
+!
+}
+\subsection*{Lists and counters}
+Standard itemize lists within custom elements are normalised to semantic HTML lists so that decorative bullets do not become part of control labels. The parser option \texttt{normalizeComponentLists: false} disables this adaptation.
+The counter presentation subset accepts, for example, \verb|\renewcommand{\thesubsection}{\Alph{subsection}}|. Supported presentations are Alph, alph, Roman, roman and arabic. This is not a general implementation of arbitrary TeX macro redefinition.
+\subsection*{Raw HTML}
+\verb|\rawhtml| accepts balanced braces or a punctuation-delimited body. Use it only for content that neither native LaTeX nor the web-component commands can represent. It is not a sanitisation boundary.
+
+\subsection*{Native language scopes and attributes}
+Babel preserves French and English block and inline scopes, including nesting. A single native paragraph or heading receives its language directly; compound scopes can retain a semantic container.
+The TP command \verb|\tpAttributes[...]{...}| attaches explicit HTML attributes to one native block, including prose, a section command or a displayquote environment. It creates no extra wrapper or default styles. Empty attribute values are retained. This command is a TP extension, not a standard LaTeX package.
+\wcTpLatexViewer[lite,src={examples/native-metadata.tex}]{}
+
+\subsection*{Attributed spans, compound figures and rich markers}
+The starred form \verb|\tpAttributes*[...]{...}| emits a semantic span and retains native inline formatting. IDs, classes, language and named or boolean attributes are preserved without default styles. It is a TP addition.
+Native figure environments and caption commands preserve multiple paragraphs, additional images and legend blocks. Use the unstarred attribute command around a figure or caption when attributes are needed. Native enumitem optional item labels retain bold, emphasis and links.
+\wcTpLatexViewer[lite,src={examples/native-complex.tex}]{}
+
+\subsection*{General figures, multiline attributes and media replacement}
+
+Nested and empty figures are supported, including an empty caption at its original position. In figure-layout, caption-present=true distinguishes an empty caption from no caption. Nested compound blocks retain independent caption ranges. In LaTeX, nested figure environments preserve the HTML structure; they do not implement TeX float placement.
+
+The sources and tracks JSON options accept valid HTML attribute names with string values; track default is boolean. Attribute line breaks are preserved. The children-order option lists each source (s0, s1), track (t0, t1) and replacement-content group (b0, b1) in its original order. Indices are zero-based within each group. Every child must occur exactly once; missing, duplicate and out-of-range references are rejected when the complete body is rendered. The optional fallback-unwrap list identifies native paragraphs whose inline content belongs directly inside the media element. These options contain grouping metadata, not HTML content. The parser consumes all grouping metadata.
+
+The following example includes nested figures, empty captions and interleaved media children. Empty figures intentionally have no visible content; inspect the source to compare their structure.
+
+\wcTpLatexViewer[lite,src={examples/native-nested.tex}]{}
+General figures can start with a code block, a list or another native block instead of an image. Mixed captions retain both phrasing content and paragraphs. The figure-layout option keeps the caption range; unwrap=N,M identifies temporary paragraph positions whose phrasing content must remain directly inside the figure or caption. These are TP options on native structures, not raw HTML payloads. Default presentation remains the responsibility of the host styles.
+
+The tp-attributes option carries a percent-encoded JSON object when an attribute contains line breaks or tabs. This preserves LF, CRLF, blank lines and tabs exactly; the option is consumed by the parser and does not remain in the HTML pivot. Ordinary single-line attributes keep their usual native notation. The same envelope preserves additional attributes on native audio/video elements. It contains attribute values only, never document content.
+
+Native section commands retain heading levels inside quotations and lists. Native multimedia commands accept the TP fallback=true option: the first group becomes replacement content without automatically changing the accessible label or poster. Paragraph and list bodies remain structured. The TP tp-unwrap option restores mixed phrasing and block content inside figures and captions.
+\wcTpLatexViewer[lite,src={examples/native-general.tex}]{}
+
+\section*{Automatic numbering}
+
+Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Arbitrary TeX counter programs, alphabetic formats, per-chapter object resets and nested numbering scopes are outside this subset.
+
+Native section commands and caption environments remain in the source. Explicit counter declarations set the first value, with the usual previous-value convention: set the figure counter to 6 to begin at 7. Counter names and literal prefixes use renewcommand. The secnumdepth counter sets heading depth; chapter, section and subsection counters retain the hierarchical starting position. Starred headings remain unnumbered. Listing counters are declared after loading listings. The TP renderer retains these supported rules as semantic metadata for conversion.
+
+\wcTpLatexViewer[lite,src={examples/automatic-numbering.tex}]{}
+
+\subsection*{Exercises and examples}
+Independent exercise and example counters use native declarations: \texttt{\textbackslash newcounter}, \texttt{\textbackslash setcounter} and \texttt{\textbackslash renewcommand}. TP attribute metadata identifies the targets because LaTeX has no standard exercise or example environment. The body retains native commands. Default labels are Exercise and Example, with start 1 and no prefix. Interactive questions retain their component syntax.
+
+\wcTpLatexViewer[lite,src={examples/exercises-examples-numbering.tex}]{}

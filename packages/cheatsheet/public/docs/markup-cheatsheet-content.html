@@ -1,0 +1,193 @@
+<h1>TP Cheatsheet</h1>
+
+<p>A practical comparison of HTML, TP AsciiDoc, TP LaTeX, TP Markdown and TP reStructuredText. The main structures follow the order of the <a href="../../asciidoc/#/base.adoc" data-doc-site="asciidoc" data-doc-path="#/base.adoc">AsciiDoc Syntax Quick Reference</a>; mathematics and custom elements appear at the end as TP additions.</p>
+<p>Each example uses <a href="../../components/#/components/markup-converter/index.md" data-doc-site="components" data-doc-path="#/components/markup-converter/index.md"><code>tp-markup-converter</code></a> and starts with HTML unless the illustrated feature is specific to another language. The source language is indicated in the center of each converter toolbar. Code and rendered output are initially visible together. Choose a language, use <strong>Show code</strong> and <strong>Show output</strong> in the language viewer, edit the code and use <strong>Run</strong> to update all five versions. <strong>Reset</strong> restores the original source. Examples are independent.</p>
+<p>Conversions prefer native syntax. Comments are preserved using each target language’s comment syntax. Attribute definitions may be resolved during conversion; source formatting is not preserved byte for byte. Custom elements preserve structures without a suitable native equivalent. Compare the actual outputs rather than assuming lossless source round trips.</p>
+<p><a href="../../" data-doc-site="home">Back to TP documentation</a></p>
+<p><a href="docs/markup-cheatsheet-audit.html">Conversion audit: semantic HTML, shared styles and native syntax for all 33 examples</a></p>
+<tp-toc position="end"></tp-toc>
+
+<h2 id="paragraphs">Paragraphs</h2>
+
+<h3 id="example-paragraphs">Paragraphs and line breaks</h3>
+<p>Separate paragraphs with a blank line; use an explicit line break only when it carries meaning.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/paragraphs.html"></tp-markup-converter>
+
+<h2 id="text-formatting">Text formatting</h2>
+
+<h3 id="example-text-formatting">Text formatting</h3>
+<p>Compare emphasis, strong text, inline code and text indices.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/text-formatting.html"></tp-markup-converter>
+
+<h2 id="links">Links</h2>
+
+<h3 id="example-links">Links and anchors</h3>
+<p>Compare external links, an explicit target and an internal cross-reference.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/links.html"></tp-markup-converter>
+
+<h2 id="document-header">Document header</h2>
+
+<h3 id="example-document-header">Document title and author</h3>
+<p>Document metadata and visible body content are different. Compare which header information is rendered before converting.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/document-header.adoc"></tp-markup-converter>
+
+<h2 id="section-titles">Section titles</h2>
+
+<h3 id="example-section-titles">Heading levels</h3>
+<p>Use levels to express the document hierarchy.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/section-titles.html"></tp-markup-converter>
+
+<h2 id="automatic-toc">Automatic TOC</h2>
+
+<h3 id="example-toc">Table of contents</h3>
+<p>Each markup format regenerates navigation from its headings: <code>toc::[]</code> with <code>:toc: macro</code> in AsciiDoc, <code>\tableofcontents</code> in LaTeX, <code>[[toc]]</code> in Markdown and <code>.. contents::</code> in reStructuredText. HTML contains the generated navigation.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/toc.adoc"></tp-markup-converter>
+
+<h2 id="includes">Includes</h2>
+
+<h3 id="example-includes">Included text</h3>
+<p>The original file path is preserved in each inclusion directive. When a TP viewer renders the document, it reads the file, detects its language from the extension and converts its content to the containing language. No duplicate file is needed for each format.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/includes.adoc"></tp-markup-converter>
+
+<h2 id="lists">Lists</h2>
+
+<h3 id="example-nested-lists">Unordered and ordered lists</h3>
+<p>Compare the list structure and its markers in each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/nested-lists.html"></tp-markup-converter>
+
+<h3 id="example-checklist">Checklists</h3>
+<p>Compare the list structure and its markers in each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/checklist.md"></tp-markup-converter>
+
+<h3 id="example-description-lists">Description lists</h3>
+<p>Compare the list structure and its markers in each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/description-lists.html"></tp-markup-converter>
+
+<h2 id="images">Images</h2>
+
+<h3 id="example-images">Inline images and figures</h3>
+<p>Compare inline images, a block image and its caption.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/images.html"></tp-markup-converter>
+
+<h2 id="audio">Audio</h2>
+
+<h3 id="example-audio">Audio</h3>
+<p>Native media syntax is preferred where available; custom elements or HTML preserve media where needed.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/audio.html"></tp-markup-converter>
+
+<h2 id="videos">Videos</h2>
+
+<h3 id="example-video">Video</h3>
+<p>The clip has native playback controls and does not autoplay.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/video.html"></tp-markup-converter>
+
+<h2 id="keyboard-button-and-menu-macros">Keyboard, button, and menu macros</h2>
+
+<h3 id="example-keyboard">Keyboard, button and menu labels</h3>
+<p>Compare keyboard input and interface labels.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/keyboard.adoc"></tp-markup-converter>
+
+<h2 id="literals-and-source-code">Literals and source code</h2>
+
+<h3 id="example-literal">Literal text</h3>
+<p>Literal blocks preserve whitespace without interpreting inline markup.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/literal.html"></tp-markup-converter>
+
+<h3 id="example-source-code">Source code</h3>
+<p>Compare the language identifier, code content and whitespace.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/source-code.html"></tp-markup-converter>
+
+<h2 id="admonitions">Admonitions</h2>
+
+<h3 id="example-admonitions">Notes, tips and warnings</h3>
+<p>TP AsciiDoc represents admonitions with TP callouts; compare their converted forms.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/admonitions.adoc"></tp-markup-converter>
+
+<h2 id="more-delimited-blocks">More delimited blocks</h2>
+
+<h3 id="example-quotation">Block quotations</h3>
+<p>Compare the quotation and its attribution.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/quotation.html"></tp-markup-converter>
+
+<h3 id="example-blocks">Example and sidebar blocks</h3>
+<p>Compare a figure with a caption and an aside. AsciiDoc also has dedicated example and sidebar blocks.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/blocks.html"></tp-markup-converter>
+
+<h2 id="tables">Tables</h2>
+
+<h3 id="example-table-caption-and-alignment">Table caption and alignment</h3>
+<p>Compare table structure, content and the native syntax chosen for each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/table-caption-and-alignment.html"></tp-markup-converter>
+
+<h3 id="example-merged-cells">Merged cells</h3>
+<p>Compare table structure, content and the native syntax chosen for each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/merged-cells.html"></tp-markup-converter>
+
+<h3 id="example-rich-table-cells">Rich table cells</h3>
+<p>Compare table structure, content and the native syntax chosen for each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/rich-table-cells.html"></tp-markup-converter>
+
+<h2 id="ids-roles-and-options">IDs, roles, and options</h2>
+
+<h3 id="example-ids-roles">IDs and roles</h3>
+<p>IDs identify link targets; HTML classes correspond to AsciiDoc roles. A class only changes presentation when a stylesheet defines it.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/ids-roles.html"></tp-markup-converter>
+
+<h2 id="comments">Comments</h2>
+
+<h3 id="example-comments">Comments</h3>
+<p>Compare the code panels: HTML and tp-markdown use <code>&lt;!-- … --&gt;</code>, tp-asciidoc uses <code>//</code>, tp-latex uses <code>%</code>, and tp-restructuredtext uses <code>..</code> followed by indented content. Comments are preserved during conversion and remain invisible in every rendered output.</p>
+<p>This example includes comments before and after the content, a multiline comment containing an inactive HTML element, and an inline comment. In AsciiDoc and reStructuredText, inline comments move before their containing block because these languages do not provide native inline comments. Comment grouping and whitespace around delimiters may change.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/comments.html"></tp-markup-converter>
+
+<h2 id="breaks">Breaks</h2>
+
+<h3 id="example-breaks">Thematic breaks</h3>
+<p>Separate topics with a thematic break.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/breaks.html"></tp-markup-converter>
+
+<h2 id="attributes-and-substitutions">Attributes and substitutions</h2>
+
+<h3 id="example-attributes">Attributes and substitutions</h3>
+<p>Attribute references are evaluated before conversion; other formats receive their resulting text.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/attributes.adoc"></tp-markup-converter>
+
+<h2 id="text-replacements">Text replacements</h2>
+
+<h3 id="example-replacements">Text replacements</h3>
+<p>Compare the resulting typographic characters; the original shorthand need not survive conversion.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/replacements.adoc"></tp-markup-converter>
+
+<h2 id="escaping-substitutions">Escaping substitutions</h2>
+
+<h3 id="example-escaping">Escaping markup</h3>
+<p>HTML character references produce literal characters. Each target language escapes those characters using its own syntax.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/escaping.html"></tp-markup-converter>
+
+<h2 id="bibliography">Bibliography</h2>
+
+<h3 id="example-bibliography">Bibliographic references</h3>
+<p>Compare the citation link and its bibliography entry.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/bibliography.adoc"></tp-markup-converter>
+
+<h2 id="footnotes">Footnotes</h2>
+
+<h3 id="example-footnotes">Footnotes</h3>
+<p>Compare note references and note content.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/footnotes.adoc"></tp-markup-converter>
+
+<h2 id="markdown-compatibility">Markdown compatibility</h2>
+
+<h3 id="example-markdown-compatibility">Shared shorthand</h3>
+<p>AsciiDoc accepts selected Markdown-like forms. This does not make the two grammars interchangeable.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/markdown-compatibility.adoc"></tp-markup-converter>
+
+<h2 id="tp-additions">TP additions</h2>
+
+<h3 id="example-mathematics">Mathematics</h3>
+<p>Beyond the Quick Reference: compare inline and display formulas.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/mathematics.tex"></tp-markup-converter>
+
+<h3 id="example-custom-elements">Custom elements</h3>
+<p>Beyond the Quick Reference: compare TP component notation in each language.</p>
+<tp-markup-converter show-code src="docs/markup-cheatsheet-examples/custom-elements.html"></tp-markup-converter>

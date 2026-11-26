@@ -1,0 +1,2 @@
+AsciiDoc:: A markup language.
+TP AsciiDoc:: The web adaptation used by these examples.

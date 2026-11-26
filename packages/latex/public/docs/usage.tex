@@ -1,0 +1,29 @@
+\usepackage{hyperref}
+\section*{Using the library}
+The package API requires a browser DOM. Under Node.js, provide a DOM before importing the package. The host document must use standards mode.
+\subsection*{Render a document}
+\wcTpCodeEditor[language=javascript,readonly]{
+\wcScript[type=tp/javascript]!
+import { createLatexStyles, renderLatexInto } from "@tp/tp-latex";
+document.head.append(createLatexStyles("/assets/latex.js/"));
+renderLatexInto(document.querySelector("#document"), source);
+!
+}
+Serve the LaTeX.js CSS and fonts at the supplied base URL. The library does not install styles or import custom-element definitions automatically. Register the components used by the document, including the math renderer, in the host page or its preview iframe.
+\subsection*{Rendering functions}
+\begin{description}
+\item[renderLatexToFragment] Returns a DocumentFragment.
+\item[renderLatexToHtml] Returns serialised HTML.
+\item[renderLatexInto] Replaces the target content after successful parsing; an error preserves the previous content.
+\item[createTpLatexParser] Returns render, fragment and renderInto methods. Each call starts with fresh counters and generator state.
+\item[createLatexStyles] Returns stylesheet links for an explicit resource base URL.
+\end{description}
+\subsection*{Options}
+Hyphenation is disabled by default. The language option concerns hyphenation and is distinct from Babel. AllowedTags restricts the tags accepted by element commands; allowRawHtml controls raw HTML support. These are functional restrictions, not an HTML sanitiser: render only trusted source or apply an appropriate application-level trust policy.
+The normalizeComponentLists option controls semantic list adaptation inside custom elements.
+\subsection*{Reference and implementation}
+\begin{itemize}
+\item \href{api/index.html}{Generated API reference}
+\item \href{https://github.com/tp-web-lab/tp-latex}{Library source and tests}
+\item \href{https://latex.js.org/}{Upstream LaTeX.js documentation}
+\end{itemize}

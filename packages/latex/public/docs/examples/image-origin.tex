@@ -1,0 +1,11 @@
+\usepackage{graphicx}
+
+Compare rotation around the top-left corner and a percentage origin.
+
+\includegraphics[width=120px,angle=15,origin={left top}]{/logo-tp.svg}
+
+\includegraphics[width=120px,angle=15,origin={25% 75%}]{/logo-tp.svg}
+
+\includegraphics[width=120px,transform={translate(12px, -4px) rotate(20deg) scale(0.8, 1.2) skewX(10deg)},attributes={\%7B\%22title\%22\%3A\%22Compound\%20transform\%22\%7D}]{/logo-tp.svg}
+
+\includegraphics[width=120px,transform={perspective(600px) rotateX(calc(20deg + var(--tilt, 5deg))) translate3d(clamp(0px, 5vw, 30px), 0px, 20px)}]{/logo-tp.svg}

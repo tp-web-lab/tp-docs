@@ -1,0 +1,11 @@
+{
+  "extends": [
+    "./base.json"
+  ],
+  "name": "@tp/tp-latex API",
+  "entryPoints": [
+    "../../../tp-latex/src/tp-latex.ts"
+  ],
+  "tsconfig": "../../../tp-latex/tsconfig.json",
+  "out": "../../packages/latex/public/api"
+}

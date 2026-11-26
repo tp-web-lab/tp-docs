@@ -1,0 +1,13 @@
+{
+  "name": "@tp/docs-latex",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../scripts/build-api.mjs latex && vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@tp/tp-components": "link:../../../tp-components"
+  }
+}

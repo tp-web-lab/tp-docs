@@ -1,0 +1,34 @@
+\usepackage{multimedia}
+\tpAttributes[id={empty}]{\begin{figure}
+
+\end{figure}}
+\tpAttributes[id={empty-caption}]{\begin{figure}
+Before.
+
+\tpAttributes[class={blank}]{\caption{}}
+
+After.
+\end{figure}}
+\tpAttributes[id={outer}]{\begin{figure}
+Before.
+
+\tpAttributes[id={inner}]{\begin{figure}
+Inner.
+
+\caption{Inner caption.}
+\end{figure}}
+
+\caption{Outer caption.}
+\end{figure}}
+\tpAttributes[id={outer}]{\begin{figure}
+\tpAttributes[id={inner}]{\begin{figure}
+\caption{}
+\end{figure}}
+
+\caption{}
+\end{figure}}
+\movie[showcontrols=true,children-order={t0,s0,b0,s1,b1},preload=unset,sources={[\{"src":"/docs/adaptation-assets/waterfall.mp4","type":"video/mp4","id":"movie-source","data-quality":"high"\},\{"src":"/docs/adaptation-assets/waterfall.mp4","type":"video/webm"\}]},tracks={[\{"src":"/docs/adaptation-assets/captions.vtt","kind":"captions","default":true,"data-role":"primary","tp-attributes":"\%7B\%22title\%22\%3A\%22First\%5Cnsecond\%22\%7D"\}]},fallback=true]{First fallback.
+
+Last fallback.}{}\sound[showcontrols=false,children-order={b0,s0,b1,t0},fallback-unwrap={0,1},preload=unset,sources={[\{"src":"/docs/adaptation-assets/melody.wav","type":"audio/wav"\}]},tracks={[\{"src":"/docs/adaptation-assets/captions.vtt","kind":"captions"\}]},fallback=true]{Before \textbf{audio}.
+
+After \textit{audio}.}{}

@@ -1,0 +1,48 @@
+:sectnums:
+:sectnumlevels: 3
+:sectnum-start: 2.3
+:figure-numbering:
+:figure-start: 7
+:figure-caption: Figure
+:figure-prefix: "2."
+:table-numbering:
+:table-start: 1
+:table-caption: Table
+:table-prefix: ""
+:code-numbering:
+:code-start: 1
+:listing-caption: Code
+:code-prefix: ""
+
+[[results]]
+== Results
+
+[[detail]]
+=== Detail
+
+.An illustration
+[caption=""]
+image::/docs/adaptation-assets/numbering.svg["Diagram"]
+
+[[measurements]]
+.Measurements
+[caption="",cols="<,<",options="header,autowidth"]
+|===
+.<|Name
+.<|Value
+
+.<|A
+.<|1
+
+|===
+
+[example,figure-layout="1:1:blocks;caption-present=true"]
+====
+[source,scheme,literal-tail="%0A"]
+----
+(+ 1 2)
+
+----
+
+Calculation
+====

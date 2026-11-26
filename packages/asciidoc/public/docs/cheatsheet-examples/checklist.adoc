@@ -1,0 +1,3 @@
+* [x] Open the example
+* [ ] Change its source
+* [ ] Review the result

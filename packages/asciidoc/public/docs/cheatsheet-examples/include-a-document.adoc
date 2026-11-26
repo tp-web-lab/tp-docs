@@ -1,0 +1,1 @@
+include::/docs/cheatsheet-examples/included-fragment.adoc[]

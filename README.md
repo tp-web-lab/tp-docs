@@ -11,6 +11,8 @@ Documentation workspace for the TP web ecosystem. This is an independent pnpm wo
 | `@tp/docs-markdown` | Markdown | http://127.0.0.1:4322/ |
 | `@tp/docs-asciidoc` | AsciiDoc | http://127.0.0.1:4323/ |
 | `@tp/docs-restructuredtext` | reStructuredText | http://127.0.0.1:4324/ |
+| `@tp/docs-latex` | LaTeX | http://127.0.0.1:4325/ |
+| `@tp/docs-cheatsheet` | Comparative markup cheatsheet | http://127.0.0.1:4326/ |
 
 `shared/` owns the Vite configuration, navigation and styles. Each package owns its HTML entry and `public/docs/` content.
 
@@ -40,6 +42,8 @@ pnpm dev
 | `pnpm dev:markdown` | Markdown | 4322 |
 | `pnpm dev:asciidoc` | AsciiDoc | 4323 |
 | `pnpm dev:restructuredtext` | reStructuredText | 4324 |
+| `pnpm dev:latex` | LaTeX | 4325 |
+| `pnpm dev:cheatsheet` | Comparative cheatsheet | 4326 |
 | `pnpm dev:jt-vr` | JT VR example (sibling `tp-examples`) | 4316 |
 
 `pnpm dev:jt-vr` forwards to the existing example in `../tp-examples`; keep that checkout next to `tp-docs` and install its dependencies first. It starts the example independently and does not add it to the documentation build.
@@ -53,7 +57,7 @@ pnpm build
 pnpm preview
 ```
 
-The build clears `dist/` and creates the portal at its root, with the four documentations under their respective subdirectories. Preview serves the complete collection at http://127.0.0.1:4330/. Its separate port allows development and preview servers to run at the same time. Relative asset and navigation URLs also support deployment under a URL prefix.
+The build clears `dist/` and creates the portal at its root, with the five language/component documentations and the comparative cheatsheet under their respective subdirectories. Preview serves the complete collection at http://127.0.0.1:4330/. Its separate port allows development and preview servers to run at the same time. Relative asset and navigation URLs also support deployment under a URL prefix.
 
 The compiled component runtime is copied into each site's output, following the existing tp-examples convention. This is a starting point; runtime distribution and automated deployment can be refined separately. Build output is not committed. No GitHub Pages deployment is configured yet.
 
@@ -63,18 +67,18 @@ Every entry loads `./@tp/tp-components/tp-loader.js`. Add TP elements to an HTML
 
 ## Migration status
 
-The four TypeDoc references are integrated here, and migration of the guides has started with Markdown. Other documentation, examples, tests, coverage and Lighthouse reports remain in their original repositories. Migrate them incrementally, preserving links, assets and generated report workflows. The current component runtime is supplied by the local checkout; this repository does not yet pin or publish that runtime.
+The five TypeDoc references are integrated here, and migration of the guides has started with Markdown. Other documentation, examples, tests, coverage and Lighthouse reports remain in their original repositories. Migrate them incrementally, preserving links, assets and generated report workflows. The current component runtime is supplied by the local checkout; this repository does not yet pin or publish that runtime.
 
 ## TypeDoc API references
 
 API comments remain in each library's TypeScript sources. This workspace owns the
 shared TypeDoc configuration, generation and publication of their HTML references.
-Place the four library checkouts alongside `tp-docs` and install their workspace
+Place the five library checkouts alongside `tp-docs` and install their workspace
 dependencies before generating references. `tp-components` must also be built to
 provide the live HTML example previews.
 
 ```sh
-pnpm api:build                    # All four references
+pnpm api:build                    # All five references
 pnpm api:build:components         # One reference
 pnpm api:build:markdown
 pnpm api:build:asciidoc
@@ -140,3 +144,21 @@ The Markdown site has a dedicated `pandoc-markdown.md` page with a lite Markdown
 Regenerate the page and example files with `node scripts/build-pandoc-markdown-page.mjs`. Rendering without an exception is only a smoke check: review the output against the manual and Pandoc before changing a status. Images and placeholder link destinations use bundled fixtures. Preserve unsupported syntax to expose actual differences instead of silently translating it into TP syntax.
 
 Every Partial or Not supported Pandoc example must define `workaround.explanation` in the manifest, with optional `workaround.source` for a copyable TP Markdown rewrite. The generator rejects missing explanations and chooses code fences that safely contain nested code blocks. Check rewritten sources against the current TP renderer, retain the original viewer source, and explicitly state remaining differences (including export-only behavior and citeproc).
+
+## LaTeX documentation
+
+`@tp/docs-latex` documents the `@tp/tp-latex` implementation in native `.tex` pages, with editable examples and a generated TypeDoc reference.
+
+- `pnpm dev:latex`: http://127.0.0.1:4325/
+- `pnpm api:build:latex`: generate the library API.
+- `pnpm docs:latex:check`: parse every guide page and example with the local library.
+- The production build includes `dist/latex/`.
+
+Keep the sibling `tp-latex` checkout built. Examples include local image, video and audio assets.
+
+
+## Comparative cheatsheet
+
+`packages/cheatsheet` (`@tp/docs-cheatsheet`) owns the comparative markup guide, its 33 editable `tp-markup-converter` examples, local media, included fragments and conversion audits. HTML is the default source language; examples of language-specific features retain their original source language. Code and rendered output remain visible together.
+
+Start it with `pnpm dev:cheatsheet`. The production build lives in `dist/cheatsheet/`. The home panel links to this package in both development and production. The former home routes `docs/markup-cheatsheet.html` and `docs/markup-cheatsheet-audit.html` redirect to their new locations and preserve anchors. The separate HTML cheatsheet remains in `home`.

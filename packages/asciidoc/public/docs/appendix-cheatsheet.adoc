@@ -1,0 +1,229 @@
+= TP AsciiDoc cheat sheet
+:showtitle:
+
+A compact reference for writing documents with TP AsciiDoc: native syntax and useful TP additions. These examples are written for this guide. Each viewer is an independent document; definitions, attributes and references do not affect the other examples.
+
+The editable examples use https://tp-web-lab.github.io/tp-components/#/components/asciidoc-viewer/index.md[`tp-asciidoc-viewer`] from `@tp/tp-components` in lite mode. Use Show code to edit an example and compare its result. See link:base.adoc[Base] and link:extensions.adoc[Extensions] for the full guide.
+
+[tp-toc,position=end]
+====
+====
+
+== Document and text
+
+=== Headings and paragraphs
+
+Use equals signs for heading levels and a blank line between paragraphs.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/headings-and-paragraphs.adoc]
+====
+====
+
+=== Line breaks and literal text
+
+A plus at the end of a line forces a line break. Indentation creates literal text.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/line-breaks-and-literal-text.adoc]
+====
+====
+
+=== Text formatting
+
+Use stars, underscores and backticks for strong text, emphasis and inline code.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/text-formatting.adoc]
+====
+====
+
+=== Attributes and substitutions
+
+Declare document attributes before the body and reference them with braces.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/attributes-and-substitutions.adoc]
+====
+====
+
+=== Links and anchors
+
+Give a section an ID and use a cross-reference to link to it.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/links-and-anchors.adoc]
+====
+====
+
+== Lists and quotations
+
+=== Nested lists
+
+Repeat the marker for each nesting level.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/nested-lists.adoc]
+====
+====
+
+=== Checklist
+
+Use empty or checked boxes for task items.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/checklist.adoc]
+====
+====
+
+=== Description lists
+
+Put the term before a double colon.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/description-lists.adoc]
+====
+====
+
+=== Block quotation
+
+Use a quote block and provide its attribution.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/block-quotation.adoc]
+====
+====
+
+=== Admonitions
+
+NOTE, TIP, IMPORTANT, WARNING and CAUTION become TP callouts.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/admonitions.adoc]
+====
+====
+
+== Tables
+
+=== Table, caption and alignment
+
+Use column specifiers for alignment and enable the heading row.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/table-caption-and-alignment.adoc]
+====
+====
+
+=== Merged cells
+
+Prefix a cell with a span: 2+ merges two columns.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/merged-cells.adoc]
+====
+====
+
+=== Rich table cells
+
+An a cell is parsed as AsciiDoc and can contain blocks.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/rich-table-cells.adoc]
+====
+====
+
+=== Column widths
+
+TP table options preserve absolute and mixed widths.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/column-widths.adoc]
+====
+====
+
+== Code, math and references
+
+=== Source blocks
+
+The source language enables syntax highlighting.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/source-blocks.adoc]
+====
+====
+
+=== Code callouts
+
+Number a code annotation and describe it below the listing.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/code-callouts.adoc]
+====
+====
+
+=== Mathematics
+
+Use latexmath or asciimath for inline formulas and display blocks.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/mathematics.adoc]
+====
+====
+
+=== Footnotes
+
+Define a note at its first use and reuse its ID.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/footnotes.adoc]
+====
+====
+
+=== Bibliography
+
+Define a bibliographic anchor and cite it with a cross-reference.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/bibliography.adoc]
+====
+====
+
+=== Keyboard and menu notation
+
+Enable experimental before using keyboard and menu macros.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/keyboard-and-menu-notation.adoc]
+====
+====
+
+== Media, elements and includes
+
+=== Images and captions
+
+Use image: inline and image:: for a standalone figure.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/images-and-captions.adoc]
+====
+====
+
+=== Audio and video
+
+Native media macros create browser media controls.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/audio-and-video.adoc]
+====
+====
+
+=== Nested custom elements
+
+Use longer matching equals-sign fences to distinguish nested components.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/nested-custom-elements.adoc]
+====
+====
+
+=== Inline custom elements
+
+Use an inline element when the component can appear inside a paragraph.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/inline-custom-elements.adoc]
+====
+====
+
+=== Include a document
+
+The included file is interpreted as AsciiDoc.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/include-a-document.adoc]
+====
+====
+
+=== Include source code
+
+Place include inside a source block to display the file as code.
+
+[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/include-source-code.adoc]
+====
+====
+

@@ -1,0 +1,21 @@
+\usepackage{listings}
+\lstset{language=JavaScript,breaklines=true,tabsize=2}
+
+\begin{lstlisting}[caption={A JavaScript function},label=listing-square,numbers=left,firstnumber=100]
+// This is code, not LaTeX: %, { }, and \textbf stay literal.
+function square(value) {
+  return value * value;
+}
+console.log(square(7));
+\end{lstlisting}
+
+Inline code: \lstinline|square(7)|.
+
+\begin{lstlisting}[language=Python,caption={A local language override}]
+for number in range(4):
+    print(number ** 2)
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,theme=dark,numbers=left,firstnumber=20]
+print("Explicit dark theme")
+\end{lstlisting}

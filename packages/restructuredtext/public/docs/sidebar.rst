@@ -5,3 +5,5 @@
   * `Interpreted Text Roles <roles.rst>`_
 
 * `Extensions <extensions.rst>`_
+
+* `TP reStructuredText cheat sheet <appendix-cheatsheet.rst>`_

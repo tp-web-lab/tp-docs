@@ -6,7 +6,7 @@ function tpApiEnhancePage() {
   navigation.setAttribute('aria-label', 'Documentation links');
   navigation.style.cssText = 'display:flex;gap:1rem;flex-wrap:wrap;padding:1rem;';
   const localDevelopment = ['127.0.0.1', 'localhost'].includes(location.hostname)
-    && ['4321', '4322', '4323', '4324'].includes(location.port);
+    && ['4321', '4322', '4323', '4324', '4325'].includes(location.port);
   const portal = localDevelopment
     ? new URL(`http://${location.hostname}:4320/api/index.html`)
     : new URL('../api/index.html', tpApiSiteRoot);

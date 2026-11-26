@@ -1,0 +1,16 @@
+:toc: macro
+:toc-title: Contents
+
+toc::[]
+
+== Preparation
+
+Read the guide.
+
+== Practice
+
+Edit the examples.
+
+=== Review
+
+Compare the results.

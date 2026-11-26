@@ -1,0 +1,13 @@
+\usepackage[french,english]{babel}
+\usepackage{csquotes,hyperref}
+\tpAttributes[id={Part\_A},class={note},lang={en},data-kind={example}]{\section*{A multilingual heading}}
+
+\begin{otherlanguage}{french}
+Bonjour \foreignlanguage{english}{world}.
+\end{otherlanguage}
+
+\tpAttributes[lang={en},cite={https://example.org}]{\begin{displayquote}
+A quotation with \textbf{emphasis}.
+\end{displayquote}}
+
+\href{#Part_A}{Back to the heading}

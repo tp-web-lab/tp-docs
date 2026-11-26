@@ -1,0 +1,5 @@
+[source,python,linenums,start=20,role="tp-dark",literal-tail="%20%0A"]
+----
+  if ready:
+	print("ready")
+----

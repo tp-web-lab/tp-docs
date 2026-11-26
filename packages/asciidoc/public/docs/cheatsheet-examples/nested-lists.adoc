@@ -1,0 +1,8 @@
+* Read
+* Practice
+** Edit the source
+** Compare the result
+
+.Ordered steps
+. Prepare
+. Review

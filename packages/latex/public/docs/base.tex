@@ -1,0 +1,92 @@
+\usepackage{hyperref}
+\section*{Base}
+LaTeX.js provides a browser-oriented subset of LaTeX. This is not a TeX distribution and does not compile arbitrary desktop LaTeX documents.
+\subsection*{Documents and fragments}
+A complete document uses \verb|\documentclass{article}|, a preamble, and \verb|\begin{document}| through \verb|\end{document}|.
+Fragments are also accepted. When package declarations require an envelope, the adapter supplies the article class and document environment. Fragments containing \verb|\chapter| automatically use the report document class internally; no explicit document envelope is required. An explicitly opened document must still be closed.
+\subsection*{Document title}
+Use \verb|\title|, \verb|\author| and \verb|\date| followed by \verb|\maketitle|. The output is a semantic header with the class document-title, an h1 title and author/date paragraphs. Inline emphasis and author line breaks are preserved. Centering, typography and spacing come from tp-base, not inline parser styles. Print-page geometry is not reproduced.
+\wcTpLatexViewer[lite,src={examples/document-title.tex}]{}
+
+\subsection*{Text, headings and lists}
+Use \verb|\section| and \verb|\subsection| for headings; their starred forms omit numbering. Use \verb|\textbf| and \verb|\emph| for formatting. Use \verb|\texttt{...}| for inline code. Bold and italic text use native strong and em elements. Inline code produces a semantic HTML code element; its appearance and brand color come from the shared TP stylesheet. Blank lines separate paragraphs. The environments \texttt{itemize}, \texttt{enumerate} and \texttt{description} provide lists.
+\wcTpLatexViewer[lite,src={examples/basics.tex}]{}
+
+\subsection*{Alignment and paragraph environments}
+The environments center, flushleft and flushright retain paragraphs and express an explicit alignment through shared TP classes. Their styles belong to tp-base, not the parser.
+\wcTpLatexViewer[lite,src={examples/environment-center.tex}]{}
+\wcTpLatexViewer[lite,src={examples/environment-flushleft.tex}]{}
+\wcTpLatexViewer[lite,src={examples/environment-flushright.tex}]{}
+
+Quote and quotation produce semantic blockquote elements. Quotation additionally indents paragraphs after the first through the shared tp-quotation class.
+\wcTpLatexViewer[lite,src={examples/environment-quote.tex}]{}
+\wcTpLatexViewer[lite,src={examples/environment-quotation.tex}]{}
+
+Verse preserves explicit line breaks and blank-line stanza boundaries. Shared styles provide hanging indentation; print-page line breaking is not reproduced.
+\wcTpLatexViewer[lite,src={examples/environment-verse.tex}]{}
+
+Verbatim preserves its body as pre/code without interpreting commands, markup or unbalanced braces. The opening delimiter's first line break is excluded; the rest, including trailing line breaks, is retained. The starred variant is not implemented.
+\wcTpLatexViewer[lite,src={examples/environment-verbatim.tex}]{}
+
+\subsection*{Minipages}
+\verb|\begin{minipage}[position][height][inner-position]{width}| creates a width-constrained container. Positions t, c and b select outer and inner alignment; c is the default. Width accepts a positive CSS length or a multiple of linewidth, textwidth or columnwidth, represented as a percentage of the containing block. The optional height is retained. Relative dimensions follow CSS containment rather than TeX page dimensions. The s stretching mode, minipage-specific footnote counters and print-page composition are not implemented.
+\wcTpLatexViewer[lite,src={examples/environment-minipage.tex}]{}
+
+\subsection*{Tabbing}
+Tabbing becomes a semantic table with shared borderless styling. The commands \verb|\=|, \verb|\>| and \verb|\\| define columns, advance to the next column and finish a row. A row ending in \verb|\kill| supplies hidden sizing content; it is excluded from accessibility output. The commands \verb|\+| and \verb|\-| adjust subsequent row indentation, and \verb|\<| moves back at the start of a row.
+\wcTpLatexViewer[lite,src={examples/environment-tabbing.tex}]{}
+Column widths use browser intrinsic table sizing, not exact TeX tab-stop measurements. Pushtabs, poptabs, right-hand tabs, explicit horizontal spacing and row-spacing options are outside this subset; unsupported tab commands and undefined stops produce errors.
+
+\subsection*{Thematic breaks}
+Use \verb|\hrule| for a thematic break. It produces a semantic HTML rule and requires no package.
+
+\subsection*{Mathematics}
+Use \verb|$...$| or \verb|\(...\)| inline and \verb|\[...\]| for display mathematics. The adapter retains the TeX expression in a declarative math element; its browser renderer loads MathJax when needed. The conversion API returns before this asynchronous rendering finishes.
+Use \texttt{aligned} inside display mathematics, or the native AMS display environments documented in \href{packages.tex}{Packages and limits}. Equation, align, alignat, flalign, gather and multline support starred forms, numbering and references. Numbered display equations use the full available text width: MathJax centers the formula and places its number at the right edge. The shared tp-base styles retain this layout when the container is resized. On narrow screens, oversized formulas remain horizontally scrollable.
+In interactive TP documents, labelled equations use tp-equanum definitions and tp-ref references. Hover or focus a reference to preview the equation without leaving the paragraph. The mathematical block and its original number remain unchanged. For align, alignat, flalign, gather and eqnarray, the preview shows only the referenced row with its number. A multline equation retains its complete-group preview. The standalone JavaScript renderer enables this with the equations option set to components; its default retains ordinary HTML links.
+\wcTpLatexViewer[lite,src={examples/equation-previews.tex}]{}
+
+The core environments \texttt{math} and \texttt{displaymath} are equivalent to inline and unnumbered display delimiters respectively. Eqnarray uses three aligned columns and numbers each row; eqnarray* is unnumbered. They require no package declaration. Eqnarray shares the equation counter with the AMS environments; nonumber and notag suppress a row number, while label and eqref provide references.
+\wcTpLatexViewer[lite,src={examples/core-math-environments.tex}]{}
+Conversions retain formulas, inline/display mode, resolved equation numbers and links. The inline and display environment spellings may become equivalent delimiters; eqnarray stays native. Original counter commands and label declarations are not reconstructed from resolved HTML.
+\subsection*{Labels and hyperlinks}
+Prefer \verb|\label| and \verb|\ref| to manually written HTML anchors. With hyperref, \verb|\href{URL}{text}| creates links, including links to another page of this guide. A web page has no fixed printed pagination; page references do not provide PDF page numbers.
+For an unnumbered destination, use \verb|\hypertarget{name}{text}| and link to it with \verb|\href{#name}{text}|. Target identifiers are preserved literally, without typographic ligatures or hyphen substitutions.
+\wcTpLatexViewer[lite,src={examples/references.tex}]{}
+
+
+\subsection*{Bibliographies and citations}
+The standard \texttt{thebibliography} environment contains \verb|\bibitem{key}| entries. Entries retain their order and receive numeric labels; \verb|\bibitem[Label]{key}| supplies a custom label. Formatting, links and paragraphs remain part of the LaTeX content.
+\verb|\cite{key}| links to an entry, including forward references. Use \verb|\cite{first,second}| for multiple entries and \verb|\cite[p. 12]{key}| for a trailing note. Each key must be unique and defined in this document. Unknown keys, duplicate keys, misplaced items and nested bibliographies produce errors.
+\wcTpLatexViewer[lite,src={examples/bibliography.tex}]{}
+The HTML contains a section, a heading and a definition list with bracketed labels and entry bodies. Shared TP styles provide its appearance. The heading uses refname (References or the Babel caption); the widest-label argument, such as 99, is consumed without imposing a print width. Each bibliography restarts numbering. For external BibTeX databases, use amsplain for numeric labels or amsalpha for alphabetic labels. TP hosts load the database relative to the source document; the file extension is optional. Comma-separated database names are accepted. Only cited records are included, plus those selected with \verb|\nocite{key}|; \verb|\nocite{*}| selects every record. Sorting by author, year and title determines the numeric labels.
+\wcTpLatexViewer[lite,src={examples/amsplain.tex}]{}
+\subsubsection*{Alphabetic references: amsalpha}
+Use \verb|\bibliographystyle{amsalpha}| with the same database-loading syntax. This example cites the books in reverse order and includes two works by the same author in the same year. The labels remain sorted and use suffixes to distinguish the two Knuth records.
+\wcTpLatexViewer[lite,src={examples/amsalpha.tex}]{}
+The example loads \href{examples/amsalpha.bib}{amsalpha.bib}. Labels combine surname prefixes or initials and the last two year digits, such as Knu84a, Knu84b and Lam94. Up to four authors contribute initials; five or more contribute the first three initials followed by a superscript plus. Protected corporate names, common TeX accents, surname particles and editor names are supported. Without authors or editors, the key field or citation key supplies the prefix. Missing years are omitted.
+
+Sorting starts with the label and full year, then the author, year and title. Collision suffixes depend only on selected records, with up to 26 collisions. As in the original style, equal two-digit year labels from different centuries do not receive disambiguating suffixes. Repeated authors are written in full rather than replaced by a print rule; the superscript plus is a Unicode character. References, hover previews and conversions preserve these alphabetic labels.
+
+\subsubsection*{Shared formatting and limits}
+The numeric example loads \href{examples/amsplain.bib}{amsplain.bib}. Try reversing the citation order: labels retain their sorted order. The implementation supports article, book and misc records, protected titles and corporate authors, string macros and concatenation. Titles use emphasis, journal volumes are bold, and references retain years, issue numbers, pages and the publication fields appropriate to their type. Explicit links in howpublished or note are retained; DOI and URL fields are not appended by the original amsplain style.
+
+In the JavaScript API, loadLatexBibliographyFiles(source, load) delegates each database read to the supplied asynchronous loader. Pass the resulting filename-to-content map as bibliographyFiles to renderLatexToFragment. The synchronous renderer itself performs no network requests. Interactive TP hosts produce tp-biblio entries, tp-ref citations with previews and a tp-listof list; shared styles remain in tp-base.
+
+Limits: one bibliography and one amsplain or amsalpha declaration per document. Other record types, crossref, bysame and mrnumber formatting report an error. There is no arbitrary BST interpreter, CSL style engine, natbib/biblatex support or starred citation syntax. Complex BibTeX name forms and print spacing are not fully reproduced. Conversion to another markup language preserves the resolved entries and citations rather than the external database declarations. The Math OpenAI example checks all nine records against output generated by the official BibTeX style.
+
+\subsection*{Images and tables}
+The graphicx adaptation provides \verb|\includegraphics|. Files are resolved relative to the host document. Use explicit dimensions when appropriate.
+\wcTpLatexViewer[lite,src={examples/image.tex}]{}
+
+A basic \texttt{tabular} supports l, c and r columns, vertical rules and \verb|\hline|. A surrounding \texttt{table} with \verb|\caption| supplies a centred caption below it. The table stays in document order instead of floating across printed pages.
+The parser emits a semantic table with a caption; it does not centre the table by default. An explicit \verb|\centering| declaration is represented by a class for the host stylesheet. The \texttt{figure} environment with \verb|\includegraphics| and \verb|\caption| similarly produces a figure and its legend, without injecting presentation styles.
+For merged cells, column widths and vertical alignment, see the supported tabularray subset in \href{packages.tex}{Packages and limits}.
+
+
+\subsection*{Automatic table of contents}
+\verb|\tableofcontents| generates a linked heading hierarchy as semantic HTML, without page numbers or injected presentation styles. In TP LaTeX, unnumbered headings are included as well.
+\wcTpLatexViewer[lite,src={examples/toc.tex}]{}
+
+\subsection*{Alphabetical indexes}
+Use the imakeidx adaptation to collect terms, subentries and named indexes with links to their occurrences. See \href{packages.tex}{Indexes with imakeidx} for the supported syntax and an editable example.

@@ -70,6 +70,17 @@ Put a term on a line and introduce each definition with `:` or `~`. A blank line
 ::: tp-markdown-viewer {lite src="extensions-examples/definitions.md"}
 :::
 
+### Custom list markers and spacing
+
+The TP list options preserve explicit marker templates, starting values, continuation and spacing on native list items. Use list-label with @1, @a, @A, @i or @I for counters and @@ for a literal at sign. list-start sets the first counter; list-resume=true resumes the preceding list of the same kind and nesting depth. list-itemsep, list-topsep and list-leftmargin accept nonnegative lengths.
+
+Per-item markers use list-item-labels="1=Special; 3=!": positions start at 1 within the list, and omitted items retain their normal marker. Percent-encode semicolons, equals signs and other special characters inside a label. Rich per-item markers use list-item-markup instead of list-item-labels. Each value contains inline markup in the current language, percent-encoded when needed to protect attribute syntax (for example, Markdown bold uses 1=%2A%2AA%2A%2A). The marker is rendered by the same parser as the list. Plain labels remain literal. Positions are one-based, and nested lists have independent labels.
+
+Put the options in a trailing attribute list.
+
+::: tp-markdown-viewer {lite src="extensions-examples/list-options.md"}
+:::
+
 ## Tables {#tables}
 
 ### Pipe tables
@@ -81,7 +92,7 @@ Separate cells with pipes and place a separator row after the header. Colons in 
 
 ### MultiMarkdown tables
 
-TP Markdown uses `markdown-it-multimd-table`, which implements an extension of [MultiMarkdown table syntax](https://fletcher.github.io/MultiMarkdown-6/syntax/tables.html). The `multiline`, `rowspan`, `headerless` and `multibody` options are enabled by default.
+TP Markdown uses [`markdown-it-multimd-table-ext`](https://github.com/jppellet/markdown-it-multimd-table-ext), which implements an extension of [MultiMarkdown table syntax](https://fletcher.github.io/MultiMarkdown-6/syntax/tables.html). The `multiline`, `rowspan`, `headerless` and `multibody` options are enabled by default.
 
 - Adjacent pipes (`||`) merge columns.
 - `^^` merges a cell into the cell above it.
@@ -90,10 +101,36 @@ TP Markdown uses `markdown-it-multimd-table`, which implements an extension of [
 - Starting with the separator row omits the header.
 - A blank line between body rows starts another `tbody`.
 - `[Caption]` before or after the table supplies its caption.
+- `^---` and `v---` in the separator row select top or bottom vertical alignment for a column.
+- At the beginning of a cell, `[^]`, `[=]` and `[v]` select top, middle and bottom alignment.
+- `[<]`, `[><]` and `[>]` override horizontal alignment for one cell; combine directions, for example `[>v]`, to align right and bottom.
 
 A blank line creates a separate table body (`tbody`), not a footer (`tfoot`).
 
 ::: tp-markdown-viewer {lite src="extensions-examples/multimd-tables.md"}
+:::
+
+Try changing the alignment markers below. A cell marker overrides its column setting. Escape a literal marker, for example `\[v]`, to display it as text.
+
+::: tp-markdown-viewer {lite src="extensions-examples/table-alignments.md"}
+:::
+
+### Explicit column widths
+
+The TP attributes `column-widths`, `table-width` and `table-layout` extend native MultiMarkdown tables. Supply one width per logical column, including columns covered by a merged cell. Supported widths are `px`, `pt`, `em`, `rem`, `ex`, `cm`, `mm`, `in`, `%`, `auto`, `*` and positive weighted shares such as `2*`. Percentages refer to the table width. Flexible columns share the remaining space after the other columns. The TP host updates their pixel widths when the container changes, because mixed CSS calculations on `col` are not sufficient in browsers.
+
+`table-width` sets an explicit total width; a flexible table defaults to `100%` when omitted. `table-layout` accepts `auto` or `fixed`. Other defaults remain in the host stylesheet. Absolute lengths remain preferred column widths subject to the HTML table layout algorithm: a table wider than the sum of its fixed columns may expand them, and content can impose a minimum width. These are TP options, not CommonMark syntax.
+
+::: tp-markdown-viewer {lite src="extensions-examples/column-widths.md"}
+:::
+
+#### Custom cell borders
+
+Use the TP `cell-borders` attribute on a native table to preserve explicit cell borders.
+
+Coordinates are one-based row,column pairs, including header rows. Address a merged cell by its top-left origin. Separate entries with semicolons. Each entry uses row,column/property=value; properties are border, border-top/right/bottom/left and their width, style or color longhands. Supported values include lengths, solid/dashed/dotted/double/none/hidden, named and hexadecimal colors, rgb()/hsl() colors and var(--token) references without a fallback. Unspecified borders keep the shared presentation. Invalid syntax, duplicate properties and coordinates outside cell origins are rejected. Border images, rounded corners and !important declarations retain an explicit-element fallback during conversion.
+
+::: tp-markdown-viewer {lite src="extensions-examples/cell-borders.md"}
 :::
 
 ### List tables
@@ -202,6 +239,42 @@ Headings receive generated IDs automatically, so they can be targets of links an
 ::: tp-markdown-viewer {lite src="extensions-examples/anchors.md"}
 :::
 
+Additional heading targets use the `aliases` attribute: `## Results {#results aliases="summary findings"}`. Links to any of these three IDs reach the same heading. Each identifier must be unique and use letters, digits, underscores, dots or hyphens, starting with a letter or underscore.
+
+::: tp-markdown-viewer {lite src="extensions-examples/heading-aliases.md"}
+:::
+
+### Figures, tables and code numbering
+
+Caption numbering is configured independently for each kind of object:
+
+```yaml
+---
+figureNumbering:
+  enabled: true
+  label: Figure
+  start: 1
+  prefix: ""
+tableNumbering:
+  enabled: true
+  label: Table
+codeNumbering:
+  enabled: true
+  label: Code
+---
+```
+
+All three are disabled by default. `start` defaults to `1` and `prefix` to an empty string. The default labels are `Figure`, `Table` and `Code`. Use `label: "Fig."` for an abbreviation or `label: ""` for a number alone. A full stop and a space separate the generated number from the caption.
+
+Numbers are added to image `figcaption`, table `caption`, and the `figcaption` of a figure containing a direct `pre` child. Uncaptioned objects are left unchanged. A listing can be enclosed in a `figure` containing its fenced code and a `figcaption`. Inline images and inline code are not numbered.
+
+Each document has independent counters. For a book split into pages, `prefix: "2."` and `start: 7` begin at `Figure 2.7`. Add `.unnumbered` to an object or its caption to exclude it without advancing the counter. `data-number="12"` on an object resumes its counter at 12. `data-numbering="figure"` keeps a program or table illustration in the figure sequence. Existing textual numbers are not detected or removed: remove them from captions before enabling numbering.
+
+The generated label is ordinary HTML inside the caption, with no parser-defined styles. Its existing links, formatting and destination ID are preserved. Numbering does not create cross-references or synchronize counters between independently loaded pages. The semantic HTML retains the rules separately from generated labels. Conversions through tp-markup-converter reconstruct automatic counters in the target language and on return to Markdown, rather than inserting resolved numbers in the source text.
+
+::: tp-markdown-viewer {mode="simple" src="extensions-examples/object-numbering.md"}
+:::
+
 ### Section numbering
 
 Section numbering is disabled by default. Enable it through the document settings:
@@ -227,12 +300,26 @@ sectionNumbering:
 
 The numbered headings are `1 Introduction`, `1.1 Background`, `1.2 Objectives` and `2 Conclusion`. Excluded headings remain in the table of contents and do not increment or reset counters. The exclusion applies only to that heading: subsequent child headings retain normal numbering. Other classes and IDs can be combined with the marker, for example `# Preface {- #preface .intro}`.
 
+
+For documents split into pages, `start` gives the number of the first numbered heading as an array. With `start: [2, 3]`, a page beginning with `## Symbolic data` receives **2.3**, then its `###` headings receive **2.3.1**, **2.3.2**, and so on. A chapter page can use `start: [2]`. Omit `start` for the usual numbering from 1. Values must be positive integers, and the array length must not exceed `maxLevel`; invalid values are ignored. The first numbered heading should have the level of the array length.
+
+Counters are local to each document, including repeated renders. Mark appendix headings such as local references or lists with `{.unnumbered}`. When replacing numbers previously written in titles, retain their old explicit IDs to preserve existing links.
+
+```yaml
+---
+sectionNumbering:
+  enabled: true
+  maxLevel: 3
+  start: [2, 3]
+---
+```
+
 ::: tp-markdown-viewer {lite src="extensions-examples/numbering.md"}
 :::
 
 ### Table of contents
 
-Insert `[[toc]]` to collect the document headings into a collapsible table of contents. `[[toc:Contents]]` sets its label; `{position=end}` places it at the end side of the layout. The YAML setting `toc.maxLevel` limits the heading depth.
+Insert `[[toc]]` to collect the document headings into a plain linked table of contents, rendered as semantic `<nav>` and nested lists. Its presentation uses the shared TP base stylesheet. `[[toc:Contents]]` sets its label; `{position=end}` places it at the end side of the layout. The YAML setting `toc.maxLevel` limits the heading depth.
 
 ::: tp-markdown-viewer {lite src="extensions-examples/toc.md"}
 :::
@@ -257,6 +344,13 @@ Attach attributes with `{...}`: `#name` supplies an ID, `.name` adds a CSS class
 Place a block attribute list on its own line immediately after the block. Heading attributes can be appended to the heading text. For an inline span, use the [bracketed-span syntax](#bracketed-spans). IDs must be unique within the document.
 
 ::: tp-markdown-viewer {lite src="extensions-examples/attributes.md"}
+:::
+
+### Native language scopes and blockquote attributes
+
+Native headings and paragraphs retain IDs, classes, `lang`, named and boolean attributes through attribute lists. A native blockquote accepts an attribute list after a blank line, outside the `>` block. Inline language scopes use bracketed spans. These attributes are explicit author metadata; they do not introduce default styles.
+
+::: tp-markdown-viewer {lite src="extensions-examples/native-metadata.md"}
 :::
 
 ### HTML and custom elements
@@ -402,6 +496,74 @@ Select each tab, then edit a label or add another panel.
 ::: tp-markdown-viewer {lite src="extensions-examples/tabs.md"}
 :::
 
+## Images and media {#images-and-media}
+
+### Image figures and captions
+
+Put an image on its own line and its caption in square brackets immediately below it. The caption accepts inline Markdown formatting. This TP convention produces a semantic `figure` with `figcaption`; image dimensions remain ordinary image attributes. Add `{figure}` after the image to keep a figure without a caption. An ordinary image without either marker keeps its usual behavior.
+
+::: tp-markdown-viewer {lite src="extensions-examples/image-captions.md"}
+:::
+
+### Compound image figures
+
+The TP figure-layout option groups native content into a semantic figure. Its value starts with caption-index:count:inline or caption-index:count:blocks. The index is zero-based among the figure children, including the leading content blocks; count is the number of caption blocks. Optional figure.NAME=VALUE and caption.NAME=VALUE entries follow, separated by semicolons. Attribute values are percent-encoded. Content stays in native image, paragraph and list syntax; the option contains no HTML. The image-led form remains available; general figures and mixed captions use the native container forms described below.
+
+Start with a native image and add `figure-layout` and `figure-lines`; indent the body by four spaces. The line count includes blank lines.
+
+::: tp-markdown-viewer {lite src="extensions-examples/native-complex.md"}
+:::
+
+### General figures and replacement content
+
+Nested and empty figures are supported, including an empty caption at its original position. In figure-layout, caption-present=true distinguishes an empty caption from no caption. Nested compound blocks retain independent caption ranges. In LaTeX, nested figure environments preserve the HTML structure; they do not implement TeX float placement.
+
+The sources and tracks JSON options accept valid HTML attribute names with string values; track default is boolean. Attribute line breaks are preserved. The children-order option lists each source (s0, s1), track (t0, t1) and replacement-content group (b0, b1) in its original order. Indices are zero-based within each group. Every child must occur exactly once; missing, duplicate and out-of-range references are rejected when the complete body is rendered. The optional fallback-unwrap list identifies native paragraphs whose inline content belongs directly inside the media element. These options contain grouping metadata, not HTML content. The parser consumes all grouping metadata.
+
+The following example includes nested figures, empty captions and interleaved media children. Empty figures intentionally have no visible content; inspect the source to compare their structure.
+
+::: tp-markdown-viewer {lite src="extensions-examples/native-nested.md"}
+:::
+
+General figures can start with a code block, a list or another native block instead of an image. Mixed captions retain both phrasing content and paragraphs. The figure-layout option keeps the caption range; unwrap=N,M identifies temporary paragraph positions whose phrasing content must remain directly inside the figure or caption. These are TP options on native structures, not raw HTML payloads. Default presentation remains the responsibility of the host styles.
+
+The tp-attributes option carries a percent-encoded JSON object when an attribute contains line breaks or tabs. This preserves LF, CRLF, blank lines and tabs exactly; the option is consumed by the parser and does not remain in the HTML pivot. Ordinary single-line attributes keep their usual native notation. The same envelope preserves additional attributes on native audio/video elements. It contains attribute values only, never document content.
+
+Native headings retain their levels and attributes inside quotations and list items. AsciiDoc uses discrete titles in these contexts. RST explicitly marked heading contexts have independent title-adornment scopes; heading-levels preserves the document-wide sequence. Duplicate exact anchors and ambiguous references remain errors.
+
+Native audio/video can retain rich replacement content: text, links, emphasis, paragraphs and lists. The replacement body is parsed in the source language. It is not automatically used as the accessible label or poster. Source and track children keep their existing validated options.
+
+A general figure uses a native blockquote followed by `{figure-layout="..."}`. Native media followed by replacement content uses the same blockquote grouping with `{media-container="inline"}` or `{media-container="blocks"}`. The resulting HTML is a figure or media element, not a quotation.
+
+::: tp-markdown-viewer {lite src="extensions-examples/native-general.md"}
+:::
+
+### Image transformations
+
+The TP image options image-angle (degrees, positive counterclockwise), image-scale (positive multiplier), image-trim (left bottom right top lengths), image-clip=true and image-fit=contain preserve explicit transformations on native images. Standard width, height and alternative text remain available. These options extend the parser; they are not standard markup syntax. Ordinary content retains the shared default presentation.
+
+Use image-origin="left top" or image-origin="25% 75%" to retain an explicit rotation/scaling origin. These are author options; ordinary lists and images receive no additional default presentation.
+
+Compound 2D image transformations use `image-transform="translate(12px, -4px) rotate(20deg) scale(0.8, 1.2) skewX(10deg)"`. The order is preserved; `matrix`, translate/scale/skew (including X/Y forms) and rotate are supported. Do not combine this option with image-scale or image-angle. The `image-attributes` option carries a URI-encoded JSON object of explicit image attributes, including title, id, class, loading, decoding, fetchpriority, srcset, sizes, ARIA and data attributes. This metadata contains attributes only. These TP options decorate native images, including inline images and images inside tables; they are not standard upstream syntax. Ordered 2D and 3D transforms are supported, including matrix3d, perspective, rotateX/Y/Z, rotate3d, translate3d and scale3d. Arguments may use balanced calc(), min(), max(), clamp() and var() expressions. Expressions are preserved, not evaluated; custom properties must exist in the destination page or provide a fallback. This is a restricted transform grammar, not arbitrary CSS: other style properties and important declarations still require an explicit representation.
+
+::: tp-markdown-viewer {lite src="extensions-examples/image-options.md"}
+:::
+
+### Audio and video
+
+The image-shaped syntax can represent browser audio and video with `media=audio` or `media=video`:
+
+```markdown
+![](clip.mp4){media=video controls="true" preload="metadata" aria-label="Waterfall"}
+```
+
+These TP options produce semantic media elements. Additional options include autoplay, loop, muted, poster, width and height. JSON arrays in `sources` and `tracks` retain alternative sources and subtitle tracks; source entries accept src/type/media, and track entries accept src/kind/srclang/label/default. Use `tp-media-sources` as the URL when only child sources are present.
+
+Try the audio player, enable subtitles on the video, and edit the track label or preload option.
+
+::: tp-markdown-viewer {lite src="extensions-examples/native-media.md"}
+:::
+
 ## Code, math and previews {#code-math-and-previews}
 
 ### Highlight {#code-language-hints}
@@ -456,6 +618,20 @@ When `palette` is omitted or set to `vs2015`, TP uses its default adapted VS2015
 In this example, try replacing `github` with `github-dark` or `atom-one-dark` in the YAML.
 
 ::: tp-markdown-viewer {lite src="extensions-examples/highlight-palette.md"}
+:::
+
+#### Numbered code fences
+
+Add `{numbers=left firstnumber=20}` after the language of a fenced code block. The first line is numbered 20 and subsequent lines increase by one. `firstnumber` defaults to 1 and must be a positive integer. Numbered blocks use a read-only editor; ordinary fences keep their `pre/code` output. These options do not execute the code.
+
+::: tp-markdown-viewer {lite src="extensions-examples/numbered-code.md"}
+:::
+
+### Literal whitespace in converted code
+
+`literal-tail` preserves terminal spaces, tabs and newlines: percent-encoded whitespace, or `-` for an empty tail. It replaces only trailing whitespace; ordinary fences need no such option. Compare the numbered block and its first line number.
+
+::: tp-markdown-viewer {lite src="extensions-examples/literal-code.md"}
 :::
 
 ### Math
@@ -563,3 +739,13 @@ The block directive `::lorem{...}` generates placeholder content. `type` can be 
 ::: tp-markdown-viewer {lite src="extensions-examples/lorem.md"}
 :::
 
+
+
+### Exercise and example numbering
+
+`exerciseNumbering` and `exampleNumbering` are independent counters, disabled by default. They accept `enabled`, `start` (default `1`), `prefix` (default empty) and `label` (default `Exercise` or `Example`). Mark each target with `data-numbering="exercise"` or `data-numbering="example"`. A direct child with `data-numbering-caption` receives the label when present; otherwise the label is prepended to the target. Question components display the computed label in their summary, including after their external definition loads. Local and global lists use the computed label.
+
+Use `.unnumbered` to exclude a target and `data-number="12"` to resume at a specific value. IDs and source filenames are independent of counters and remain unchanged. Numbers already written in author text are not removed automatically. A page can resume a chapter with `prefix: "2."` and `start: 7`.
+
+::: tp-markdown-viewer {lite src="docs/extensions-examples/exercises-examples-numbering.md"}
+:::

@@ -1,0 +1,16 @@
+\usepackage{hyperref}
+\section*{TP LaTeX}
+\wcTpCallout[variant=brand]{
+\texttt{@tp/tp-latex} adapts LaTeX.js to render LaTeX documents as web content, with mathematical expressions and custom HTML elements.
+This guide documents the language implementation, independently of the \texttt{tp-latex} component that hosts it.
+}
+The guide itself is written in LaTeX. Editable examples use \texttt{tp-latex-viewer lite} from \texttt{@tp/tp-components}: modify their source to experiment with the supported syntax.
+\begin{itemize}
+\item \href{base.tex}{Base}: document structure, text, mathematics and references.
+\item \href{extensions.tex}{Extensions}: custom elements, literal scripts and web references.
+\item \href{packages.tex}{Packages and limits}: supported adaptations and their boundaries.
+\item \href{usage.tex}{Usage}: integrate the parser in a JavaScript application.
+\item \href{api/index.html}{API reference}: generated from the library source.
+\item \href{appendix-refsheet.tex}{Appendix}: an adapted LaTeX reference sheet for a thesis.
+\end{itemize}
+\wcTpLatexViewer[lite,src={examples/basics.tex}]{}

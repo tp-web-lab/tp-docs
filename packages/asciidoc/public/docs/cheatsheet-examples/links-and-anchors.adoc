@@ -1,0 +1,4 @@
+[[practice]]
+== Practice
+
+Visit https://asciidoc.org[AsciiDoc] or return to <<practice,Practice>>.

@@ -1,0 +1,5 @@
+= Workshop guide
+Alex Example
+:showtitle:
+
+A practical introduction to markup.

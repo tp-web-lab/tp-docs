@@ -1,0 +1,185 @@
+<h1>HTML cheat sheet</h1>
+
+<p>A compact reference for semantic HTML, with editable examples in <a href="https://tp-web-lab.github.io/tp-components/#/components/html-viewer/index.md">tp-html-viewer</a> from <code>@tp/tp-components</code>, in <strong>lite</strong> mode. Choose Show code to edit an example and compare the result.</p>
+
+<p>Each viewer is an independent document. Its IDs, styles and form controls do not affect the other examples. The examples are written for this guide. Native HTML defines structure and semantics; the TP base stylesheet supplies the presentation shown here. The final section introduces TP custom elements separately.</p>
+
+<p>The native form controls below illustrate HTML itself. In TP applications, use the corresponding TP components when appropriate. No example requires author JavaScript.</p>
+
+<p><a href="../">Back to TP documentation</a></p>
+
+<tp-toc position="end"></tp-toc>
+
+<h2>Structure and text</h2>
+
+<h3>Document structure</h3>
+
+<p>A full document declares its language, encoding and title. Most examples below are fragments placed inside the body.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/document-structure.html"></tp-html-viewer>
+
+<h3>Headings and paragraphs</h3>
+
+<p>Choose heading levels for the document hierarchy; use paragraphs for separate ideas.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/headings-and-paragraphs.html"></tp-html-viewer>
+
+<h3>Text semantics</h3>
+
+<p>Use strong for importance, em for emphasis, and mark for highlighted relevance.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/text-semantics.html"></tp-html-viewer>
+
+<h3>Subscripts, superscripts and edits</h3>
+
+<p>Use sub and sup for text indices; use del and ins for changes.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/subscripts-superscripts-and-edits.html"></tp-html-viewer>
+
+<h3>Code, keyboard input and output</h3>
+
+<p>Escape literal angle brackets inside HTML source. Pre preserves spaces and newlines.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/code-keyboard-input-and-output.html"></tp-html-viewer>
+
+<h3>Line breaks and thematic breaks</h3>
+
+<p>Use br for a meaningful line break and hr for a thematic break, rather than for spacing.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/line-breaks-and-thematic-breaks.html"></tp-html-viewer>
+
+<h3>Quotations and abbreviations</h3>
+
+<p>Use blockquote for a block quotation, q for an inline quotation, and abbr for an abbreviation.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/quotations-and-abbreviations.html"></tp-html-viewer>
+
+<h2>Navigation and grouping</h2>
+
+<h3>Links and anchors</h3>
+
+<p>An ID identifies a unique target within the same document.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/links-and-anchors.html"></tp-html-viewer>
+
+<h3>Lists</h3>
+
+<p>Use ul for unordered items, ol for ordered steps, and nest a list inside its parent li.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/lists.html"></tp-html-viewer>
+
+<h3>Description lists</h3>
+
+<p>Pair terms with their definitions using dt and dd.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/description-lists.html"></tp-html-viewer>
+
+<h3>Semantic page regions</h3>
+
+<p>Use landmarks and meaningful sections to organize a page.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/semantic-page-regions.html"></tp-html-viewer>
+
+<h3>Generic containers and classes</h3>
+
+<p>Div groups flow content; span groups phrasing content. Classes need matching CSS to affect presentation.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/generic-containers-and-classes.html"></tp-html-viewer>
+
+<h2>Tables</h2>
+
+<h3>Table structure and caption</h3>
+
+<p>Use caption for the title, th for headings, and scope to identify the heading direction.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/table-structure-and-caption.html"></tp-html-viewer>
+
+<h3>Merged cells</h3>
+
+<p>Colspan merges columns and rowspan merges rows. Omit the cells covered by a span.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/merged-cells.html"></tp-html-viewer>
+
+<h3>Cell alignment and column widths</h3>
+
+<p>Use CSS for alignment and dimensions; colgroup describes the columns.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/cell-alignment-and-column-widths.html"></tp-html-viewer>
+
+<h2>Forms and browser controls</h2>
+
+<h3>Labels and input types</h3>
+
+<p>Associate each label with its control. Native controls and their appearance depend on the browser.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/labels-and-input-types.html"></tp-html-viewer>
+
+<h3>Checkboxes and radio buttons</h3>
+
+<p>Checkboxes are independent. Radio buttons with the same name form one choice group.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/checkboxes-and-radio-buttons.html"></tp-html-viewer>
+
+<h3>Select and textarea</h3>
+
+<p>Option values are submitted values; textarea contains multiline text.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/select-and-textarea.html"></tp-html-viewer>
+
+<h3>Buttons and boolean attributes</h3>
+
+<p>Specify button types. Boolean attributes are true when present: disabled=&quot;false&quot; still disables a control.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/buttons-and-boolean-attributes.html"></tp-html-viewer>
+
+<h3>Form reset</h3>
+
+<p>Reset restores initial field values. This example has no submit button and sends no data.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/form-reset.html"></tp-html-viewer>
+
+<h3>Details and summary</h3>
+
+<p>Details provides a disclosure without JavaScript. Add open to expand it initially.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/details-and-summary.html"></tp-html-viewer>
+
+<h3>Progress, meter and time</h3>
+
+<p>Progress tracks completion; meter represents a value within a known range; time carries a machine-readable date.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/progress-meter-and-time.html"></tp-html-viewer>
+
+<h2>Images and media</h2>
+
+<h3>Inline images and figures</h3>
+
+<p>Provide alternative text for meaningful images. Figure groups an image with its caption.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/inline-images-and-figures.html"></tp-html-viewer>
+
+<h3>Audio and video</h3>
+
+<p>Use controls for native playback controls. Source declares a media alternative; track adds subtitles.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/audio-and-video.html"></tp-html-viewer>
+
+<h3>Inline SVG</h3>
+
+<p>SVG describes vector graphics directly in the document. Give meaningful artwork an accessible name.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/inline-svg.html"></tp-html-viewer>
+
+<h2>Using TP components</h2>
+
+<h3>Nested custom elements</h3>
+
+<p>Custom elements extend HTML. The TP viewer loads the TP components used here; an independent page must load the TP module or the required component modules.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/nested-custom-elements.html"></tp-html-viewer>
+
+<h3>Inline components and mathematics</h3>
+
+<p>TP icons and formulas can appear inside a paragraph. Tp-math supplies mathematical rendering; it is not a native HTML element.</p>
+
+<tp-html-viewer lite src="html-cheatsheet-examples/inline-components-and-mathematics.html"></tp-html-viewer>

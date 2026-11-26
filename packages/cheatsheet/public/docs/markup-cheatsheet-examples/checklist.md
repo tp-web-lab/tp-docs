@@ -1,0 +1,3 @@
+- [x] Read the guide
+- [ ] Edit the source
+- [ ] Compare the results

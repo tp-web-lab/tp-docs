@@ -23,5 +23,15 @@ export const sites = [
     "id": "restructuredtext",
     "title": "TP reStructuredText",
     "port": 4324
+  },
+  {
+    "id": "latex",
+    "title": "TP LaTeX",
+    "port": 4325
+  },
+  {
+    "id": "cheatsheet",
+    "title": "TP Cheatsheet",
+    "port": 4326
   }
 ];

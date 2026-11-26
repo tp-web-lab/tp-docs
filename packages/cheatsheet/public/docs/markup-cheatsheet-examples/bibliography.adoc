@@ -1,0 +1,6 @@
+See <<guide>> for the workshop method.
+
+[bibliography]
+== References
+
+* [[[guide]]] Alex. _Workshop guide_. 2026.
