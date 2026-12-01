@@ -111,7 +111,7 @@ tp-restructuredtext
 
 tp-cheatsheet
 : 
-  :::: tp-stack {style="--stack-gap:2rem;" split-after=2}
+  :::: tp-stack {style="--tp-stack-gap:2rem;" split-after=2}
   <tp-icon name="tp-asciidoc-logo" library="tp" size="2.5em"></tp-icon>
   <tp-icon name="tp-html-logo" library="tp" size="2.5em"></tp-icon>
   <tp-icon name="tp-latex-logo" library="tp" size="2.5em"></tp-icon>
