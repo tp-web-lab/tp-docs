@@ -69,7 +69,7 @@ Native section commands retain heading levels inside quotations and lists. Nativ
 
 \section*{Automatic numbering}
 
-Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Arbitrary TeX counter programs, alphabetic formats, per-chapter object resets and nested numbering scopes are outside this subset.
+Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Object series restart under each h1 by default. In a numbering rule, set within to a heading level from 1 through 6, or to false for a continuous sequence across the page.
 
 Native section commands and caption environments remain in the source. Explicit counter declarations set the first value, with the usual previous-value convention: set the figure counter to 6 to begin at 7. Counter names and literal prefixes use renewcommand. The secnumdepth counter sets heading depth; chapter, section and subsection counters retain the hierarchical starting position. Starred headings remain unnumbered. Listing counters are declared after loading listings. The TP renderer retains these supported rules as semantic metadata for conversion.
 

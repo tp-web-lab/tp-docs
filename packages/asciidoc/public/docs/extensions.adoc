@@ -269,7 +269,7 @@ Text[id="occurrence",data-example="index",tp-empty=true]##empty## continues.
 
 == Automatic numbering
 
-Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Arbitrary TeX counter programs, alphabetic formats, per-chapter object resets and nested numbering scopes are outside this subset.
+Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Object series restart under each h1 by default. In a numbering rule, set within to a heading level from 1 through 6, or to false for a continuous sequence across the page.
 
 Native `:sectnums:` and `:sectnumlevels:` are supported. The TP attribute `:sectnum-start: 2.3` resumes a split document. TP `:figure-numbering:`, `:table-numbering:` and `:code-numbering:` enable their independent counters. Each accepts `-start` and `-prefix` attributes. Labels use the native `:figure-caption:`, `:table-caption:` and `:listing-caption:` attributes, for example `:figure-caption: Fig.`; an empty value omits the label. Mark excluded objects with the `unnumbered` role. Native headings, figure macros, tables and source blocks remain unchanged.
 

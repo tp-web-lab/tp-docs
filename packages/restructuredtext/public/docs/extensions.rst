@@ -339,7 +339,7 @@ A native custom role with ``:tp-empty: true`` retains its attributes but discard
 Automatic numbering
 -------------------
 
-Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Arbitrary TeX counter programs, alphabetic formats, per-chapter object resets and nested numbering scopes are outside this subset.
+Automatic numbering retains document-local decimal section, figure, table and code counters during conversion. Append a section and a captioned image to this example: they receive 2.4 and 2.8. Convert back to Markdown to recover editable counter settings. Object series restart under each h1 by default. In a numbering rule, set within to a heading level from 1 through 6, or to false for a continuous sequence across the page.
 
 The native ``sectnum`` directive accepts the TP ``start-at`` option, for example ``2.3``, alongside ``depth``. The TP directives ``figure-numbering``, ``table-numbering`` and ``code-numbering`` accept ``start``, ``label`` and ``prefix``. Labels and prefixes can be quoted JSON strings, including ``""``. Use the native ``class`` directive with ``unnumbered`` to exclude a heading or object. Content remains in native headings, figures, list-tables and code blocks.
 
