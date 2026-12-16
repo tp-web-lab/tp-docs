@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" role="img" aria-label="Triangle with a fixed base of 6 units and a height of 4 units">
+  <defs>
+    <pattern id="intro-grid" width="36" height="36" x="20" y="24" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="var(--tp-neutral-stroke-soft)" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="193" rx="12" fill="url(#intro-grid)"/>
+  <path d="M92 168V24H308V168" stroke="var(--tp-text-muted)" fill="none" stroke-dasharray="3 5"/>
+  <path d="M92 24H308" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/>
+  <polygon points="92,168 164,24 308,168" fill="var(--tp-brand-fill-mid)" fill-opacity=".52" stroke="var(--tp-brand-fill-loud)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M92 168H308" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <g fill="currentColor" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="200" y="190">6</text><text x="74" y="101">4</text>
+  </g>
+  <circle cx="164" cy="24" r="10" stroke="var(--tp-warning-text-on-soft)" stroke-width="2.5" fill="var(--tp-warning-stroke-mid)"/>
+</svg>

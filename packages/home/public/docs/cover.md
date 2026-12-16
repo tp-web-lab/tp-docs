@@ -35,6 +35,18 @@ tp-examples
   :::
   ::::
 
+tp-books
+: 
+  :::: tp-stack {split-after=1}
+  A catalogue of books adapted from existing works, illustrating how the <tp-icon name="logo-tp" size=2em></tp-icon> web ecosystem tools can be scaled up.
+
+
+  ::: center
+  :tp-button:Browse the catalogue{size=xl variant=brand href="https://tp-web-lab.github.io/tp-books/"}
+  :::
+
+  ::::
+
 tp-asciidoc
 : 
   :::: tp-stack {split-after=2}

@@ -1,0 +1,17 @@
+{
+  "name": "European capitals",
+  "entry": "/query.sql",
+  "setup": "/tables.sql",
+  "files": [
+    {
+      "path": "/tables.sql",
+      "language": "sql",
+      "content": "CREATE TABLE capitals (country TEXT, city TEXT);\nINSERT INTO capitals VALUES\n  ('France', 'Paris'),\n  ('Latvia', 'Riga'),\n  ('Italy', 'Rome'),\n  ('Finland', 'Helsinki'),\n  ('Portugal', 'Lisbon'),\n  ('Hungary', 'Budapest'),\n  ('Belgium', 'Brussels'),\n  ('Cyprus', 'Nicosia'),\n  ('Poland', 'Warsaw'),\n  ('Ireland', 'Dublin'),\n  ('Germany', 'Berlin'),\n  ('Croatia', 'Zagreb'),\n  ('Sweden', 'Stockholm'),\n  ('Malta', 'Valletta'),\n  ('Romania', 'Bucharest'),\n  ('Austria', 'Vienna'),\n  ('Slovenia', 'Ljubljana'),\n  ('Greece', 'Athens'),\n  ('Luxembourg', 'Luxembourg'),\n  ('Estonia', 'Tallinn'),\n  ('Netherlands', 'Amsterdam'),\n  ('Bulgaria', 'Sofia'),\n  ('Spain', 'Madrid'),\n  ('Slovakia', 'Bratislava'),\n  ('Denmark', 'Copenhagen'),\n  ('Lithuania', 'Vilnius'),\n  ('Czechia', 'Prague');"
+    },
+    {
+      "path": "/query.sql",
+      "language": "sql",
+      "content": "-- your query here"
+    }
+  ]
+}

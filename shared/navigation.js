@@ -53,7 +53,7 @@ for (const [name, path] of [
 
 
 // Site links can be inserted asynchronously by a document renderer.
-function linkDocumentationSites(container) {
+export function linkDocumentationSites(container) {
   const links = [...container.querySelectorAll('[data-doc-site]')];
   if (container instanceof Element && container.hasAttribute('data-doc-site')) links.unshift(container);
   for (const link of links) {

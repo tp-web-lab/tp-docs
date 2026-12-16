@@ -1,0 +1,193 @@
+.tp-intro {
+  container-type: inline-size;
+  max-width: 70rem;
+  margin: 1.5rem auto;
+}
+.tp-intro .intro-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 5%;
+  background: var(--tp-brand-fill-softer);
+  color: var(--tp-brand-text-on-soft);
+  padding: clamp(1rem, 4cqi, 3rem);
+  border-radius: 1.5rem;
+}
+/* A renderer may wrap inline component content in a paragraph. */
+.tp-intro :is(tp-button, tp-badge, summary, .intro-kicker) p:only-child,
+.tp-intro :is(header, nav) > section {
+  display: contents;
+}
+.tp-intro tp-button p {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}
+.tp-intro .intro-kicker {
+  margin: 0;
+  font: 700 .8rem/1.3 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tp-intro header, .tp-intro .intro-lab { overflow-wrap: anywhere; }
+.tp-intro tp-button > a, .tp-intro tp-badge { white-space: normal; }
+.tp-intro header tp-icon[name="logo-tp"] {
+  text-transform: none;
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+.tp-intro header h1 {
+  margin: 1.4rem 0 1rem;
+  padding: 0;
+  color: inherit;
+  font: bold clamp(2.4rem, 5.6cqi, 4rem)/1.02 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  border: none;
+}
+.tp-intro header em {
+  color: var(--tp-brand-fill-loud);
+  text-decoration: underline var(--tp-warning-stroke-mid) .075em;
+  text-underline-offset: .1em;
+}
+.tp-intro .intro-lead {
+  --tp-stack-gap: 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 1.14rem;
+  line-height: 1.55;
+}
+.tp-intro .intro-lead p {
+  font: inherit;
+}
+.tp-intro tp-flip-card.intro-lab {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+  --tp-flip-card-padding: clamp(1rem, 2.4cqi, 1.8rem);
+  --tp-flip-card-border-radius: 1rem;
+  --tp-flip-card-border-color: var(--tp-brand-text-on-soft);
+  --tp-flip-card-button-offset: .85rem;
+  border-radius: var(--tp-flip-card-border-radius);
+  box-shadow: .35rem .35rem var(--tp-brand-stroke-mid);
+}
+.tp-intro .intro-lab .tp-flip-card-face {
+  border-width: 2px;
+  min-width: 0;
+}
+.tp-intro .intro-lab tp-stack { --tp-stack-gap: .6rem; }
+.tp-intro .intro-lab tp-stack > :first-child {
+  padding: 0;
+  text-align: start;
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.tp-intro .intro-lab :is(tp-abc-music-viewer, tp-turtle-viewer) { margin-block: .8rem; }
+.tp-intro .intro-lab a[data-doc-site="components"] {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: .35em;
+  max-inline-size: 100%;
+}
+.tp-intro .intro-lab a[data-doc-site="components"] tp-icon { flex: none; }
+.tp-intro .intro-lab p { margin: .4rem 0; }
+.tp-intro .intro-lab :is(tp-graph-geometry, tp-graph-geometric-optics) { margin-block: .8rem; direction: ltr; }
+.tp-intro .intro-lab tp-graph-geometric-optics .tp-graph-interface:not(:fullscreen) .tp-graph-canvas-frame {
+  min-height: clamp(13rem, 26cqi, 18rem);
+}
+.tp-intro .intro-lab .tp-geometry-canvas::before { min-height: 0; }
+.tp-intro .intro-lab .tp-geometry-board-heading,
+.tp-intro .intro-lab .tp-geometry-view > :is([data-action="grid"], [data-action="objects-panel"]) { display: none; }
+.tp-intro .intro-lab .tp-geometry-shape text { font-size: 32px; text-anchor: middle; }
+.tp-intro .intro-lab .tp-geometry-shape .polygon { fill: var(--tp-brand-fill-mid); fill-opacity: .52; stroke: var(--tp-brand-fill-loud); stroke-width: 5; }
+.tp-intro .intro-lab .tp-geometry-shape .point { r: 17px; fill: var(--tp-warning-stroke-mid); stroke: var(--tp-warning-text-on-soft); cursor: ew-resize; }
+.tp-intro .intro-lab .tp-geometry-shape .point-hit { r: 32px; cursor: ew-resize; }
+.tp-intro .intro-lab details { margin-top: 1.3rem; line-height: 1.5; }
+.tp-intro .intro-lab summary { cursor: pointer; font-weight: 650; color: var(--tp-brand-fill-loud); }
+.tp-intro > tp-center { margin-block: 2rem; }
+.tp-intro nav h2 { font-size: 1.45rem; border: 0; padding: 0; }
+.tp-intro .intro-formats { margin: 1rem 0; }
+.tp-intro .intro-formats tp-button {
+  --tp-button-font-size: 1rem;
+  --tp-button-padding-inline: 0;
+}
+.tp-intro .intro-formats tp-button > a { border-color: transparent; }
+.tp-intro .intro-formats [data-tp-button-content] {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  gap: .4rem;
+}
+.tp-intro .intro-formats tp-icon { font-size: 2rem; }
+.tp-intro footer > tp-cluster { border-top: 1px solid var(--tp-neutral-stroke-softer); padding-top: 1rem; }
+.tp-intro footer > tp-cluster > :last-child { margin: 0; margin-inline-start: auto; }
+@container (width > 48rem) {
+  .tp-intro .intro-hero > header {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .tp-intro .intro-hero > header :is(h1, .intro-lead, p:has(> tp-button:only-child)) {
+    margin-block: 0;
+  }
+  .tp-intro .intro-hero > header tp-button { align-self: flex-start; }
+}
+@container (max-width: 48rem) {
+  .tp-intro .intro-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .tp-intro footer > tp-cluster { justify-content: center; }
+  .tp-intro footer > tp-cluster > :last-child { margin: 0; }
+}
+
+/* The introduction lists languages by their own names. */
+tp-markup-single-page[langs] tp-lang .tp-lang-option-icon { display: none; }
+
+.tp-intro[dir="rtl"] :is(.intro-kicker, h1) { letter-spacing: normal; }
+.tp-intro[dir="rtl"] .intro-formats tp-button { direction: ltr; }
+
+.tp-intro .eu-map {
+  --eu-color-0: #78c5ae;
+  --eu-color-1: #f7c665;
+  --eu-color-2: #99a8ec;
+  --eu-color-3: #ed9991;
+}
+.tp-intro .eu-map output {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-wrap;
+}
+.tp-intro .eu-map tp-map {
+  --tp-map-height: 16rem;
+  --tp-map-selected: #16836e;
+}
+/* Size the shared grid row from the other examples, then give the map the spare height. */
+.tp-intro .intro-lab .tp-flip-card-face > .eu-map {
+  min-block-size: 100%;
+}
+.tp-intro .eu-map tp-map:not(:fullscreen) {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.tp-intro .eu-map tp-map:not(:fullscreen) > .tp-map-viewport {
+  flex-grow: 1;
+  max-block-size: 30rem;
+}
+.tp-intro .eu-map tp-map [data-action="locate"] { display: none; }
+.tp-intro .eu-map .tp-map-region:not(.eu-member)[aria-pressed="true"] { fill: #df7967; }
+.tp-intro .eu-map:has(details[open]) .tp-map-region {
+  fill: var(--country-color, var(--tp-map-land, #fffdf6));
+  pointer-events: none;
+}
+.tp-intro .eu-map .eu-countries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .4rem;
+}
+.tp-intro .eu-map .eu-countries tp-button {
+  border-inline-start: .65rem solid var(--country-color);
+  padding-inline-start: .35rem;
+}

@@ -10,3 +10,11 @@ packages/asciidoc/public/api/
 packages/restructuredtext/public/api/
 
 packages/latex/public/api/
+
+# Localized Markdown generated from the home pages
+packages/home/public/docs/??/intro.md
+packages/home/public/docs/???/intro.md
+packages/home/public/docs/??/compare.md
+packages/home/public/docs/???/compare.md
+packages/home/public/docs/??/examples/
+packages/home/public/docs/???/examples/
