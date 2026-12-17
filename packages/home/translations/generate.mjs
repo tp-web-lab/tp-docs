@@ -8,8 +8,9 @@ const slots = {
   ecosystem: /^:tp-icon:.*?} (TP Web Ecosystem)$/m,
   title: /^# (.+)$/m,
   description: /^:tp-icon:.*?} (is a collection .+)$/m,
+  experiment: /^# (Experiment to understand)$/m,
   browser: /^(Everything runs .+)$/m,
-  explore: /^:tp-button:(Explore .+?) →\{/m,
+  explore: /^:tp-button:(Explore .+?)\{/m,
   challenge: /^\*\*(Can you make this triangle bigger\?)\*\*$/m,
   instructions: /^(Slide .+)$/m,
   triangle: /^(Triangle with .+)$/m,
@@ -28,7 +29,9 @@ const slots = {
   sortCountries: /^(Write an SQL query .+)$/m,
   defineFunction: /^  (Define the function)$/m,
   write: /^## (.+) \{#markup-languages\}/m,
-  compare: /^:tp-button:(Compare .+?) →\{/m,
+  compare: /^:tp-button:(Compare .+?)\{/m,
+  wysiwyg: /^\*\*(or if you prefer a WYSIWYG editor)\*\*$/m,
+  openEditor: /^:tp-button:(Open the editor)\{/m,
   program: /^## (.+) \{#programming-languages\}/m,
   examples: /^:tp-button:(Try [^{]+)\{/m,
   books: /^:tp-button:(Browse [^{]+)\{/m,
@@ -98,7 +101,6 @@ export function generateIntroductions() {
         .replace('(./shuffle.test.ts)', '(../shuffle.test.ts)');
       if (messages.direction === 'rtl') {
         markdown = markdown.replace('{.tp-intro}', '{.tp-intro dir="rtl"}')
-          .replaceAll(' →{', ' ←{')
           .replace('6 × 4 ÷ 2 = 12', '<bdi dir="ltr">$&</bdi>');
       }
       writePage(`${code}/${path}`, markdown);

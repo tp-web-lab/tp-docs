@@ -10,10 +10,12 @@
 ::: tp-stack {.intro-lead}
 :tp-icon:{library="tp" name="logo-tp" size="1.6em" role="img" aria-label="TP"} is a collection of web tools for creating **interactive technical documents for educational purposes**.
 
+# Experiment to understand
+
 Everything runs **entirely within your browser**.
 :::
 
-:tp-button:Explore the components →{variant=brand size=l href="../components/" data-doc-site="components"}
+:tp-button:Explore the components{variant=brand size=l href="../components/" data-doc-site="components"}
 ::::
 
 ::::::::: tp-flip-card {.intro-lab fit-content button-position="top end"}
@@ -72,7 +74,13 @@ Everything runs **entirely within your browser**.
 :::
 ::::
 
-:tp-button:Compare the five syntaxes →{variant=brand size=l href="../?intro=compare" data-doc-site="home" data-doc-path="?intro=compare"}
+::: tp-cluster {.intro-editor-actions justify=center}
+:tp-button:Compare the five syntaxes{variant=brand size=l href="../?intro=compare" data-doc-site="home" data-doc-path="?intro=compare"}
+
+**or if you prefer a WYSIWYG editor**
+
+:tp-button:Open the editor{variant=brand size=l href="https://tp-web-lab.github.io/tp-examples/prose-editor/"}
+:::
 :::::
 
 ::::: nav {aria-labelledby="programming-languages"}

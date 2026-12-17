@@ -56,6 +56,8 @@
   font-size: 1.14rem;
   line-height: 1.55;
 }
+.tp-intro header h1, .tp-intro .intro-lead > p { text-align: center; }
+.tp-intro .intro-lead > h1 { margin-block-end: 0; }
 .tp-intro .intro-lead p {
   font: inherit;
 }
@@ -108,6 +110,7 @@
 .tp-intro .intro-lab summary { cursor: pointer; font-weight: 650; color: var(--tp-brand-fill-loud); }
 .tp-intro > tp-center { margin-block: 2rem; }
 .tp-intro nav h2 { font-size: 1.45rem; border: 0; padding: 0; }
+.tp-intro .intro-editor-actions { --tp-cluster-gap: .75rem; }
 .tp-intro .intro-formats { margin: 1rem 0; }
 .tp-intro .intro-formats tp-button {
   --tp-button-font-size: 1rem;
@@ -131,13 +134,16 @@
     justify-content: space-between;
     gap: 1.5rem;
   }
-  .tp-intro .intro-hero > header :is(h1, .intro-lead, p:has(> tp-button:only-child)) {
+  /* Give the three lead blocks the same spacing as the other header items. */
+  .tp-intro .intro-hero > header .intro-lead { display: contents; }
+  .tp-intro .intro-hero > header :is(h1, .intro-lead > p, p:has(> tp-button:only-child)) {
     margin-block: 0;
   }
   .tp-intro .intro-hero > header tp-button { align-self: flex-start; }
 }
 @container (max-width: 48rem) {
   .tp-intro .intro-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .tp-intro .intro-editor-actions { flex-direction: column; }
   .tp-intro footer > tp-cluster { justify-content: center; }
   .tp-intro footer > tp-cluster > :last-child { margin: 0; }
 }
