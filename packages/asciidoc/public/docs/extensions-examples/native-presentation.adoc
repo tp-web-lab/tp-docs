@@ -1,4 +1,4 @@
-[list-label="(@A)",list-item-labels="1=Special",list-start="3",list-itemsep="0",list-topsep="0"]
+[list-label="(@A)",list-item-labels="1=Special",list-leftmargin="5em",list-start="3",list-itemsep="0",list-topsep="0"]
 . First
 . Second
 

@@ -5,3 +5,5 @@
 anchor:bookmark-c[]Use a cross reference to link to this location.
 
 [[bookmark-d,last paragraph]]The xreflabel attribute will be used as link text in the cross-reference link.
+
+Jump to the <<bookmark-a,first sentence>>, the <<bookmark-b,marked phrase>>, the <<bookmark-c,third paragraph>> or the <<bookmark-d>>.

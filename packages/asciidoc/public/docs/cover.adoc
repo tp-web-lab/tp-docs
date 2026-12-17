@@ -1,6 +1,6 @@
 [tp-stack, style="gap:2em;"]
 ====
-[h2, style="text-align:center;"]
+[h2.unnumbered, style="text-align:center;"]
 ======
 Welcome to **tp-asciidoc** documentation
 ======

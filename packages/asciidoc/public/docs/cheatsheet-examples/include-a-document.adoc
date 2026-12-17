@@ -1,1 +1,1 @@
-include::/docs/cheatsheet-examples/included-fragment.adoc[]
+include::included-fragment.adoc[]

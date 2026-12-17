@@ -1,4 +1,5 @@
 * link:cover.adoc[*tp-asciidoc*]
 * link:base.adoc[Base]
 * link:extensions.adoc[Extensions]
-* link:appendix-cheatsheet.adoc[TP AsciiDoc cheat sheet]
+* link:appendix-cheatsheet.adoc[Cheat sheet]
+* link:appendix-examples.adoc[List of examples]

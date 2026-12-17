@@ -1,16 +1,21 @@
 = TP AsciiDoc cheat sheet
-:showtitle:
+
+[h1,data-appendix="true"]
+====
+{doctitle}
+====
+
+[tp-toc%expand-all,position=end]
+====
+====
 
 A compact reference for writing documents with TP AsciiDoc: native syntax and useful TP additions. These examples are written for this guide. Each viewer is an independent document; definitions, attributes and references do not affect the other examples.
 
 The editable examples use https://tp-web-lab.github.io/tp-components/#/components/asciidoc-viewer/index.md[`tp-asciidoc-viewer`] from `@tp/tp-components` in lite mode. Use Show code to edit an example and compare its result. See link:base.adoc[Base] and link:extensions.adoc[Extensions] for the full guide.
 
-[tp-toc,position=end]
-====
-====
-
 == Document and text
 
+[.tp-example]
 === Headings and paragraphs
 
 Use equals signs for heading levels and a blank line between paragraphs.
@@ -19,6 +24,7 @@ Use equals signs for heading levels and a blank line between paragraphs.
 ====
 ====
 
+[.tp-example]
 === Line breaks and literal text
 
 A plus at the end of a line forces a line break. Indentation creates literal text.
@@ -27,6 +33,7 @@ A plus at the end of a line forces a line break. Indentation creates literal tex
 ====
 ====
 
+[.tp-example]
 === Text formatting
 
 Use stars, underscores and backticks for strong text, emphasis and inline code.
@@ -35,6 +42,7 @@ Use stars, underscores and backticks for strong text, emphasis and inline code.
 ====
 ====
 
+[.tp-example]
 === Attributes and substitutions
 
 Declare document attributes before the body and reference them with braces.
@@ -43,6 +51,7 @@ Declare document attributes before the body and reference them with braces.
 ====
 ====
 
+[.tp-example]
 === Links and anchors
 
 Give a section an ID and use a cross-reference to link to it.
@@ -53,6 +62,7 @@ Give a section an ID and use a cross-reference to link to it.
 
 == Lists and quotations
 
+[.tp-example]
 === Nested lists
 
 Repeat the marker for each nesting level.
@@ -61,6 +71,7 @@ Repeat the marker for each nesting level.
 ====
 ====
 
+[.tp-example]
 === Checklist
 
 Use empty or checked boxes for task items.
@@ -69,6 +80,7 @@ Use empty or checked boxes for task items.
 ====
 ====
 
+[.tp-example]
 === Description lists
 
 Put the term before a double colon.
@@ -77,6 +89,7 @@ Put the term before a double colon.
 ====
 ====
 
+[.tp-example]
 === Block quotation
 
 Use a quote block and provide its attribution.
@@ -85,6 +98,7 @@ Use a quote block and provide its attribution.
 ====
 ====
 
+[.tp-example]
 === Admonitions
 
 NOTE, TIP, IMPORTANT, WARNING and CAUTION become TP callouts.
@@ -95,6 +109,7 @@ NOTE, TIP, IMPORTANT, WARNING and CAUTION become TP callouts.
 
 == Tables
 
+[.tp-example]
 === Table, caption and alignment
 
 Use column specifiers for alignment and enable the heading row.
@@ -103,6 +118,7 @@ Use column specifiers for alignment and enable the heading row.
 ====
 ====
 
+[.tp-example]
 === Merged cells
 
 Prefix a cell with a span: 2+ merges two columns.
@@ -111,6 +127,7 @@ Prefix a cell with a span: 2+ merges two columns.
 ====
 ====
 
+[.tp-example]
 === Rich table cells
 
 An a cell is parsed as AsciiDoc and can contain blocks.
@@ -119,6 +136,7 @@ An a cell is parsed as AsciiDoc and can contain blocks.
 ====
 ====
 
+[.tp-example]
 === Column widths
 
 TP table options preserve absolute and mixed widths.
@@ -129,6 +147,7 @@ TP table options preserve absolute and mixed widths.
 
 == Code, math and references
 
+[.tp-example]
 === Source blocks
 
 The source language enables syntax highlighting.
@@ -137,6 +156,7 @@ The source language enables syntax highlighting.
 ====
 ====
 
+[.tp-example]
 === Code callouts
 
 Number a code annotation and describe it below the listing.
@@ -145,6 +165,7 @@ Number a code annotation and describe it below the listing.
 ====
 ====
 
+[.tp-example]
 === Mathematics
 
 Use latexmath or asciimath for inline formulas and display blocks.
@@ -153,6 +174,7 @@ Use latexmath or asciimath for inline formulas and display blocks.
 ====
 ====
 
+[.tp-example]
 === Footnotes
 
 Define a note at its first use and reuse its ID.
@@ -161,6 +183,7 @@ Define a note at its first use and reuse its ID.
 ====
 ====
 
+[.tp-example]
 === Bibliography
 
 Define a bibliographic anchor and cite it with a cross-reference.
@@ -169,6 +192,7 @@ Define a bibliographic anchor and cite it with a cross-reference.
 ====
 ====
 
+[.tp-example]
 === Keyboard and menu notation
 
 Enable experimental before using keyboard and menu macros.
@@ -179,6 +203,7 @@ Enable experimental before using keyboard and menu macros.
 
 == Media, elements and includes
 
+[.tp-example]
 === Images and captions
 
 Use image: inline and image:: for a standalone figure.
@@ -187,6 +212,7 @@ Use image: inline and image:: for a standalone figure.
 ====
 ====
 
+[.tp-example]
 === Audio and video
 
 Native media macros create browser media controls.
@@ -195,6 +221,7 @@ Native media macros create browser media controls.
 ====
 ====
 
+[.tp-example]
 === Nested custom elements
 
 Use longer matching equals-sign fences to distinguish nested components.
@@ -203,27 +230,35 @@ Use longer matching equals-sign fences to distinguish nested components.
 ====
 ====
 
+[.tp-example]
 === Inline custom elements
 
-Use an inline element when the component can appear inside a paragraph.
+Use an inline element when the component can appear inside a paragraph. For a component that generates its own content, such as `tp-clock`, write `+{empty}+` between the two hash signs.
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/inline-custom-elements.adoc]
+[tp-asciidoc-viewer%lite,src=docs/cheatsheet-examples/inline-custom-elements.adoc]
 ====
 ====
 
+[.tp-example]
 === Include a document
 
 The included file is interpreted as AsciiDoc.
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/include-a-document.adoc]
+[tp-asciidoc-viewer%lite,src=docs/cheatsheet-examples/include-a-document.adoc]
 ====
 ====
 
+[.tp-example]
 === Include source code
 
 Place include inside a source block to display the file as code.
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/include-source-code.adoc]
+[tp-asciidoc-viewer%lite,src=docs/cheatsheet-examples/include-source-code.adoc]
 ====
 ====
 
+== List of examples
+
+[tp-listof,selector=".tp-example"]
+====
+====

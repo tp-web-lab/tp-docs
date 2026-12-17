@@ -1,3 +1,5 @@
 A TP icon: [tp-icon,name="logo-tp"]#icon#.
 
 [tp-badge,variant=success]#Ready# to continue.
+
+Local time: [tp-clock]#{empty}#.

@@ -13,10 +13,14 @@ source = source.split('\n').filter(line => {
   }
   return true;
 }).join('\n');
-source = source.replace(':navtitle: Syntax Quick Reference', ':navtitle: Syntax Quick Reference\n:showtitle:\n:listing-caption: Example\n:source-language: asciidoc');
+source = source.replace(':navtitle: Syntax Quick Reference', ':navtitle: Syntax Quick Reference\n:showtitle:\n:tp-numbering: {"example":{"within":false}}\n:listing-caption: Example\n:source-language: asciidoc');
 const intro = `
+[tp-toc%expand-all,position=end]
+====
+====
+
 *tp-asciidoc* adapts https://github.com/asciidoctor/asciidoctor.js[Asciidoctor.js] for the web, with convenient support for TP components and standard HTML elements.
-This quick reference covers AsciiDoc syntax. The additional component and HTML syntax is covered separately in link:extensions.adoc[Extensions].
+This quick reference covers AsciiDoc syntax from the link:https://docs.asciidoctor.org/[Asciidoctor documentation]. The additional component and HTML syntax is covered separately in link:extensions.adoc[Extensions].
 
 [tp-callout,variant=info]
 ====
@@ -28,12 +32,8 @@ Executable examples use the https://tp-web-lab.github.io/tp-components/#/compone
 For this TP adaptation, Antora includes have been expanded, documentation links point to the official site and rendered image paths have been resolved. Examples use continuous numbering. Image URLs and the release-version attribute are made explicit in those isolated examples; outer-listing annotation markers are removed. Examples requiring unavailable files, filesystem access or external services are explicitly marked as syntax-only. Document examples include the attributes and content needed to display their result. The results use the TP semantic HTML renderer and TP styling, so their appearance may differ from the original site. The audio and MP4 examples use bundled TP demonstration assets. YouTube and Vimeo players and other external media depend on their providers; sample filenames in code blocks are illustrative and are not downloadable assets of this guide.
 ====
 
-[tp-toc%expand-all,position=end]
-====
-====
-
 `;
-source = source.replace('[IMPORTANT]\n', intro + '[IMPORTANT]\n');
+source = source.replace(/\n+\[IMPORTANT\]\n/, '\n' + intro + '[IMPORTANT]\n');
 source = source.replace('IMPORTANT: You must set the `experimental` attribute in the document header to enable these macros.', 'NOTE: TP AsciiDoc enables `experimental` by default. Keyboard, menu and button macros work without an `:experimental:` document header. Standard Asciidoctor requires this attribute to be enabled explicitly.');
 source = source.replace("You must enable xref:verbatim:source-highlighter.adoc[source highlighting]", "TP AsciiDoc uses highlight.js by default for syntax highlighting. You do not need to declare the `source-highlighter` attribute.\n\nWith standard Asciidoctor, you must enable xref:verbatim:source-highlighter.adoc[source highlighting]");
 // Preserve the cross-reference target supplied by Antora on the original site.
@@ -84,6 +84,7 @@ source = source.replace(/^\.([^\n]+)\n\[#([^,\]]+)(?:,[^\]]*)?\]\n(-{4,})\n([\s\
     code = code.replace(/image:(:?)(?:macros:)?(sunset\.jpg|play\.png|pause\.png)\[/g,
       (_, blockImage, file) => `image:${blockImage}https://docs.asciidoctor.org/asciidoc/latest/macros/_images/${file}[`);
     code = code.replace(':release-version: pass:a[{release-version}]', ':release-version: 2.4.3');
+    if (id === 'ex-xrefs') code = code.replace('<<paragraphs>>', '<<paragraphs,Paragraphs>>');
     writeFileSync(new URL(`${id}.adoc`, examples), code);
     viewers++;
     results.delete(id);
@@ -91,15 +92,17 @@ source = source.replace(/^\.([^\n]+)\n\[#([^,\]]+)(?:,[^\]]*)?\]\n(-{4,})\n([\s\
   });
 if (results.size) throw new Error(`Missing sources for: ${[...results].join(', ')}`);
 if (viewers !== 66) throw new Error(`Expected 66 paired examples, got ${viewers}`);
-// Use one explicit sequence for viewers and source-only samples. Native listing
-// counters cannot include viewer headings, and restart at the first listing.
+// A shared caption gives viewers and syntax-only samples the same counter and list entry.
+function exampleTitle(id, title) {
+  return `[#${id}.tp-example,data-numbering="example"]\n[strong,data-numbering-caption="true"]#${title}#`;
+}
 source = source.replace(':listing-caption: Example', ':listing-caption!:');
 let number = 0;
 let standalone = 0;
 source = source.replace(/^\[#(ex-[^\]]+)\]\n\*([^\n]+)\*|^\.([^\n]+)\n(?:\[#([^\]]+)\]\n)?(-{4,})\n([\s\S]*?)^\5$/gm,
   (_block, viewerId, viewerTitle, title, explicitId, _fence, originalCode) => {
     number++;
-    if (viewerId) return `[#${viewerId}]\n*Example ${number}. ${viewerTitle}*`;
+    if (viewerId) return exampleTitle(viewerId, viewerTitle);
     const id = explicitId || `ex-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`;
     let code = originalCode;
     if (title === 'Link to relative file') code = 'link:docs/quick-reference-examples/document-b.html[Document B]\n';
@@ -115,7 +118,7 @@ source = source.replace(/^\[#(ex-[^\]]+)\]\n\*([^\n]+)\*|^\.([^\n]+)\n(?:\[#([^\
     if (!includedFile && /\\?include::/.test(code)) limitation = 'Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.';
     else if (/link:.*(?:index\.html|server\\)/.test(code)) limitation = 'Syntax only: the referenced document is a placeholder and is not supplied with this example.';
     else if (/:data-uri:/.test(code)) limitation = 'Syntax only: embedding external images as data URIs requires file access during conversion and is not demonstrated by this browser renderer.';
-    if (limitation) return `[#${id}]\n*Example ${number}. ${title}*\n\n${limitation}\n\n${_fence}\n${code}${_fence}`;
+    if (limitation) return `${exampleTitle(id, title)}\n\n${limitation}\n\n${_fence}\n${code}${_fence}`;
     if (code.startsWith('= ')) {
       const blank = code.indexOf('\n\n');
       if (blank >= 0) code = code.slice(0, blank) + '\n:showtitle:' + code.slice(blank);
@@ -125,9 +128,14 @@ source = source.replace(/^\[#(ex-[^\]]+)\]\n\*([^\n]+)\*|^\.([^\n]+)\n(?:\[#([^\
     if (title === 'Book section levels') code = code.replace('\n:showtitle:', '\n:doctype: book\n:showtitle:') + '\n== A chapter in the second part\n\nEach part contains at least one chapter.\n';
     if (title === 'Line and block comments') code += '\nThis paragraph is visible; the comments above are omitted from the result.\n';
     if (title === 'Activate Table of Contents for a document') code += '\n== Introduction\n\nA first section.\n\n== Next steps\n\nA second section.\n';
+    if (id === 'ex-inline-anchors') code += "\nJump to the <<bookmark-a,first sentence>>, the <<bookmark-b,marked phrase>>, the <<bookmark-c,third paragraph>> or the <<bookmark-d>>.\n";
+    const note = {
+      'ex-inline-anchors': 'An anchor marks a destination. Try the links at the end of the example to jump to each anchor. The last link takes its text from the label defined in the anchor.',
+      'ex-title': 'The first line defines the document title. In an embedded preview, `:showtitle:` displays it as a level-one heading. Remove that attribute and run the example again to hide the heading while keeping the body text.',
+    }[id];
     writeFileSync(new URL(`${id}.adoc`, examples), code);
     standalone++;
-    return `[#${id}]\n*Example ${number}. ${title}*\n\n${includedFile ? `Open link:docs/quick-reference-examples/${includedFile}[${includedFile},window=_blank] to inspect the file included below.\n\n` : ""}[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/${id}.adoc]\n====\n====`;
+    return `${exampleTitle(id, title)}\n\n${note ? note + "\n\n" : ""}${includedFile ? `Open link:docs/quick-reference-examples/${includedFile}[${includedFile},window=_blank] to inspect the file included below.\n\n` : ""}[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/${id}.adoc]\n====\n====`;
   });
 if (number < 90) throw new Error(`Unexpected example count: ${number}`);
 console.log(`Numbered ${number} examples; added ${standalone} standalone viewers.`);
@@ -143,6 +151,12 @@ source = source.replace(
 // Outer-listing callout explanations remain as ordinary numbered explanations.
 source = source.replace(/^<\.> /gm, '. ');
 source = source.trimEnd() + '\n\nFor more details and further examples, see the https://docs.asciidoctor.org/asciidoc/latest/[complete AsciiDoc documentation].\n';
+source += `\n== List of examples
+
+[tp-listof,selector=".tp-example"]
+====
+====
+`;
 const directory = new URL('public/docs/', root);
 mkdirSync(directory, { recursive: true });
 writeFileSync(new URL('base.adoc', directory), source);

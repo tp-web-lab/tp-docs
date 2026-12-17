@@ -1,5 +1,10 @@
 = Extensions
 :showtitle:
+:tp-numbering: {"example":{"within":false}}
+
+[tp-toc%expand-all,position=end]
+====
+====
 
 *tp-asciidoc* extends Asciidoctor.js with a compact syntax for HTML custom elements, including the components from `@tp/tp-components`, and standard HTML elements. You can write their attributes and content directly in AsciiDoc without an HTML passthrough block.
 
@@ -8,15 +13,14 @@
 The examples use https://tp-web-lab.github.io/tp-components/#/components/asciidoc-viewer/index.md[`tp-asciidoc-viewer`] in lite mode. Edit their source to experiment and see the result immediately.
 ====
 
-[tp-toc%expand-all,position=end]
-====
-====
-
 == Block elements
 
 Place the element name first in an attribute list, followed by its named attributes. Put the content between matching `====` delimiters, each on its own line. Leave a blank line between paragraphs and around nested blocks.
 
 The following example creates a `tp-callout` element with `variant` and `heading` attributes. Its content is parsed as AsciiDoc: emphasis, lists, links and other components remain available.
+
+[#ex-block.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A callout with formatted content#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/block.adoc]
 ====
@@ -24,7 +28,10 @@ The following example creates a `tp-callout` element with `variant` and `heading
 
 == Inline elements
 
-Use `[element-name,attribute=value]#content#` to insert an element within a paragraph. Custom element names contain a hyphen, such as `tp-badge` or `my-widget`.
+Use `+[element-name,attribute=value]#content#+` to insert an element within a paragraph. Custom element names contain a hyphen, such as `tp-badge` or `my-widget`.
+
+[#ex-inline.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A badge and a button inside a paragraph#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/inline.adoc]
 ====
@@ -40,6 +47,9 @@ Use `[element-name,attribute=value]#content#` to insert an element within a para
 
 The available attributes and their values depend on the element. A CSS class only has a visual effect if the page defines its style.
 
+[#ex-attributes.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An identifier and a CSS class on a callout#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/attributes.adoc]
 ====
 ====
@@ -49,6 +59,9 @@ The available attributes and their values depend on the element. A CSS class onl
 Use more `=` characters for each nested level. Each block must end with exactly the same number of `=` characters as its opening delimiter. This allows several levels of nesting without closing the parent prematurely.
 
 The following example nests three TP elements: an outer `tp-box` delimited by `====`, a `tp-callout` delimited by `======`, and an inner `tp-box` delimited by `========`.
+
+[#ex-nested.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Three levels of nested components#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/nested.adoc]
 ====
@@ -66,6 +79,9 @@ If the component supports inline placement, as `tp-icon` does, you can also use 
 
 The example below shows both forms. Use the block form for components that do not support inline placement.
 
+[#ex-empty.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Icons and a divider without content#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/empty.adoc]
 ====
 ====
@@ -74,11 +90,17 @@ The example below shows both forms. Use the block form for components that do no
 
 The same block syntax accepts standard HTML elements such as `section` and `div`. Inline elements such as `mark`, `abbr` and `span` use the inline syntax. This example also sets the language of a nested `div` with the standard `lang` attribute.
 
+[#ex-html.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Standard HTML elements in AsciiDoc#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/html.adoc]
 ====
 ====
 
 Do not confuse an element name with a CSS role: `[mark]#text#` creates a `mark` element, whereas `[.underline]#text#` keeps a `span` and adds the CSS class `underline`.
+
+[#ex-roles.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An HTML element and a CSS role#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/roles.adoc]
 ====
@@ -93,6 +115,9 @@ Refer to the https://tp-web-lab.github.io/tp-components/[TP component documentat
 === Example with Shoelace
 
 This example loads the https://shoelace.style/components/button[Shoelace button] module and its light theme from a CDN, with the version pinned to `2.20.1`. The `link` block creates the stylesheet link; the `script` block imports the JavaScript module that registers `sl-button`. The button then uses the same inline syntax as a TP component.
+
+[#ex-shoelace.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Loading a Shoelace button#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/shoelace.adoc]
 ====
@@ -119,6 +144,9 @@ In a viewer, the runtime and application must be loaded in the result iframe, wh
 
 The https://github.com/omgovich/react-colorful[`react-colorful`] library provides `HexColorPicker`, a React component. This example creates an empty `div`, imports React and the picker, and mounts them with `createRoot`. React manages the selected color and updates the displayed value.
 
+[#ex-react.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A React color picker#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/react.adoc]
 ====
 ====
@@ -128,6 +156,9 @@ Move the picker or change the initial color in `useState`. The example uses `Rea
 ==== Expose a Vue component as a custom element
 
 This example defines a Vue counter with https://vuejs.org/api/custom-elements[`defineCustomElement()`] and registers it as `demo-vue-counter`. Its `start` attribute becomes a numeric Vue prop. The AsciiDoc declaration then creates the custom element; Vue handles mounting and unmounting through its lifecycle.
+
+[#ex-vue.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A Vue counter#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/vue.adoc]
 ====
@@ -143,6 +174,9 @@ Native AsciiDoc tables accept the TP attributes `column-widths`, `table-width` a
 
 `table-width` specifies the total width; flexible tables default to `100%`. `table-layout` accepts `auto` or `fixed`. Absolute column lengths follow the HTML table layout algorithm and can expand when the table is wider than their sum. The TP host recalculates flexible columns after container changes. These additional attributes are TP extensions; the table structure, content, alignment and merges remain native AsciiDoc.
 
+[#ex-column-widths.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Fixed and proportional column widths#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/column-widths.adoc]
 ====
 ====
@@ -154,6 +188,9 @@ The TP `cell-borders` attribute preserves explicit borders on native AsciiDoc ta
 
 Coordinates are one-based row,column pairs, including header rows. Address a merged cell by its top-left origin. Separate entries with semicolons. Each entry uses row,column/property=value; properties are border, border-top/right/bottom/left and their width, style or color longhands. Supported values include lengths, solid/dashed/dotted/double/none/hidden, named and hexadecimal colors, rgb()/hsl() colors and var(--token) references without a fallback. Unspecified borders keep the shared presentation. Invalid syntax, duplicate properties and coordinates outside cell origins are rejected. Border images, rounded corners and !important declarations retain an explicit-element fallback during conversion.
 
+[#ex-cell-borders.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Borders on individual table cells#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/cell-borders.adoc]
 ====
 ====
@@ -164,7 +201,10 @@ The TP list options preserve explicit marker templates, starting values, continu
 
 Per-item markers use list-item-labels="1=Special; 3=!": positions start at 1 within the list, and omitted items retain their normal marker. Percent-encode semicolons, equals signs and other special characters inside a label. Rich per-item markers use list-item-markup instead of list-item-labels. Each value contains inline markup in the current language, percent-encoded when needed to protect attribute syntax (for example, Markdown bold uses 1=%2A%2AA%2A%2A). The marker is rendered by the same parser as the list. Plain labels remain literal. Positions are one-based, and nested lists have independent labels.
 
-Use named attributes before the native list.
+Place the attributes above the list. Here, `list-leftmargin="5em"` leaves enough room for the word _Special_ and the gap before the first item.
+
+[#ex-list-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Custom list markers and spacing#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/list-options.adoc]
 ====
@@ -175,6 +215,9 @@ Use named attributes before the native list.
 The TP figure-layout option groups native content into a semantic figure. Its value starts with caption-index:count:inline or caption-index:count:blocks. The index is zero-based among the figure children, including the leading content blocks; count is the number of caption blocks. Optional figure.NAME=VALUE and caption.NAME=VALUE entries follow, separated by semicolons. Attribute values are percent-encoded. Content stays in native image, paragraph and list syntax; the option contains no HTML. The image-led form remains available; general figures and mixed captions use the native container forms described below.
 
 Use a compound example block with `[example,figure-layout="1:2:blocks"]` and `====` delimiters.
+
+[#ex-native-complex.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An image with a multi-paragraph caption#
 
 [tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-complex.adoc"]
 ====
@@ -187,6 +230,9 @@ Nested and empty figures are supported, including an empty caption at its origin
 The sources and tracks JSON options accept valid HTML attribute names with string values; track default is boolean. Attribute line breaks are preserved. The children-order option lists each source (s0, s1), track (t0, t1) and replacement-content group (b0, b1) in its original order. Indices are zero-based within each group. Every child must occur exactly once; missing, duplicate and out-of-range references are rejected when the complete body is rendered. The optional fallback-unwrap list identifies native paragraphs whose inline content belongs directly inside the media element. These options contain grouping metadata, not HTML content. The parser consumes all grouping metadata.
 
 The following example includes nested figures, empty captions and interleaved media children. Empty figures intentionally have no visible content; inspect the source to compare their structure.
+
+[#ex-native-nested.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Nested and empty figures#
 
 [tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-nested.adoc"]
 ====
@@ -202,6 +248,9 @@ Native audio/video can retain rich replacement content: text, links, emphasis, p
 
 A native compound example block with `[example,figure-layout="..."]` also accepts figures without images. For media, `[example,media-container="inline"]` or `blocks` groups a native media macro and its replacement body; the example wrapper is consumed.
 
+[#ex-native-general.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Figures with code, lists and mixed captions#
+
 [tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-general.adoc"]
 ====
 ====
@@ -216,6 +265,9 @@ Compound 2D image transformations use image-transform="translate(12px, -4px) rot
 
 Put image options inside the image macro.
 
+[#ex-image-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Rotating and scaling an image#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/image-options.adoc]
 ====
 ====
@@ -223,6 +275,9 @@ Put image options inside the image macro.
 == Exact media options
 
 Native video and audio macros accept `tp-media=true` to preserve explicit browser media attributes without additional wrappers:
+
+[#ex-video-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Setting video controls and preload options#
 
 [source,asciidoc]
 ----
@@ -233,6 +288,9 @@ Options include autoplay, loop, muted, poster, width and height. `sources` and `
 
 Try playback and enable English subtitles; edit sources or tracks to compare their effects.
 
+[#ex-native-media.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Audio and video with subtitles#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/native-media.adoc]
 ====
 ====
@@ -242,6 +300,9 @@ Try playback and enable English subtitles; edit sources or tracks to compare the
 Converted source and literal blocks accept ``literal-tail`` to preserve terminal whitespace: percent-encoded whitespace, or ``-`` for an empty tail. Native linenums and start preserve line numbering; role="tp-dark" selects a local theme.
 
 The example starts at line 20 and preserves the indentation of its first line.
+
+[#ex-literal-code.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Line numbers and trailing whitespace#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/literal-code.adoc]
 ====
@@ -254,6 +315,9 @@ Native section headings, paragraphs and quote blocks retain named and boolean at
 
 Attributed spans can use a longer matching hash delimiter to avoid collisions when nested: `[lang="en"]###outer [lang="de"]##middle [lang="es"]#inner# middle## outer###`. One and two hashes are native AsciiDoc forms; three or more extend the TP parser. Three levels are covered by the conversion tests. Literal code and escaped delimiters retain their literal content.
 
+[#ex-native-metadata.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Language changes within a document#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/native-metadata.adoc]
 ====
 ====
@@ -261,6 +325,9 @@ Attributed spans can use a longer matching hash delimiter to avoid collisions wh
 === Empty attributed spans
 
 An inline span can use `tp-empty=true` to retain its attributes while rendering no text. The required `empty` placeholder is consumed, and `tp-empty` is not emitted as an HTML attribute. This TP option is useful for invisible occurrence markers in converted indexes.
+
+[#ex-empty-span.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An empty span with an identifier#
 
 [source,asciidoc]
 ----
@@ -273,14 +340,28 @@ Automatic numbering retains document-local decimal section, figure, table and co
 
 Native `:sectnums:` and `:sectnumlevels:` are supported. The TP attribute `:sectnum-start: 2.3` resumes a split document. TP `:figure-numbering:`, `:table-numbering:` and `:code-numbering:` enable their independent counters. Each accepts `-start` and `-prefix` attributes. Labels use the native `:figure-caption:`, `:table-caption:` and `:listing-caption:` attributes, for example `:figure-caption: Fig.`; an empty value omits the label. Mark excluded objects with the `unnumbered` role. Native headings, figure macros, tables and source blocks remain unchanged.
 
+[#ex-automatic-numbering.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Numbering sections, figures, tables and code#
+
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/automatic-numbering.adoc]
 ====
 ====
 
 === Exercises and examples
 
-TP `:exercise-numbering:` and `:example-numbering:` enable independent decimal counters on elements marked with `data-numbering="exercise"` or `data-numbering="example"`. Each accepts `-start`, `-caption` and `-prefix` attributes. The default labels are Exercise and Example. `.unnumbered` excludes a target; `data-number` resumes its counter. Native inline attributes retain targets through conversion.
+The guide sets `within` to `false` for the example counter in `tp-asciidoc-multi-pages`. The first example in Extensions therefore follows the last example in Base, even when you open Extensions directly. Each example is a paragraph with `data-numbering="example"` and a bold title marked with `data-numbering-caption="true"`. The `.tp-example` class lets `tp-listof` collect these titles at the end of the page. TP adds the number, so you can move an example without editing its title.
+
+TP `:exercise-numbering:` and `:example-numbering:` enable independent decimal counters on elements marked with `data-numbering="exercise"` or `data-numbering="example"`. Each accepts `-start`, `-caption` and `-prefix` attributes. The default labels are Exercise and Example. `.unnumbered` excludes a target; `data-number` resumes its counter. In this example, `+{empty}+` leaves the contents of each `strong` element empty so that only the generated label appears in bold.
+
+[#ex-exercises-examples-numbering.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Independent counters for exercises and examples#
 
 [tp-asciidoc-viewer%lite,src=docs/extensions-examples/exercises-examples-numbering.adoc]
+====
+====
+
+== List of examples
+
+[tp-listof,selector=".tp-example"]
 ====
 ====
