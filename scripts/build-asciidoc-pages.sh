@@ -53,7 +53,9 @@ for path in (site / 'docs').rglob('*.' + ext):
     required.extend(re.findall(re.escape(prefix) + r'(docs/[\w./-]+)', updated))
     if rst and path.parent == site / 'docs':
         # The RST viewer and code editor resolve src relative to the chapter.
-        for src in re.findall(r'^ *\.\. tp-(?:restructuredtext-viewer|code-editor)::\n(?: +:.*\n)*? +:src: (\S+)', updated, re.M):
+        # A literal directive in a syntax table does not load its placeholder URL.
+        markup = re.sub(r'^([ ]*)(?:\* - )?\.\. code-block::[^\n]*\n(?:\1 +[^\n]*\n|\n)*', '', updated, flags=re.M)
+        for src in re.findall(r'^ *\.\. tp-(?:restructuredtext-viewer|code-editor)::\n(?: +:.*\n)*? +:src: (\S+)', markup, re.M):
             required.append('docs/' + src)
 for name in required:
     if not (site / name).is_file() or not (site / name).stat().st_size:
