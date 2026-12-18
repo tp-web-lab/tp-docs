@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/memory2.js";export{e as TpMemory};

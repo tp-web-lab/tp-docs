@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<script type="module" crossorigin src="../assets/textarea-BMCK6S53.js"></script>
+<link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-Dezn_h7o.js">
+<link rel="modulepreload" crossorigin href="../assets/rolldown-runtime-Bh1tDfsg.js">
+<link rel="modulepreload" crossorigin href="../assets/adocviewer-CttXwF-I.js">
+<link rel="modulepreload" crossorigin href="../assets/tp-asciidoc-DvRU6EvH.js">
+
+<meta charset="utf-8">
+<title>AsciiDoc from a textarea</title>
+<style>
+  html { font-size: 125% }
+  body { display: flow-root; margin: 0; padding: 8px }
+  textarea, button { display: block; font-size: inherit; margin-top: 0.5rem }
+  textarea { font-size: 1rem; width: 100%; box-sizing: border-box; overflow-y: hidden; resize: none }
+</style>
+<label for="source">AsciiDoc</label>
+<textarea id="source" rows="5">
+This is a paragraph followed by a list :
+
+- item 1
+- item 2
+</textarea> <!-- <1> -->
+<button type="button">Render</button>
+<main id="output" aria-live="polite"></main>
+</html>

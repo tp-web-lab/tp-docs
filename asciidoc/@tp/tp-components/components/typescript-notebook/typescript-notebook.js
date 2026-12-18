@@ -1,0 +1,2 @@
+import{t as e}from"../../chunks/notebook2.js";var t=class extends e{connectedCallback(){this.hasAttribute(`language`)||this.setAttribute(`language`,`typescript`),super.connectedCallback()}};customElements.get(`tp-typescript-notebook`)||customElements.define(`tp-typescript-notebook`,t);export{t as TpTypescriptNotebook};
+//# sourceMappingURL=typescript-notebook.js.map

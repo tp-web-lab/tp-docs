@@ -1,0 +1,293 @@
+= TP AsciiDoc cheat sheet
+:relfilesuffix: .adoc
+
+[h1,data-appendix="true"]
+====
+{doctitle}
+====
+
+[tp-toc%expand-all,position=end]
+====
+====
+
+xref:base.adoc[Base — Standard AsciiDoc syntax] · xref:extensions.adoc[Extensions — TP examples]
+
+== Semantic HTML
+
+[source.tp-dark,asciidoc]
+----
+[⟨html-element⟩,⟨attributes⟩]
+====
+⟨content⟩
+====
+
+[⟨inline-element⟩,⟨attributes⟩]#⟨text⟩#
+[span,style="⟨css⟩"]#⟨text⟩#
+----
+
+See example xref:extensions.adoc#ex-semantic-html[104].
+
+== Lorem Ipsum extension
+
+[source.tp-dark,asciidoc]
+----
+lorem::[]
+lorem::⟨type⟩[⟨attributes⟩]
+lorem::[type=⟨type⟩,⟨attributes⟩]
+
+⟨type⟩  ::= p | dl | ol | ul | sentence | title
+⟨count⟩ ::= ⟨integer⟩ | ⟨min⟩-⟨max⟩
+
+length=⟨count⟩
+words-per-sentence=⟨count⟩      | wordsPerSentence=⟨count⟩
+sentences-per-paragraph=⟨count⟩ | sentencesPerParagraph=⟨count⟩
+seed=⟨integer⟩
+----
+
+See examples xref:extensions.adoc#ex-lorem-default[105], xref:extensions.adoc#ex-lorem-dl[106], xref:extensions.adoc#ex-lorem-counts[107], xref:extensions.adoc#ex-lorem-ranges[108].
+
+== AsciiDoc viewer extension
+
+[source.tp-dark,asciidoc]
+------
+[adocviewer]
+----
+⟨AsciiDoc⟩
+----
+
+[adocviewer,layout=⟨layout⟩]
+[adocviewer%allow-script]
+⟨layout⟩ ::= both | source | output
+------
+
+See examples xref:extensions.adoc#ex-adocviewer[109], xref:extensions.adoc#ex-adocviewer-allow-script[110].
+
+== Web component extension
+
+=== Block elements
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩,⟨attributes⟩]
+====
+⟨content⟩
+====
+----
+
+See example xref:extensions.adoc#ex-block[111].
+
+=== Inline elements
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩,⟨attributes⟩]#⟨text⟩#
+----
+
+See examples xref:extensions.adoc#ex-inline[112], xref:extensions.adoc#ex-html[116].
+
+=== Attributes, identifiers and classes
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩#⟨id⟩.⟨class⟩%⟨flag⟩,⟨name⟩="⟨value⟩"]
+[⟨custom-element⟩,id="⟨id⟩",role="⟨classes⟩",options="⟨flags⟩"]
+----
+
+See examples xref:extensions.adoc#ex-attributes[113], xref:extensions.adoc#ex-roles[117].
+
+=== Nested elements
+
+[source.tp-dark,asciidoc]
+----
+[⟨outer-element⟩]
+====
+[⟨inner-element⟩]
+======
+⟨content⟩
+======
+====
+----
+
+See example xref:extensions.adoc#ex-nested[114].
+
+=== Elements without content
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩,⟨attributes⟩]
+====
+====
+
+[⟨custom-element⟩,⟨attributes⟩]#{empty}#
+----
+
+See example xref:extensions.adoc#ex-empty[115].
+
+=== Loading custom elements
+
+[source.tp-dark,asciidoc]
+----
+[link,rel=stylesheet,href="⟨url⟩"]
+====
+====
+
+[script,type=module,src="⟨url⟩"]
+====
+====
+----
+
+See examples xref:extensions.adoc#ex-shoelace[118], xref:extensions.adoc#ex-react[119], xref:extensions.adoc#ex-vue[120].
+
+== Native AsciiDoc extensions
+
+=== Tables
+
+[source.tp-dark,asciidoc]
+----
+[column-widths="⟨width⟩,⟨width⟩,…",table-width="⟨length⟩",table-layout=⟨layout⟩]
+[cell-borders="⟨row⟩,⟨column⟩/⟨property⟩=⟨value⟩; …"]
+
+⟨width⟩  ::= ⟨length⟩ | ⟨percentage⟩ | auto | * | ⟨weight⟩*
+⟨layout⟩ ::= auto | fixed
+----
+
+See examples xref:extensions.adoc#ex-column-widths[121], xref:extensions.adoc#ex-cell-borders[122].
+
+=== Lists
+
+[source.tp-dark,asciidoc]
+----
+[list-label="⟨pattern⟩",list-start=⟨integer⟩]
+[list-resume=true]
+[list-leftmargin="⟨length⟩",list-itemsep="⟨length⟩",list-topsep="⟨length⟩"]
+[list-item-labels="⟨index⟩=⟨label⟩; …"]
+[list-item-markup="⟨index⟩=⟨encoded-markup⟩; …"]
+
+⟨pattern⟩ ::= ⟨prefix⟩⟨counter⟩⟨suffix⟩
+⟨counter⟩ ::= @1 | @a | @A | @i | @I | @@
+----
+
+See example xref:extensions.adoc#ex-list-options[123].
+
+=== Figures and images
+
+[source.tp-dark,asciidoc]
+----
+[example,figure-layout="⟨start⟩:⟨count⟩:⟨format⟩;⟨options⟩"]
+====
+⟨blocks⟩
+====
+
+⟨format⟩ ::= inline | blocks
+caption-present=true
+unwrap=⟨index⟩,⟨index⟩,…
+figure.⟨attribute⟩=⟨encoded-value⟩
+caption.⟨attribute⟩=⟨encoded-value⟩
+
+image::⟨url⟩[⟨alt⟩,⟨image-options⟩]
+image-angle=⟨degrees⟩
+image-scale=⟨factor⟩
+image-origin="⟨x⟩ ⟨y⟩"
+image-trim="⟨left⟩ ⟨bottom⟩ ⟨right⟩ ⟨top⟩"
+image-clip=true
+image-fit=contain
+image-transform="⟨css-transform⟩"
+image-attributes="⟨percent-encoded-json⟩"
+----
+
+See examples xref:extensions.adoc#ex-native-complex[124], xref:extensions.adoc#ex-native-nested[125], xref:extensions.adoc#ex-native-general[126], xref:extensions.adoc#ex-image-options[127].
+
+=== Audio and video
+
+[source.tp-dark,asciidoc]
+----
+audio::⟨url⟩[tp-media=true,⟨options⟩]
+video::⟨url⟩[tp-media=true,⟨options⟩]
+⟨media⟩::tp-media-sources[tp-media=true,⟨options⟩]
+
+⟨media⟩ ::= audio | video
+⟨flag⟩  ::= true | false
+controls=⟨flag⟩,autoplay=⟨flag⟩,loop=⟨flag⟩,muted=⟨flag⟩
+preload=⟨none | metadata | auto⟩
+sources='[{"src":"⟨url⟩","type":"⟨mime-type⟩","media":"⟨media-query⟩"}]'
+tracks='[⟨track⟩,…]'
+⟨track⟩ ::= {"src":"⟨url⟩","kind":"⟨kind⟩","srclang":"⟨lang⟩",
+             "label":"⟨label⟩","default":⟨flag⟩}
+children-order="⟨child⟩,⟨child⟩,…"
+⟨child⟩ ::= s⟨index⟩ | t⟨index⟩ | b⟨index⟩
+fallback-unwrap="⟨index⟩,⟨index⟩,…"
+
+[example,media-container="⟨inline | blocks⟩"]
+====
+⟨media-macro⟩
+
+⟨fallback⟩
+====
+----
+
+See examples xref:extensions.adoc#ex-video-options[128], xref:extensions.adoc#ex-native-media[129].
+
+=== Code blocks
+
+[source.tp-dark,asciidoc]
+----
+[source.tp-dark,⟨language⟩,literal-tail="⟨tail⟩"]
+[literal,literal-tail="⟨tail⟩"]
+⟨tail⟩ ::= - | ⟨percent-encoded-whitespace⟩
+----
+
+See example xref:extensions.adoc#ex-literal-code[130].
+
+=== HTML attributes
+
+[source.tp-dark,asciidoc]
+----
+[lang="⟨lang⟩",tp-attributes="⟨percent-encoded-json⟩"]
+[quote,cite="⟨url⟩"]
+[lang="⟨lang⟩"]#⟨text⟩#
+[⟨a⟩]###⟨text⟩ [⟨b⟩]##⟨text⟩ [⟨c⟩]#⟨text⟩# ⟨text⟩## ⟨text⟩###
+[id="⟨id⟩",tp-empty=true]##empty##
+----
+
+See examples xref:extensions.adoc#ex-native-metadata[131], xref:extensions.adoc#ex-empty-span[132].
+
+== Automatic numbering extension
+
+=== Sections, figures, tables and code
+
+[source.tp-dark,asciidoc]
+----
+:sectnum-start: ⟨number⟩.⟨number⟩
+:figure-numbering:
+:table-numbering:
+:code-numbering:
+:⟨kind⟩-start: ⟨integer⟩
+:⟨kind⟩-prefix: "⟨prefix⟩"
+:code-caption: ⟨label⟩
+:tp-numbering: {"⟨kind⟩":{"within":⟨1…6 | false⟩}}
+
+⟨kind⟩ ::= figure | table | code
+[role="unnumbered"]
+----
+
+See example xref:extensions.adoc#ex-automatic-numbering[133].
+
+=== Exercises and examples
+
+[source.tp-dark,asciidoc]
+----
+:exercise-numbering:
+:example-numbering:
+:⟨kind⟩-start: ⟨integer⟩
+:⟨kind⟩-prefix: "⟨prefix⟩"
+:exercise-caption: ⟨label⟩
+:tp-numbering: {"⟨kind⟩":{"within":⟨1…6 | false⟩}}
+
+⟨kind⟩ ::= exercise | example
+[data-numbering="⟨kind⟩",data-number="⟨integer⟩"]
+[⟨element⟩,data-numbering-caption="true"]#{empty}#
+[⟨element⟩,data-numbering-ref="⟨id⟩"]#{empty}#
+[role="unnumbered"]
+----
+
+See example xref:extensions.adoc#ex-exercises-examples-numbering[134].

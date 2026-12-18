@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/math4.js";export{e as TpMath};

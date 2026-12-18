@@ -1,0 +1,11 @@
+[style]
+====
+mark { background-color: yellow; color: black; }
+.yellow { background-color: yellow; color: black; }
+====
+
+Semantic HTML: [mark]#text#.
+
+CSS class: [.yellow]#text#.
+
+Inline CSS: [span,style="background-color: yellow; color: black"]#text#.

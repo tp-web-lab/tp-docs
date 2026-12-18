@@ -1,0 +1,80 @@
+{
+  "tagname": "tp-skeleton",
+  "classname": "TpSkeleton",
+  "superclass": "TpRenderable",
+  "description": "Displays a simplified placeholder representation of content.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-skeleton label=\"Article layout preview\">\n  <script type=\"tp/html\">\n    <main>\n      <nav>Home · Articles · About</nav>\n      <h1>Building accessible interfaces</h1>\n      <p>An introduction to the article.</p>\n      <figure><img src=\"portrait.jpg\" alt=\"Portrait\"><figcaption>Caption</figcaption></figure>\n      <h2>Key ideas</h2>\n      <ul><li>Clear structure</li><li>Consistent interactions</li></ul>\n      <table><tr><th>Feature</th><th>Status</th></tr><tr><td>Keyboard</td><td>Ready</td></tr></table>\n      <blockquote>A useful quotation.</blockquote>\n    </main>\n  </script>\n</tp-skeleton>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "label",
+      "description": "Accessible description of the skeleton.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Content layout preview\""
+    },
+    {
+      "name": "src",
+      "description": "HTML source URL, taking precedence over value and inline scripts.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "HTML source string, taking precedence over an inline script.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-skeleton></tp-skeleton>\n  ```\n\nvalue attribute\n: ```html\n  <tp-skeleton value=\"&lt;main>&#10;      &lt;nav>Home · Articles · About&lt;/nav>&#10;      &lt;h1>Building accessible interfaces&lt;/h1>&#10;      &lt;p>An introduction to the article.&lt;/p>&#10;      &lt;figure>&lt;img src=&quot;portrait.jpg&quot; alt=&quot;Portrait&quot;>&lt;figcaption>Caption&lt;/figcaption>&lt;/figure>&#10;      &lt;h2>Key ideas&lt;/h2>&#10;      &lt;ul>&lt;li>Clear structure&lt;/li>&lt;li>Consistent interactions&lt;/li>&lt;/ul>&#10;      &lt;table>&lt;tr>&lt;th>Feature&lt;/th>&lt;th>Status&lt;/th>&lt;/tr>&lt;tr>&lt;td>Keyboard&lt;/td>&lt;td>Ready&lt;/td>&lt;/tr>&lt;/table>&#10;      &lt;blockquote>A useful quotation.&lt;/blockquote>&#10;    &lt;/main>\"></tp-skeleton>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-skeleton label=\"Article layout preview\">\n    <script type=\"tp/html\">\n      <main>\n        <nav>Home · Articles · About</nav>\n        <h1>Building accessible interfaces</h1>\n        <p>An introduction to the article.</p>\n        <figure><img src=\"portrait.jpg\" alt=\"Portrait\"><figcaption>Caption</figcaption></figure>\n        <h2>Key ideas</h2>\n        <ul><li>Clear structure</li><li>Consistent interactions</li></ul>\n        <table><tr><th>Feature</th><th>Status</th></tr><tr><td>Keyboard</td><td>Ready</td></tr></table>\n        <blockquote>A useful quotation.</blockquote>\n      </main>\n    </script>\n  </tp-skeleton>\n  ```\n\n  The component also accepts `tp/skeleton` and `tp/tp-skeleton`.\n\nexternal file\n: ```html\n  <tp-skeleton src=\"/docs/components/skeleton/examples/initial-content.html\"></tp-skeleton>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/skeleton/skeleton.js\";\n\n  const component = document.createElement(\"tp-skeleton\");\n  component.setAttribute(\"label\", \"Article layout preview\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/html\");\n  script.textContent = \"<main>\\n  <nav>Home · Articles · About</nav>\\n  <h1>Building accessible interfaces</h1>\\n  <p>An introduction to the article.</p>\\n  <figure><img src=\\\"portrait.jpg\\\" alt=\\\"Portrait\\\"><figcaption>Caption</figcaption></figure>\\n  <h2>Key ideas</h2>\\n  <ul><li>Clear structure</li><li>Consistent interactions</li></ul>\\n  <table><tr><th>Feature</th><th>Status</th></tr><tr><td>Keyboard</td><td>Ready</td></tr></table>\\n  <blockquote>A useful quotation.</blockquote>\\n</main>\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
+  "userHelp": {
+    "displayName": "Skeleton",
+    "introduction": "The custom `<tp-skeleton>` element displays a simplified placeholder representation of content.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This is a static preview of a document's structure. Shaded patterns stand for headings, paragraphs, lists and other recognized elements. The preview has no mouse or keyboard controls, does not animate, and does not automatically replace itself with the original content. Screen readers announce the preview description rather than the decorative shapes. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

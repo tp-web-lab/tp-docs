@@ -1,0 +1,76 @@
+{
+  "tagname": "tp-stack",
+  "classname": "TpStack",
+  "superclass": "TpRenderable",
+  "description": "Arranges content vertically with consistent spacing.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-stack>\n  <tp-box>Step 1: Write a draft.</tp-box>\n  <tp-box>Step 2: Review the content.</tp-box>\n  <tp-box>Step 3: Publish the document.</tp-box>\n</tp-stack>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "recursive",
+      "description": "Applies the stack gap recursively to descendant siblings instead of direct children only.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "split-after",
+      "description": "One-based child index after which the stack inserts a flexible split. Absent by default: no flexible split (the splitAfter property returns null). Requires available height to separate the groups.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number | null",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-stack-gap",
+      "default": "1rem",
+      "description": "Gap inserted between stacked items."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-stack></tp-stack>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-stack>`** element.\n\n  ```html\n  <tp-stack>\n    <tp-box>Step 1: Write a draft.</tp-box>\n    <tp-box>Step 2: Review the content.</tp-box>\n    <tp-box>Step 3: Publish the document.</tp-box>\n  </tp-stack>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/stack/stack.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-stack\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"Step 1: Write a draft.\";\n  component.append(box);\n  const box2 = document.createElement(\"tp-box\");\n  box2.textContent = \"Step 2: Review the content.\";\n  component.append(box2);\n  const box3 = document.createElement(\"tp-box\");\n  box3.textContent = \"Step 3: Publish the document.\";\n  component.append(box3);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Stack",
+    "introduction": "The custom `<tp-stack>` element arranges content vertically with consistent spacing.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This component organizes or presents content. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| Embedded controls, when present | Use their normal keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

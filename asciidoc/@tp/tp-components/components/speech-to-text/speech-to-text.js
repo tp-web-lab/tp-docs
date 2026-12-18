@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/speech-to-text2.js";export{e as TpSpeechToText};

@@ -1,0 +1,11 @@
+|`tp-media` |TP |Enables explicit HTML media attributes on an audio or video macro.
+|`controls` |TP |Sets the HTML attribute with `controls=true` or `controls=false`. Asciidoctor.js shows controls by default and accepts `options="nocontrols"` to hide them.
+|`preload` |Asciidoctor.js |Suggests how much video data to load before playback. TP also supports `preload` on audio with `tp-media=true`.
+|`autoplay`, `loop`, `muted` |TP |Set each flag to `true` or `false` with `tp-media=true`. Asciidoctor.js uses an option list such as `options="autoplay,muted,loop"`.
+|`width`, `height` |Asciidoctor.js |Set the dimensions of the video player.
+|`poster` |Asciidoctor.js |Specifies the image shown before a video starts.
+|`sources` |TP |Lists alternative media files as a JSON array.
+|`tracks` |TP |Lists text tracks such as subtitles and captions as a JSON array.
+|`media-container` |TP |Groups a media macro with inline or block content for browsers without media support.
+|`children-order` |TP |Sets the order of sources, tracks and fallback content.
+|`fallback-unwrap` |TP |Removes the paragraph wrappers from selected fallback paragraphs.

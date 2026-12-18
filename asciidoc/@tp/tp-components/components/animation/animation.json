@@ -1,0 +1,238 @@
+{
+  "tagname": "tp-animation",
+  "classname": "TpAnimation",
+  "superclass": "TpRenderable",
+  "description": "Animates a target element and provides playback controls.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-animation in=\"shakeX\" trigger=\"click\" autoplay duration=\"1200ms\" iterations=\"3\">\n  <tp-box>This box shakes three times on load. Click to replay.</tp-box>\n</tp-animation>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "autoplay",
+      "description": "Plays the entrance on connection while retaining the selected interaction trigger for replay.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "delay",
+      "description": "Wait before each animation, with an explicit time unit such as 200ms or 0.5s.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"0s\""
+    },
+    {
+      "name": "duration",
+      "description": "Duration of one animation cycle, with an explicit time unit such as 500ms or 2s.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1s\""
+    },
+    {
+      "name": "easing",
+      "description": "CSS timing function controlling the animation pace, for example linear, ease-in-out or cubic-bezier(0.4, 0, 0.2, 1).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"ease\""
+    },
+    {
+      "name": "fill",
+      "description": "Styles retained outside playback: none, forwards (after), backwards (during the delay), or both.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "AnimationFillMode",
+      "default": "\"both\""
+    },
+    {
+      "name": "in",
+      "description": "Animate.css entrance animation name, such as fadeIn; empty means no entrance animation.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "iterations",
+      "description": "Positive number of playback cycles, or infinite for continuous repetition. Invalid values use one cycle.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1\""
+    },
+    {
+      "name": "once",
+      "description": "Limits automatic click, hover/focus and intersection triggers to their first playback.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "out",
+      "description": "Animate.css exit animation name used by playOut(), such as fadeOut; empty means no exit animation.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "paused",
+      "description": "Pauses playback when present; removing it allows the animation to resume.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "root-margin",
+      "description": "Viewport margin for the intersection trigger, using CSS margin syntax such as 100px or 0px 0px -20% 0px.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"0px\""
+    },
+    {
+      "name": "target",
+      "description": "CSS selector of a descendant to animate. When absent, the first child element is used.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "threshold",
+      "description": "Visibility thresholds for the intersection trigger: one number from 0 to 1, or a comma-separated list. Invalid entries are ignored; the fallback is 0.1.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"0.1\""
+    },
+    {
+      "name": "trigger",
+      "description": "Playback trigger: load, click, hover (also keyboard focus), intersection (entering the viewport), or manual (playIn()/playOut()).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpAnimationTrigger",
+      "default": "\"load\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "cancel(): void",
+      "inherited": false,
+      "description": "Cancels the current animation, clears its playback reference and emits tp-animation-cancel when an animation existed."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pause(): void",
+      "inherited": false,
+      "description": "Pauses the current animation at its current time; does nothing when no animation exists."
+    },
+    {
+      "name": "play(): Promise<void>",
+      "inherited": false,
+      "description": "Starts the entrance animation from the beginning, like playIn(); resolves when playback finishes or is cancelled."
+    },
+    {
+      "name": "playIn(): Promise<void>",
+      "inherited": false,
+      "description": "Cancels the current animation and plays the configured in animation. Resolves on completion or cancellation; does nothing if the target or animation name is missing."
+    },
+    {
+      "name": "playOut(): Promise<void>",
+      "inherited": false,
+      "description": "Cancels the current animation and plays the configured out animation. Resolves on completion or cancellation; does nothing if the target or animation name is missing."
+    },
+    {
+      "name": "restart(): Promise<void>",
+      "inherited": false,
+      "description": "Starts the configured entrance animation again from the beginning; returns the same completion promise as playIn()."
+    },
+    {
+      "name": "resume(): void",
+      "inherited": false,
+      "description": "Resumes a paused animation at its current time; does nothing when no paused animation exists."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-animation-cancel",
+      "emitted": true,
+      "description": "Emitted when cancel() cancels an existing animation, including cancellation before starting another phase. The detail contains the configured entrance and exit animation names.",
+      "detail": "{ in: string; out: string }"
+    },
+    {
+      "name": "tp-animation-finish",
+      "emitted": true,
+      "description": "Emitted after an entrance or exit animation finishes normally; cancellation does not emit finish. The detail identifies the configured animation names and the phase.",
+      "detail": "{ in: string; out: string; phase: \"in\" | \"out\" }"
+    },
+    {
+      "name": "tp-animation-start",
+      "emitted": true,
+      "description": "Emitted when an entrance or exit animation starts, including when immediately paused. The detail identifies the configured animation names and the phase.",
+      "detail": "{ in: string; out: string; phase: \"in\" | \"out\" }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-animation></tp-animation>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-animation>`** element.\n\n  ```html\n  <tp-animation in=\"shakeX\" trigger=\"click\" autoplay duration=\"1200ms\" iterations=\"3\">\n    <tp-box>This box shakes three times on load. Click to replay.</tp-box>\n  </tp-animation>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/animation/animation.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-animation\");\n  component.setAttribute(\"in\", \"shakeX\");\n  component.setAttribute(\"trigger\", \"click\");\n  component.setAttribute(\"autoplay\", \"\");\n  component.setAttribute(\"duration\", \"1200ms\");\n  component.setAttribute(\"iterations\", \"3\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"This box shakes three times on load. Click to replay.\";\n  component.append(box);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Animation",
+    "introduction": "The custom `<tp-animation>` element animates a target element and provides playback controls.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Content may animate when it appears, when you click it or when you move the pointer over it, depending on the page. |\n| Using the component | There is no separate animation toolbar. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Starts a click-triggered animation when its target is not a native control. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Starts a click-triggered animation when its target is not a native control."
+      }
+    ]
+  }
+}

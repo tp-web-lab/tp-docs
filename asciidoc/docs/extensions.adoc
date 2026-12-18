@@ -1,0 +1,888 @@
+= Extensions
+:showtitle:
+:relfilesuffix: .adoc
+:show-code-icon: pass:[<tp-icon-button name="code" label="Show code" size="s" disabled aria-hidden="true"></tp-icon-button>]
+:run-icon: pass:[<tp-icon-button name="play" label="Run" size="s" disabled aria-hidden="true"></tp-icon-button>]
+:tp-numbering: {"example":{"within":false}}
+
+[tp-toc%expand-all,position=end]
+====
+====
+
+*tp-asciidoc* extends Asciidoctor.js with features for writing, styling and exploring documents in the browser.
+
+* <<_semantic_html,Semantic HTML>> — Generate paragraphs, lists and tables without extra `<div>` wrappers so you can style these elements directly with CSS.
+* <<lorem-ipsum,Lorem Ipsum>> — Generate placeholder text with `lorem::[]`. Vary the number of paragraphs, sentences and words to test a page layout before the final text is ready.
+* <<adocviewer,AsciiDoc viewer>> — Place `[adocviewer]` above a listing block so readers can compare the AsciiDoc source with the rendered result or inspect the generated HTML.
+* <<_web_component_extension,Web components>> — Use standard HTML elements and custom elements, including those from `@tp/tp-components`. Write their attributes and content directly in AsciiDoc without an HTML passthrough block.
+* <<_native_asciidoc_extensions,Native AsciiDoc extensions>> — Add attributes to familiar AsciiDoc blocks and inline elements to adjust table and list layouts, build figures, transform images, add subtitles to videos or number lines of code.
+* <<_automatic_numbering,Automatic numbering>> — Number sections, figures, tables, code listings, exercises and examples. Choose where each sequence starts and when it restarts.
+
+[tp-callout,variant=info,heading="Experiment with the examples"]
+====
+The editable examples use https://tp-web-lab.github.io/tp-components/#/components/asciidoc-viewer/index.md[`tp-asciidoc-viewer`] in lite mode. Select *Show code* {show-code-icon} to edit the source, then *Run* {run-icon} to see the result.
+====
+
+== Semantic HTML
+
+`tp-asciidoc` uses semantic HTML elements directly. For example, it renders a paragraph as `<p>` and an unordered list as `<ul>`, without wrapping each block in a `<div>`. Both converters keep the paragraph inside each list item.
+
+[#ex-semantic-html.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#One AsciiDoc source, two HTML outputs#
+
+[source.tp-dark,asciidoc]
+----
+This is a paragraph followed by a list :
+
+- item 1
+- item 2
+----
+
+[tp-switcher,threshold="42rem"]
+====
+[tp-stack,style="min-width:0"]
+======
+*Asciidoctor.js*
+
+[source.tp-dark,html]
+----
+<div class="paragraph">
+<p>This is a paragraph followed by a list :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>item 1</p>
+</li>
+<li>
+<p>item 2</p>
+</li>
+</ul>
+</div>
+----
+======
+
+[tp-stack,style="min-width:0"]
+======
+*tp-asciidoc*
+
+[source.tp-dark,html]
+----
+<p>This is a paragraph followed by a list :</p>
+<ul>
+<li>
+<p>item 1</p>
+</li>
+<li>
+<p>item 2</p>
+</li>
+</ul>
+----
+======
+====
+
+[#lorem-ipsum]
+== Lorem Ipsum extension
+
+Lorem ipsum is placeholder text. Use it to test line wrapping, paragraph spacing and list layouts before the final copy is ready. The `lorem` block macro generates text each time you convert the document.
+
+Write `lorem::[]` on a line of its own for the defaults. To choose a structure, put its name after the double colon, as in `lorem::dl[]`. You can also use `lorem::[type=dl]`. An explicit name after the double colon takes precedence over `type`.
+
+For each count, use a fixed number such as `5` or an inclusive range such as `4-8`. The generator picks a new value from the range for each paragraph or sentence.
+
+[cols="2,1,4",options="header"]
+|===
+|Attribute |Default |Effect
+
+|`type`
+|`p`
+|Choose paragraphs (`p`), a description list (`dl`), an ordered list (`ol`) or an unordered list (`ul`). Use `sentence` for one sentence or `title` for capitalized words without a heading tag.
+
+|`length`
+|`3-5`
+|Number of paragraphs, list items or term–description pairs. It has no effect on `sentence` or `title`.
+
+|`wordsPerSentence` or `words-per-sentence`
+|`4-16`
+|Number of words in each sentence, title, list item or description. A description list term always contains one to three words.
+
+|`sentencesPerParagraph` or `sentences-per-paragraph`
+|`3-6`
+|Number of sentences in each paragraph. Only `p` uses this setting.
+
+|`seed`
+|Random
+|Set an integer seed to reproduce the same text with the same settings. Omit it to vary the text between conversions.
+|===
+
+[#ex-lorem-default.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Generate paragraphs with the default settings#
+
+Select *Run* {run-icon} again to see how the text and the number of paragraphs vary.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/lorem-default.adoc]
+====
+====
+
+[#ex-lorem-dl.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Generate a description list#
+
+Each of the three terms has a six-word description. Change `dl` to `ol` or `ul` to compare list layouts.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/lorem-dl.adoc]
+====
+====
+
+[#ex-lorem-counts.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Set the number of sentences and words#
+
+Each paragraph contains two sentences of five words each. Double `wordsPerSentence` to see how longer sentences wrap.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/lorem-counts.adoc]
+====
+====
+
+[#ex-lorem-ranges.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Vary sentence and paragraph lengths#
+
+Each paragraph contains two to four sentences of four to eight words each. Change only `seed` to generate another sample within the same limits.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/lorem-ranges.adoc]
+====
+====
+
+[#adocviewer]
+== AsciiDoc viewer extension
+
+The `adocviewer` extension bundled with `tp-asciidoc` displays AsciiDoc source alongside its HTML output in the browser. It uses standard HTML controls and works without `@tp/tp-components`.
+
+Place `[adocviewer]` above a listing block. By default, the viewer highlights the AsciiDoc source and the generated HTML with Highlight.js and the GitHub Dark theme. You don’t need to add a stylesheet, a script or a block attribute.
+
+The `[adocviewer]` block generates a `<tp-adocviewer>` custom element. Importing `@tp/tp-asciidoc` also lets you use this element directly in HTML. See the working example in xref:usage.adoc#direct-adocviewer[1.4.2 — Using tp-adocviewer directly in HTML].
+
+Both forms share `layout`, `id` and `data-tp-source`. Use `class` for CSS classes in HTML and `role` in AsciiDoc. To enable scripts, write `<tp-adocviewer allow-script>` in HTML or `[adocviewer%allow-script]` in AsciiDoc.
+
+[cols="3,4,2,6",options="header"]
+|===
+|AsciiDoc block |HTML element |Default |Description
+
+|`layout` |`layout` |`both` |Choose `source` for AsciiDoc, `output` for the result or `both` for the two panes.
+|`%allow-script` |`allow-script` |Off |Runs scripts in the *Rendered HTML* pane. Omit the HTML attribute to disable scripts. The long form in AsciiDoc is `options="allow-script"`. Enable this option only for trusted content.
+|`id` |`id` |None |Sets the viewer’s identifier.
+|`role` |`class` |None |Adds space-separated CSS classes alongside `tp-adocviewer`.
+|`data-tp-source` |`data-tp-source` |None |Stores source metadata as a string on the element.
+|Block content |`value` or child content |Empty |In HTML, the viewer reads `value` first, then a child `<script type="text/asciidoc">`, then the element’s text. Use the script form to preserve literal HTML.
+|===
+
+[#ex-adocviewer.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Compare AsciiDoc source with its HTML output#
+
+Here is the paragraph and list from the <<_semantic_html,Semantic HTML>> section.
+
+Select *Show code* {show-code-icon}, edit the paragraph or list, then select *Run* {run-icon}. In the resulting viewer, switch from *Rendered HTML* to *HTML code* to inspect the generated tags. The layout menu lets you show the source, the output or both.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/adocviewer.adoc]
+====
+====
+
+[#ex-adocviewer-allow-script.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Run a script in the rendered output#
+
+Click *Add one* to increase the counter and *Reset* to return it to zero. To compare the default behavior, select *Show code* {show-code-icon}, remove `%allow-script` from the first line and select *Run* {run-icon} again. Both buttons and the counter still appear, but the count stays at zero.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/adocviewer-allow-script.adoc]
+====
+====
+
+Compare *Add one* and *Reset* with the same buttons in xref:usage.adoc#ex-usage-direct-adocviewer[Example 6]. Here `tp-asciidoc-viewer` applies the `tp-components` styles adapted from https://matcha.mizu.sh[Matcha CSS]. The standalone page in Example 6 keeps the browser’s button styling. In both cases, `tp-asciidoc` generates the same `<button>` elements independently of the stylesheet.
+
+See xref:usage.adoc#using-adocviewer[Usage] to enable these controls in your own page.
+
+== Web component extension
+
+=== Block elements
+
+Place the element name first in an attribute list, followed by its named attributes. Put the content between matching `====` delimiters, each on its own line. Leave a blank line between paragraphs and around nested blocks.
+
+The following example creates a `tp-callout` element with `variant` and `heading` attributes. Its content is parsed as AsciiDoc: emphasis, lists, links and other components remain available.
+
+[#ex-block.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A callout with formatted content#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/block.adoc]
+====
+====
+
+=== Inline elements
+
+Use `+[element-name,attribute=value]#content#+` to insert an element within a paragraph. Custom element names contain a hyphen, such as `tp-badge` or `my-widget`.
+
+[#ex-inline.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A badge and a button inside a paragraph#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/inline.adoc]
+====
+====
+
+=== Attributes, identifiers and classes
+
+* `name=value` sets an HTML attribute. Quote values containing spaces or commas, for example `heading="Hello, world"`.
+* `#identifier` sets the element's `id`.
+* `.class-name` adds a CSS class; several classes can be chained.
+* `%attribute` adds a boolean attribute. For example, `%disabled` produces `disabled`. Omit it to leave the attribute absent; `disabled=false` still adds the HTML boolean attribute and does not enable the button.
+* For block elements, `options="disabled"` is an alternative to `%disabled`, and `role="notice"` is an alternative to `.notice`.
+
+The available attributes and their values depend on the element. A CSS class only has a visual effect if the page defines its style.
+
+[#ex-attributes.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An identifier and a CSS class on a callout#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/attributes.adoc]
+====
+====
+
+=== Nested elements
+
+Use more `=` characters for each nested level. Each block must end with exactly the same number of `=` characters as its opening delimiter. This allows several levels of nesting without closing the parent prematurely.
+
+The following example nests three TP elements: an outer `tp-box` delimited by `====`, a `tp-callout` delimited by `======`, and an inner `tp-box` delimited by `========`.
+
+[#ex-nested.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Three levels of nested components#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/nested.adoc]
+====
+====
+
+Open-block delimiters (`--`) are another option for a simple block, but they cannot be nested inside one another. Prefer `====` and longer matching delimiters for nested components.
+
+Increase only the number of `=` characters for nesting. Do not replace them with `---`, `----` or `{plus}`: these are not interchangeable nesting delimiters. A line of `---` creates a thematic break, `----` delimits a listing block, and a standalone `{plus}` is a list continuation marker.
+
+=== Elements without content
+
+For components that need no text, use an empty block. Their attributes still configure the component.
+
+If the component supports inline placement, as `tp-icon` does, you can also use the inline notation within a paragraph. Write `+[tp-icon,name=logo-tp]#{empty}#+`: the built-in AsciiDoc attribute `\{empty}` supplies an empty string, so the generated element has no content. Simply writing `##` does not create an empty inline element.
+
+The example below shows both forms. Use the block form for components that do not support inline placement.
+
+[#ex-empty.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Icons and a divider without content#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/empty.adoc]
+====
+====
+
+=== Standard HTML elements
+
+The same block syntax accepts standard HTML elements such as `section` and `div`. Inline elements such as `mark`, `abbr` and `span` use the inline syntax. This example also sets the language of a nested `div` with the standard `lang` attribute.
+
+[#ex-html.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Standard HTML elements in AsciiDoc#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/html.adoc]
+====
+====
+
+All three examples display black text on the same yellow background. Use `mark` to indicate that a passage is relevant to the reader. Use `.yellow` to reuse a CSS rule across several spans, or set `style` directly on a single span.
+
+[style]
+====
+#element-and-class mark, #element-and-class .yellow {
+  background-color: yellow;
+  color: black;
+}
+====
+
+[#element-and-class]
+[cols="1,2,2,3",options="header"]
+|===
+| |Semantic HTML |CSS class |Inline CSS
+
+|AsciiDoc
+|`+[mark]#text#+`
+|`+[.yellow]#text#+`
+|`+[span,style="background-color: yellow; color: black"]#text#+`
+
+|Generated HTML
+|`<mark>text</mark>`
+|`<span class="yellow">text</span>`
+|`<span style="background-color: yellow; color: black">text</span>`
+
+|Result
+|[mark]#text#
+|[.yellow]#text#
+a|[span,style="background-color: yellow; color: black"]#text#
+|===
+
+[#ex-roles.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Semantic highlighting, a CSS class and an inline style#
+
+Change the background color in the `.yellow` rule to `lightblue`. Only the second result changes.
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/roles.adoc]
+====
+====
+
+=== Loading custom elements
+
+This syntax creates HTML elements; their implementation must also be loaded in the page. The TP documentation and its viewers already load TP components. In your own page, use the TP autoloader or import the individual components you need. For a custom element from another library, load that library's JavaScript module.
+
+Refer to the https://tp-web-lab.github.io/tp-components/[TP component documentation] for each component's attributes, methods and examples. Standard HTML elements are implemented by the browser and require no custom element registration.
+
+==== Example with Shoelace
+
+This example loads the https://shoelace.style/components/button[Shoelace button] module and its light theme from a CDN, with the version pinned to `2.20.1`. The `link` block creates the stylesheet link; the `script` block imports the JavaScript module that registers `sl-button`. The button then uses the same inline syntax as a TP component.
+
+[#ex-shoelace.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Loading a Shoelace button#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/shoelace.adoc]
+====
+====
+
+Try changing `variant=primary` to `variant=success`, adding `disabled` to its comma-separated attribute list, or editing the label. Clicking the enabled button opens the Shoelace documentation.
+
+The module and stylesheet are loaded inside the example's iframe. In your own page, load them once in the document that contains the component. This example requires an internet connection to reach the CDN. See the https://shoelace.style/getting-started/installation[Shoelace installation guide] for other loading options.
+
+==== React and Vue components
+
+A React or Vue component is not automatically an HTML custom element. These frameworks normally manage rendering through their own component runtime and virtual DOM, whereas a custom element is registered with the browser through `customElements.define()`. These approaches can coexist: a custom element can use React or Vue internally.
+
+Simply loading a React or Vue component's module and writing an AsciiDoc element declaration does not mount that component. `tp-asciidoc` generates HTML; it does not compile JSX, Vue templates or `.vue` files, and it does not create a React root or a Vue application automatically.
+
+There are two integration approaches:
+
+* *Mount the framework in a container.* Create an empty `div` with an identifier using the block syntax, then run your application module after the container exists. With React, use https://react.dev/reference/react-dom/client/createRoot[`createRoot(container)`] followed by `root.render(...)`. With Vue, use https://vuejs.org/guide/essentials/application.html[`createApp(...)`] followed by `app.mount(container)`. Load the framework runtime and any required compiled application code. Keep the container dedicated to the framework; when removing it, call `root.unmount()` or `app.unmount()` to release the application.
+* *Expose the component as a custom element.* Vue provides https://vuejs.org/guide/extras/web-components.html[`defineCustomElement()`]; register its returned constructor with `customElements.define()`. For React, provide a custom element wrapper that mounts and unmounts the React root and maps the element's attributes, properties and events to the React component. Once registered, the wrapper can use the same AsciiDoc element syntax as `tp-*` or `sl-button`.
+
+In a viewer, the runtime and application must be loaded in the result iframe, where the generated container lives. Loading React or Vue only in the parent documentation page does not mount a component in that iframe.
+
+===== Mount React in a container: react-colorful
+
+The https://github.com/omgovich/react-colorful[`react-colorful`] library provides `HexColorPicker`, a React component. This example creates an empty `div`, imports React and the picker, and mounts them with `createRoot`. React manages the selected color and updates the displayed value.
+
+[#ex-react.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A React color picker#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/react.adoc]
+====
+====
+
+Move the picker or change the initial color in `useState`. The example uses `React.createElement` instead of JSX so it runs directly in the browser without a compilation step. CDN imports pin compatible versions and share the same React dependency. The root is unmounted when the example document is left; if your application removes just the container, call `root.unmount()` before removing it.
+
+===== Expose a Vue component as a custom element
+
+This example defines a Vue counter with https://vuejs.org/api/custom-elements[`defineCustomElement()`] and registers it as `demo-vue-counter`. Its `start` attribute becomes a numeric Vue prop. The AsciiDoc declaration then creates the custom element; Vue handles mounting and unmounting through its lifecycle.
+
+[#ex-vue.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#A Vue counter#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/vue.adoc]
+====
+====
+
+Click the counter to increment it, or edit `start=3` to change its initial value. The render function uses `h()` and needs no `.vue` compiler. Its styles are applied inside the custom element's shadow root. The registration guard avoids defining the same element twice; a new definition requires a new document, as provided when the viewer refreshes its result.
+
+Both examples download their dependencies from public CDNs and require an internet connection. Their modules run inside each result iframe.
+
+== Native AsciiDoc extensions
+
+Use these attributes to control the layout of standard AsciiDoc elements and add HTML features directly in your AsciiDoc source.
+
+Open a category to compare attributes. *Asciidoctor.js* marks built-in syntax. *TP* marks syntax added by `tp-asciidoc`, including ways to set standard HTML attributes directly.
+
+[tp-accordion]
+====
+Tables::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/tables.adoc[]
+|===
++
+<<_explicit_table_column_widths,View examples>>
+
+Lists::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/lists.adoc[]
+|===
++
+<<_custom_list_markers_and_spacing,View examples>>
+
+Figures and captions::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/figures-and-captions.adoc[]
+|===
++
+<<_compound_image_figures,View examples>>
+
+Images::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/images.adoc[]
+|===
++
+<<_images_and_transformations,View examples>>
+
+Audio and video::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/audio-and-video.adoc[]
+|===
++
+<<_exact_media_options,View examples>>
+
+Code blocks::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/code-blocks.adoc[]
+|===
++
+<<_literal_and_numbered_code,View examples>>
+
+HTML attributes::
++
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/html-attributes.adoc[]
+|===
++
+<<_native_language_scopes_and_attributes,View examples>>
+
+====
+
+=== Tables
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/tables.adoc[]
+|===
+====
+
+[#_explicit_table_column_widths]
+==== Explicit column widths
+
+Use `cols` for alignment and proportional widths. To mix fixed and flexible widths, add one `column-widths` entry per column. In the example, `120px,2*,*` reserves 120 pixels for the first column. The second column gets twice as much of the remaining space as the third. Try changing `2*` to `*` and resizing the viewer.
+
+* Use `px`, `pt`, `em`, `rem`, `ex`, `cm`, `mm` or `in` for lengths, `%` for a share of the table width, or `auto` for browser sizing.
+* Set `table-width` to control the overall width. Flexible tables default to `100%`.
+* Set `table-layout` to `auto` or `fixed`. The browser may expand columns if the table is wider than their combined widths.
+
+[#ex-column-widths.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Fixed and proportional column widths#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/column-widths.adoc]
+====
+====
+
+[#_native_table_cell_borders]
+==== Cell borders
+
+Use `cell-borders` to draw attention to individual cells. In the example, `1,1/border-bottom=2px solid #356a87` draws a line under the first header cell. Count rows and columns from 1, including header rows. For a merged cell, use its top-left corner.
+
+Separate rules with semicolons. Use `border` for all sides or name a side, such as `border-right`. You can also set width, style and color separately. Styles include `solid`, `dashed`, `dotted`, `double`, `none` and `hidden`. Colors can be names, hex codes, `rgb()`, `hsl()` or `var(--token)` without a fallback. Set each property only once per cell.
+
+[#ex-cell-borders.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Borders on individual table cells#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/cell-borders.adoc]
+====
+====
+
+=== Lists
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/lists.adoc[]
+|===
+====
+
+[#_custom_list_markers_and_spacing]
+==== Custom markers and spacing
+
+Place the attributes above the list. In this example, `list-item-labels="1=Special"` replaces the first marker. The second item still follows the alphabetical sequence. Remove the custom label to see how `list-start="3"` affects the first item.
+
+* Choose a counter with `list-label`. Use `@1` for numbers, `@a` or `@A` for letters, `@i` or `@I` for Roman numerals and `@@` for a literal at sign.
+* Set `list-resume=true` to continue the previous list of the same kind at the same nesting depth.
+* Use `list-leftmargin` to make room for wide markers, `list-itemsep` for the space between items and `list-topsep` for the space above the list. All three accept nonnegative lengths.
+* Use `list-item-labels="1=Special; 3=!"` for plain labels or `list-item-markup` for formatted labels. Count positions from 1 in each list. Percent-encode special characters inside a label, including semicolons and equals signs.
+
+[#ex-list-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Custom list markers and spacing#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/list-options.adoc]
+====
+====
+
+=== Figures and images
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/figures-and-captions.adoc[]
+include::extensions-attributes/images.adoc[]
+|===
+====
+
+[#_compound_image_figures]
+==== Compound image figures
+
+To give an image a caption spanning several paragraphs, put the image and text inside an example block delimited by `====`. Add `[example,figure-layout="1:2:blocks"]` above it. The image occupies position 0, so the caption starts at position 1 and covers the next two blocks. The last paragraph remains outside the caption.
+
+The three fields specify the caption’s starting position, its block count and its content format (`inline` or `blocks`). Append attributes such as `figure.id=plot` or `caption.class=description` after semicolons. Percent-encode special characters in their values.
+
+[#ex-native-complex.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An image with a multi-paragraph caption#
+
+[tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-complex.adoc"]
+====
+====
+
+[#_general_figures_and_replacement_content]
+==== General figures and captions
+
+A figure can contain a listing, a list or another figure. For nested figures, count each figure’s children separately. Set `caption-present=true` with a count of zero to insert an empty caption. Inspect the HTML to see the difference between an empty caption and an omitted one.
+
+[#ex-native-nested.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Nested and empty figures#
+
+[tp-asciidoc-viewer%lite,src="docs/extensions-examples/native-nested.adoc"]
+====
+====
+
+Use `unwrap` to mix inline text with full paragraphs in a caption. For example, `unwrap=1,3` removes the paragraph wrappers at positions 1 and 3 while keeping the paragraph between them.
+
+[#ex-native-general.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Figures with code, lists and mixed captions#
+
+[tp-asciidoc-viewer%lite,id="general-figures-viewer",src="docs/extensions-examples/native-general.adoc"]
+====
+====
+
+[tp-code-comment,for="general-figures-viewer"]
+====
+. The listing occupies position 0. The caption starts at position 1 and covers one paragraph. The list item _Detail_ belongs to the figure, outside the caption.
+. The second caption spans three blocks. `unwrap=1,3` removes the first and last paragraph wrappers and leaves the middle paragraph intact.
+. `discrete` creates a heading without starting a section. `== Title` produces an `<h2>` and `id="title"` gives it a link target. The encoded JSON `{"title":"First\nSecond"}` sets a two-line title. Hover over _Title_ in the preview or focus it with Tab. The script copies the value into `tp-tooltip` and removes the native tooltip to avoid showing it twice.
+. The paragraph’s tooltip comes from `{"title":"Line 1\n\nLine 3\ttab"}`. Two line breaks leave a blank line and `\t` inserts a tab. On _term_, `role="note"` sets the CSS class and `{"data-value":"a\r\nb"}` stores a Windows line ending between the letters. To create a `tp-attributes` value, apply `encodeURIComponent()` to the JSON string. Use `decodeURIComponent()` to read it again.
+. Four underscores delimit a quotation. `cite` records the source URL on the `<blockquote>`. The discrete heading becomes `<h3 id="quoted" class="note">`. The paragraph _Explanation._ stays inside the quotation.
+. The plus signs attach the heading and the explanation to the same list item. Four equals signs followed by a space create an `<h4>`.
+. The video uses inline fallback text. The audio example below it uses a paragraph and a list. Browsers that support these media elements display the players.
+====
+
+[#_images_and_transformations]
+==== Image transformations
+
+Add the following options inside the image macro alongside its alternative text, width and height. Try changing the angle and origin of the first image to see how the pivot point affects rotation.
+
+* `image-angle` rotates the image in degrees. Positive values turn it counterclockwise. `image-scale` takes a positive multiplier.
+* `image-origin` sets the pivot point, for example `left top` or `25% 75%`.
+* `image-trim` takes four lengths in left, bottom, right, top order. Use `image-clip=true` to clip the result or `image-fit=contain` to fit the image within its box.
+
+For a sequence of 2D or 3D transformations, use `image-transform` in place of `image-angle` and `image-scale`. The order of operations matters. Try swapping `translate()` and `rotate()` in the second image. The third image uses perspective and a CSS variable with a fallback value.
+
+Use `image-attributes` for extra HTML attributes such as `loading`, `srcset`, `sizes` or ARIA attributes. Supply a percent-encoded JSON object.
+
+[#ex-image-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Rotating and scaling an image#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/image-options.adoc]
+====
+====
+
+=== Audio and video
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/audio-and-video.adoc[]
+|===
+====
+
+[#_exact_media_options]
+==== Media attributes
+
+Add `tp-media=true` to an audio or video macro to set attributes on the HTML media element. In the example, `controls=true` displays playback controls and `preload=metadata` asks the browser to load information such as the duration before playback.
+
+[#ex-video-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Setting video controls and preload options#
+
+[source.tp-dark,asciidoc]
+----
+video::clip.mp4[tp-media=true,controls=true,preload=metadata,aria-label="Waterfall"]
+----
+
+You can also set `autoplay`, `loop`, `muted`, `width` and `height`. For video, use `poster` to show an image before playback.
+
+==== Sources, subtitles and replacement content
+
+Use `sources` to offer several formats and `tracks` to add subtitles or captions. Both take JSON arrays. When all files are listed in `sources`, use `tp-media-sources` as the macro target.
+
+* For each source, specify `src` and optionally `type` and `media`.
+* For each track, specify `src`, `kind`, `srclang` and `label`. Set `default` to the JSON boolean `true` to select a track by default.
+
+Use the *Preload* menu below the audio player to compare three loading hints. Choose `none` to wait for playback, `metadata` to request information such as the duration, or `auto` to let the browser preload the entire sound. Changing the setting resets playback. Watch the duration before pressing Play. The browser may handle `metadata` and `auto` the same way for this short clip. Once the sound has loaded, its duration may remain available even if you switch back to `none`.
+
+The *Subtitles* menu applies only to the video. Choose *English*, *Français* or *Off*. The menu stays in sync with the video player’s own controls.
+
+[#ex-native-media.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Audio and video with subtitles#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/native-media.adoc]
+====
+====
+
+To supply replacement content for browsers without media support, put the macro and its fallback text inside an example block. Use `[example,media-container="inline"]` for inline text or `[example,media-container="blocks"]` for paragraphs and lists. Provide an accessible label separately.
+
+The <<ex-native-nested,nested figures example>> also shows how to order media children. In `children-order`, `s0`, `t0` and `b0` refer to the first source, track and fallback group respectively. List each child exactly once. Use `fallback-unwrap` to identify paragraphs whose contents should appear directly inside the media element.
+
+=== Code blocks
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/code-blocks.adoc[]
+|===
+====
+
+[#_literal_and_numbered_code]
+==== Line numbering and whitespace preservation
+
+Add `linenums` to a source block to display line numbers. Use `start=20` to show an excerpt beginning at line 20 and `role="tp-dark"` to select a dark theme.
+
+When trailing whitespace matters, use `literal-tail` on a source or literal block. Below the Python listing, each dot (`·`) represents one leading space. The four dots before `print` show the indentation. Only trailing characters are highlighted. In `%20%0A`, `%20` adds a space (`␠`) and `%0A` adds a line break (`↵`). Try changing `literal-tail` to `"%0A"` to remove just the space, then to `"-"` to remove both characters.
+
+[#ex-literal-code.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Line numbers and trailing whitespace#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/literal-code.adoc]
+====
+====
+
+=== HTML attributes
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="3,2,6",options="header"]
+|===
+|Attribute |Support |Description
+
+include::extensions-attributes/html-attributes.adoc[]
+|===
+====
+
+[#_native_language_scopes_and_attributes]
+==== Language scopes and attributes
+
+Place `[lang="fr"]` above a French paragraph. To mark an English word within it, write `+[lang="en"]#world#+`. Use `[quote,lang="en",cite="https://example.org"]` for a quotation with a source.
+
+You can also attach attributes to headings. Use a discrete heading inside a quotation or list item to avoid starting a new section. For values containing tabs or line breaks, use `tp-attributes` with a percent-encoded JSON object.
+
+For nested spans, use more hash marks on the outside than on the inside. In the last line of the example, three delimiters enclose the English text, two enclose the German text and one encloses the Spanish text. Three or more hash marks are a TP extension.
+
+[#ex-native-metadata.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Language changes within a document#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/native-metadata.adoc]
+====
+====
+
+==== Empty attributed spans
+
+To mark an index entry without adding visible text, give the span an identifier and set `tp-empty=true`. Write `empty` between the delimiters. The generated span keeps the identifier and data attributes but contains no text.
+
+[#ex-empty-span.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#An empty span with an identifier#
+
+[source.tp-dark,asciidoc]
+----
+Text[id="occurrence",data-example="index",tp-empty=true]##empty## continues.
+----
+
+[#_automatic_numbering]
+== Automatic numbering extension
+
+[tp-accordion]
+====
+Section numbering::
++
+[cols="4,2,6",options="header"]
+|===
+|Attribute |Source |Description
+
+include::extensions-attributes/numbering-sections.adoc[]
+|===
++
+<<ex-automatic-numbering,Sections, figures, tables and code>>
+
+Object counters::
++
+[cols="4,2,6",options="header"]
+|===
+|Attribute |Source |Description
+
+include::extensions-attributes/numbering-objects.adoc[]
+include::extensions-attributes/numbering-exercises.adoc[]
+include::extensions-attributes/numbering-rules.adoc[]
+|===
++
+<<ex-automatic-numbering,Sections, figures, tables and code>> · <<ex-exercises-examples-numbering,Exercises and examples>>
+
+Individual elements::
++
+[cols="4,2,6",options="header"]
+|===
+|Attribute |Source |Description
+
+include::extensions-attributes/numbering-caption.adoc[]
+include::extensions-attributes/numbering-role.adoc[]
+include::extensions-attributes/numbering-elements.adoc[]
+|===
++
+<<ex-automatic-numbering,Sections, figures, tables and code>> · <<ex-exercises-examples-numbering,Exercises and examples>>
+
+====
+
+=== Sections, figures, tables and code
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="4,2,6",options="header"]
+|===
+|Attribute |Source |Description
+
+include::extensions-attributes/numbering-sections.adoc[]
+include::extensions-attributes/numbering-objects.adoc[]
+include::extensions-attributes/numbering-rules.adoc[]
+include::extensions-attributes/numbering-caption.adoc[]
+include::extensions-attributes/numbering-role.adoc[]
+|===
+====
+
+Enable section numbering with `:sectnums:` and set the depth with `:sectnumlevels:`. To continue a document from section 2.3, use `:sectnum-start: 2.3`.
+
+Enable each object counter separately with `:figure-numbering:`, `:table-numbering:` or `:code-numbering:`. For example, `:figure-start: 7` and `:figure-prefix: "2."` make the first figure number 2.7. Add another captioned image to the same section and check that it becomes Figure 2.8.
+
+Choose labels with `:figure-caption:`, `:table-caption:` and `:listing-caption:`. Leave the label empty to display only the number. Give an object the `unnumbered` role to skip it.
+
+By default, object counters restart at each level-one heading. Set `within` in a numbering rule to a heading level from 1 to 6 to choose where to restart, or to `false` for continuous numbering.
+
+[#ex-automatic-numbering.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Numbering sections, figures, tables and code#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/automatic-numbering.adoc]
+====
+====
+
+=== Exercises and examples
+
+[details]
+====
+[summary]
+======
+Attributes
+======
+
+[cols="4,2,6",options="header"]
+|===
+|Attribute |Source |Description
+
+include::extensions-attributes/numbering-exercises.adoc[]
+include::extensions-attributes/numbering-rules.adoc[]
+include::extensions-attributes/numbering-role.adoc[]
+include::extensions-attributes/numbering-elements.adoc[]
+|===
+====
+
+Enable `:exercise-numbering:` and `:example-numbering:` to count exercises and examples independently. Mark each target with `data-numbering="exercise"` or `data-numbering="example"`. In the example below, `+{empty}+` leaves room for the generated label inside each bold element.
+
+Use `-start`, `-caption` and `-prefix` to customize each series. For example, change `:exercise-start: 7` to `:exercise-start: 1` and notice that the example number stays the same. Use `data-number` to resume a counter at a particular number or the `unnumbered` role to skip an item.
+
+[#ex-exercises-examples-numbering.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Independent counters for exercises and examples#
+
+[tp-asciidoc-viewer%lite,src=docs/extensions-examples/exercises-examples-numbering.adoc]
+====
+====
+
+This guide sets `within` to `false` for examples in `tp-asciidoc-multi-pages`. The first example in Extensions follows the last one in Base, even if you open Extensions directly. Each example uses a paragraph marked with `data-numbering="example"` and a bold title marked with `data-numbering-caption="true"`. The `.tp-example` class lets `tp-listof` collect the titles below.
+
+== List of examples
+
+[tp-listof,selector=".tp-example"]
+====
+====

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AsciiDoc from a file</title>
+<style>
+  html { font-size: 125% }
+</style>
+<main id="output" aria-live="polite"></main>
+<script type="module">
+  import { convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm';
+
+  const output = document.querySelector('#output');
+  try {
+    const response = await fetch('../docs/usage-examples/list.adoc'); // <1>
+    if (!response.ok) throw new Error('HTTP ' + response.status); // <2>
+    const source = await response.text(); // <3>
+    output.innerHTML = await convert(source); // <4>
+  } catch (error) { // <5>
+    output.textContent = 'Could not load the document. ' + error.message;
+  }
+</script>
+</html>

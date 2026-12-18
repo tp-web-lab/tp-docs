@@ -1,0 +1,90 @@
+{
+  "tagname": "tp-switcher",
+  "classname": "TpSwitcher",
+  "superclass": "TpRenderable",
+  "description": "Switches between horizontal and vertical layouts based on available space.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-switcher threshold=\"35rem\" gap=\"1rem\">\n  <tp-box>1. Plan the content.</tp-box>\n  <tp-box>2. Write a draft.</tp-box>\n  <tp-box>3. Review the text.</tp-box>\n  <tp-box>4. Add illustrations.</tp-box>\n  <tp-box>5. Publish the result.</tp-box>\n</tp-switcher>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "gap",
+      "description": "Gap between switcher items, using --tp-switcher-gap when absent.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1rem\""
+    },
+    {
+      "name": "max-horizontal",
+      "description": "Maximum number of items per row; additional items wrap onto following rows. Below threshold, items still stack vertically. Absent by default: no per-row limit (the maxHorizontal property returns null).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "\"\""
+    },
+    {
+      "name": "threshold",
+      "description": "Available-width threshold below which the items stack vertically, using --tp-switcher-threshold when absent.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"30rem\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-switcher-gap",
+      "default": "1rem",
+      "description": "Default gap between switcher items."
+    },
+    {
+      "name": "--tp-switcher-threshold",
+      "default": "30rem",
+      "description": "Container width below which items switch from a shared row to separate rows."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-switcher></tp-switcher>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-switcher>`** element.\n\n  ```html\n  <tp-switcher threshold=\"35rem\" gap=\"1rem\">\n    <tp-box>1. Plan the content.</tp-box>\n    <tp-box>2. Write a draft.</tp-box>\n    <tp-box>3. Review the text.</tp-box>\n    <tp-box>4. Add illustrations.</tp-box>\n    <tp-box>5. Publish the result.</tp-box>\n  </tp-switcher>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/switcher/switcher.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-switcher\");\n  component.setAttribute(\"threshold\", \"35rem\");\n  component.setAttribute(\"gap\", \"1rem\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"1. Plan the content.\";\n  component.append(box);\n  const box2 = document.createElement(\"tp-box\");\n  box2.textContent = \"2. Write a draft.\";\n  component.append(box2);\n  const box3 = document.createElement(\"tp-box\");\n  box3.textContent = \"3. Review the text.\";\n  component.append(box3);\n  const box4 = document.createElement(\"tp-box\");\n  box4.textContent = \"4. Add illustrations.\";\n  component.append(box4);\n  const box5 = document.createElement(\"tp-box\");\n  box5.textContent = \"5. Publish the result.\";\n  component.append(box5);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Switcher",
+    "introduction": "The custom `<tp-switcher>` element switches between horizontal and vertical layouts based on available space.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This component organizes or presents content. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| Embedded controls, when present | Use their normal keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

@@ -1,0 +1,5 @@
+|`cols` |Asciidoctor.js |Sets column alignment and relative widths.
+|`column-widths` |TP |Combines fixed and flexible column widths, for example `120px,2*,*`.
+|`table-width` |TP |Sets the overall width of the table.
+|`table-layout` |TP |Selects the browser’s `auto` or `fixed` table layout algorithm.
+|`cell-borders` |TP |Sets borders on individual cells using row and column numbers starting at 1.

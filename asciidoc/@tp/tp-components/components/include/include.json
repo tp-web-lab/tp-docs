@@ -1,0 +1,158 @@
+{
+  "tagname": "tp-include",
+  "classname": "TpInclude",
+  "superclass": "TpRenderable",
+  "description": "Loads remote markup content and displays it as HTML.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-include src=\"/docs/components/include/examples/welcome.html\" loading=\"Loading the shared notice…\"></tp-include>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "allow-scripts",
+      "description": "Allows included scripts to run.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "allow-styles",
+      "description": "Keeps included `<style>` and stylesheet links.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "eager",
+      "description": "Loads content immediately, even offscreen or inside a hidden panel.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "fallback",
+      "description": "CSS selector for fallback content displayed on error.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "fetch-mode",
+      "description": "Fetch mode (`cors`, `no-cors`, or `same-origin`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"cors\""
+    },
+    {
+      "name": "loading",
+      "description": "Text shown while loading.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "mode",
+      "description": "Inclusion mode (`auto` or `raw`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"auto\""
+    },
+    {
+      "name": "sanitize",
+      "description": "Sanitizes included HTML with DOMPurify.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Source URL; the extension determines its markup language.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reload(): Promise<void>",
+      "inherited": false,
+      "description": "Reloads the included content."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-include-error",
+      "emitted": true,
+      "description": "Emitted when loading or injecting content fails.",
+      "detail": "{ src: string; fetchMode: \"cors\" | \"no-cors\" | \"same-origin\"; allowScripts: boolean; allowStyles: boolean; sanitize: boolean; scriptsExecuted: false; error: string }"
+    },
+    {
+      "name": "tp-include-load",
+      "emitted": true,
+      "description": "Emitted after content is loaded and injected.",
+      "detail": "{ src: string; fetchMode: \"cors\" | \"no-cors\" | \"same-origin\"; allowScripts: boolean; allowStyles: boolean; sanitize: boolean; scriptsExecuted: boolean }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [
+    {
+      "name": "DOMPurify",
+      "url": "https://github.com/cure53/DOMPurify",
+      "summary": "HTML sanitization."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-include></tp-include>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/include` or `tp/tp-include` containing HTML.\n\nexternal file\n: ```html\n  <tp-include src=\"/docs/components/include/examples/welcome.html\"></tp-include>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/include/include.js\";\n\n  const component = document.createElement(\"tp-include\");\n  component.setAttribute(\"src\", \"/docs/components/include/examples/welcome.html\");\n  component.setAttribute(\"loading\", \"Loading the shared notice…\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Include",
+    "introduction": "The custom `<tp-include>` element loads remote markup content and displays it as HTML.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read the displayed content and use its links and embedded controls. |\n| Using the component | The component itself adds no editing or playback controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

@@ -1,0 +1,5 @@
+|`figure-numbering`, `table-numbering`, `code-numbering` |TP |Enable separate counters for captioned figures, tables and code listings.
+|`figure-start`, `table-start`, `code-start` |TP |Set the first number in each series. The default is `1`.
+|`figure-prefix`, `table-prefix`, `code-prefix` |TP |Add text before the number. For example, the prefix `"2."` turns `7` into `2.7`.
+|`figure-caption`, `table-caption`, `listing-caption` |Asciidoctor.js |Set the labels for figures, tables and code listings.
+|`code-caption` |TP |Sets the label for code listings as an alternative to `listing-caption`.

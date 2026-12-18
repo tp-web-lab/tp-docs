@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<script type="module" crossorigin src="../assets/modulepreload-polyfill-Dezn_h7o.js"></script>
+<script type="module" crossorigin src="../assets/rolldown-runtime-Bh1tDfsg.js"></script>
+<script type="module" crossorigin src="../assets/adocviewer-CttXwF-I.js"></script>
+<script type="module" crossorigin src="../assets/tp-asciidoc-DvRU6EvH.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using tp-adocviewer in HTML</title>
+<style>
+  html { font-size: 125% }
+  select, button { font-size: inherit }
+  pre { font-size: 1rem }
+</style>
+<tp-adocviewer layout="both" allow-script> <!-- <2> -->
+  <script type="text/asciidoc">
+[button,id=increment,type=button]#Add one#
+[output,id=count,for="increment reset",style="font-weight:bold"]#0#
+[button,id=reset,type=button]#Reset#
+
+[script]
+====
+const increment = document.getElementById('increment');
+const reset = document.getElementById('reset');
+const count = document.getElementById('count');
+increment.addEventListener('click', () => {
+  count.value = Number(count.value) + 1;
+});
+reset.addEventListener('click', () => {
+  count.value = 0;
+});
+====
+  </script> <!-- <3> -->
+</tp-adocviewer>
+</html>

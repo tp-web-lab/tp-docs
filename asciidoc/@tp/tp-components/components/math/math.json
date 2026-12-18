@@ -1,0 +1,126 @@
+{
+  "tagname": "tp-math",
+  "classname": "TpMath",
+  "superclass": "TpRenderable",
+  "description": "Displays mathematical expressions as inline formulas or separate equations.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<p>The identity <tp-math value=\"a^2 + b^2 = c^2\" label=\"a squared plus b squared equals c squared\"></tp-math> describes a right triangle.</p>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "displaystyle",
+      "description": "Uses display-style mathematics in a centered block instead of inline mathematics.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "label",
+      "description": "Accessible description of the formula; defaults to its source text.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "mode",
+      "description": "Input notation: latexmath for LaTeX expressions or asciimath for ASCII math. Invalid values use latexmath.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"latexmath\" | \"asciimath\"",
+      "default": "\"latexmath\""
+    },
+    {
+      "name": "src",
+      "description": "Expression file; takes precedence over value and inline content.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Expression without surrounding math delimiters.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "static prepare(root: HTMLElement): Promise<void>",
+      "inherited": false,
+      "description": "Prepare detached document formulas before their surrounding text is displayed."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-math-error",
+      "emitted": true,
+      "description": "Emitted when loading or rendering the current expression fails.",
+      "detail": "{ message: string }"
+    },
+    {
+      "name": "tp-math-rendered",
+      "emitted": true,
+      "description": "Emitted after the current expression is rendered successfully.",
+      "detail": "{ value: string; mode: TpMathMode; displaystyle: boolean }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-callout",
+      "summary": "Callout component for highlighted contextual content."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-markdown",
+      "url": "https://www.npmjs.com/package/@tp/tp-markdown",
+      "summary": "Markdown parsing and rendering."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-math></tp-math>\n  ```\n\nvalue attribute\n: ```html\n  <tp-math value=\"a^2 + b^2 = c^2\"></tp-math>\n  ```\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-math>\n    <script type=\"tp/math\">\n      a^2 + b^2 = c^2\n    </script>\n  </tp-math>\n  ```\n\n  The component also accepts `tp/math` and `tp/tp-math`.\n\nexternal file\n: ```html\n  <tp-math src=\"/docs/components/math/examples/identity.txt\"></tp-math>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/math/math.js\";\n\n  const component = document.createElement(\"tp-math\");\n  component.setAttribute(\"value\", \"a^2 + b^2 = c^2\");\n  component.setAttribute(\"label\", \"a squared plus b squared equals c squared\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
+  "userHelp": {
+    "displayName": "Math",
+    "introduction": "The custom `<tp-math>` element displays mathematical expressions as inline formulas or separate equations.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Formula | Read the rendered expression. There are no component-specific buttons or editing controls. |\n| Wide display formula | Scroll horizontally when the expression exceeds the available width. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Formula | No component-specific keyboard interaction; the expression is not an editable field. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

@@ -1,0 +1,7 @@
+[cols="1,2a",options="header"]
+|===
+|Session |Tasks
+|Practice
+a|* Edit the source
+* Compare the result
+|===

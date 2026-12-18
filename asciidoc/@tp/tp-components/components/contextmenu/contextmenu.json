@@ -1,0 +1,173 @@
+{
+  "tagname": "tp-contextmenu",
+  "classname": "TpContextmenu",
+  "superclass": "TpRenderable",
+  "description": "Opens a menu of actions at the pointer position.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box data-intro-action=\"contextmenu\" data-allow-script=\"\">\n  <tp-button id=\"intro-contextmenu-trigger\" data-demo-trigger=\"\">Right-click this button</tp-button>\n  <tp-contextmenu anchor=\"#intro-contextmenu-trigger\" outside-click=\"\"><ul><li><a href=\"/#/components/button/index.md\">Buttons</a></li><li><a href=\"/#/components/tree/index.md\">Trees</a></li></ul></tp-contextmenu>\n  <p data-demo-status=\"\" role=\"status\">Try the contextmenu using its trigger.</p>\n  <script src=\"/docs/components/_shared/introduction-actions.js\"></script>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "anchor",
+      "description": "CSS selector of the element whose context-menu action opens this menu.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "open",
+      "description": "Shows the context menu when present; removing it closes the menu.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "methods": [
+    {
+      "name": "closeAll(): void",
+      "inherited": false,
+      "description": "Collapses all expanded submenus without closing the context-menu container."
+    },
+    {
+      "name": "focusItem(item: HTMLLIElement | undefined): void",
+      "inherited": false,
+      "description": "Focuses a menu item and updates the roving tab stop."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "hide(): void",
+      "inherited": false,
+      "description": "Closes the context menu by clearing its open state."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Selects an enabled leaf, emits its action and closes the menu."
+    },
+    {
+      "name": "showAt(x: number, y: number): void",
+      "inherited": false,
+      "description": "Opens the context menu at viewport coordinates x and y in CSS pixels."
+    },
+    {
+      "name": "toggleSubmenu(item: HTMLLIElement, focusChild = false, expanded = item.getAttribute(\"aria-expanded\") !== \"true\"): void",
+      "inherited": false,
+      "description": "Opens or closes a submenu and optionally focuses its first child."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-contextmenu-select",
+      "emitted": true,
+      "description": "Emitted when a terminal menu item with data-action is activated. The detail contains its action identifier, li element and visible label.",
+      "detail": "{ action: string; item: HTMLLIElement; label: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-contextmenu-background",
+      "default": "Canvas",
+      "description": "Background color of the menu and submenus."
+    },
+    {
+      "name": "--tp-contextmenu-border-color",
+      "default": "color-mix(in srgb, currentColor 18%, transparent)",
+      "description": "Border color of the menu and dividers."
+    },
+    {
+      "name": "--tp-contextmenu-foreground",
+      "default": "CanvasText",
+      "description": "Text color of the menu."
+    },
+    {
+      "name": "--tp-contextmenu-hover",
+      "default": "color-mix(in srgb, currentColor 10%, transparent)",
+      "description": "Hover background color for menu items."
+    },
+    {
+      "name": "--tp-contextmenu-item-padding-block",
+      "default": "0.5rem",
+      "description": "Block padding for menu items."
+    },
+    {
+      "name": "--tp-contextmenu-item-padding-inline",
+      "default": "0.75rem",
+      "description": "Inline padding for menu items."
+    },
+    {
+      "name": "--tp-contextmenu-min-inline-size",
+      "default": "12rem",
+      "description": "Minimum inline size of menus."
+    },
+    {
+      "name": "--tp-contextmenu-padding",
+      "default": "0.25rem",
+      "description": "Padding around menus."
+    },
+    {
+      "name": "--tp-contextmenu-radius",
+      "default": "0.5rem",
+      "description": "Menu and submenu border radius."
+    },
+    {
+      "name": "--tp-contextmenu-shadow-1",
+      "default": "color-mix(in srgb, black 18%, transparent)",
+      "description": "Primary menu shadow color."
+    },
+    {
+      "name": "--tp-contextmenu-shadow-2",
+      "default": "color-mix(in srgb, black 10%, transparent)",
+      "description": "Secondary menu shadow color."
+    },
+    {
+      "name": "--tp-contextmenu-submenu-offset",
+      "default": "calc(100% - 0.25rem)",
+      "description": "Inline offset used to position submenus."
+    },
+    {
+      "name": "--tp-contextmenu-z-index",
+      "default": "1000",
+      "description": "Stacking level of the context menu."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-contextmenu></tp-contextmenu>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the unordered list directly inside the **`<tp-contextmenu>`** element.\n\n  ```html\n  <tp-button id=\"intro-contextmenu-trigger\">Right-click this button</tp-button>\n  <tp-contextmenu anchor=\"#intro-contextmenu-trigger\" outside-click=\"\"><ul><li><a href=\"/#/components/button/index.md\">Buttons</a></li><li><a href=\"/#/components/tree/index.md\">Trees</a></li></ul></tp-contextmenu>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/contextmenu/contextmenu.js\";\n\n  const button = document.createElement(\"button\");\n  button.setAttribute(\"id\", \"intro-contextmenu-trigger\");\n  button.textContent = \"Options\";\n  const component = document.createElement(\"tp-contextmenu\");\n  component.setAttribute(\"anchor\", \"#intro-contextmenu-trigger\");\n  component.setAttribute(\"outside-click\", \"\");\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  const a = document.createElement(\"a\");\n  a.setAttribute(\"href\", \"/#/components/button/index.md\");\n  a.textContent = \"Buttons\";\n  li.append(a);\n  ul.append(li);\n  const li2 = document.createElement(\"li\");\n  const a2 = document.createElement(\"a\");\n  a2.setAttribute(\"href\", \"/#/components/tree/index.md\");\n  a2.textContent = \"Trees\";\n  li2.append(a2);\n  ul.append(li2);\n  component.append(ul);\n  document.body.append(button, component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Contextmenu",
+    "introduction": "The custom `<tp-contextmenu>` element opens a menu of actions at the pointer position.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Open the context menu on its associated area, then choose an available action. |\n| Using the component | Dismiss the menu to return to the content without choosing an action. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

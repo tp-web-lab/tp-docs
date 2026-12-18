@@ -1,0 +1,138 @@
+{
+  "tagname": "tp-dragdrop",
+  "classname": "TpDragdrop",
+  "superclass": "TpRenderable",
+  "description": "Enables content to be dragged and dropped between locations.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box id=\"dragdrop-board\" data-dragdrop-demo=\"\" data-allow-script=\"\">\n  <p>Drag a task to <strong>To do</strong> or <strong>Done</strong>, including an empty column. The Move button sends a task to the other column without dragging.</p>\n  <p>Keyboard: focus a card, press Enter, use the arrow keys to choose another card, then press Enter to drop before or after it. Escape cancels.</p>\n  <tp-grid min-width=\"16rem\" gap=\"1rem\">\n    <tp-box data-zone=\"To do\" role=\"group\" aria-label=\"To do\" style=\"min-height: 12rem;\">\n      <h3>To do</h3>\n      <tp-stack gap=\"0.5rem\" data-tasks=\"\">\n        <tp-box data-task=\"\" aria-label=\"Write the introduction\"><p>Write the introduction</p><tp-button data-move=\"\" size=\"s\" aria-label=\"Move Write the introduction to the other column\">Move</tp-button></tp-box>\n        <tp-box data-task=\"\" aria-label=\"Review the examples\"><p>Review the examples</p><tp-button data-move=\"\" size=\"s\" aria-label=\"Move Review the examples to the other column\">Move</tp-button></tp-box>\n      </tp-stack>\n    </tp-box>\n    <tp-box data-zone=\"Done\" role=\"group\" aria-label=\"Done\" style=\"min-height: 12rem;\">\n      <h3>Done</h3>\n      <tp-stack gap=\"0.5rem\" data-tasks=\"\">\n        <tp-box data-task=\"\" aria-label=\"Choose a title\"><p>Choose a title</p><tp-button data-move=\"\" size=\"s\" aria-label=\"Move Choose a title to the other column\">Move</tp-button></tp-box>\n      </tp-stack>\n    </tp-box>\n  </tp-grid>\n  <p data-demo-status=\"\" role=\"status\" aria-live=\"polite\">Move a task to change its column.</p>\n  <tp-dragdrop root=\"#dragdrop-board\" items=\"[data-task]\"></tp-dragdrop>\n  <script src=\"/docs/components/dragdrop/examples/task-board.js\"></script>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "handle",
+      "description": "Optional CSS selector for a drag handle.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "items",
+      "description": "CSS selector for draggable items and drop targets within the root.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "root",
+      "description": "CSS selector for the observed root. Required to enable interaction.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "beginMove(item: HTMLElement): void",
+      "inherited": false,
+      "description": "Grabs a managed item and starts the standalone keyboard move workflow."
+    },
+    {
+      "name": "cancelMove(): void",
+      "inherited": false,
+      "description": "Cancels the active standalone move and announces its end."
+    },
+    {
+      "name": "dropMove(): void",
+      "inherited": false,
+      "description": "Emits the pending drop and ends the standalone move."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "targetMove(target: HTMLElement, position: TpDragDropPosition): void",
+      "inherited": false,
+      "description": "Chooses a managed drop target and announces the requested position."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-dragdrop-drop",
+      "emitted": true,
+      "description": "Emitted when a drop is requested by pointer or keyboard. The consumer must move source relative to target at position; the component does not move it automatically.",
+      "detail": "{ source: HTMLElement; target: HTMLElement | null; position: \"before\" | \"inside\" | \"after\" | null }"
+    },
+    {
+      "name": "tp-dragdrop-end",
+      "emitted": true,
+      "description": "Emitted when a drag ends or a keyboard drag is cancelled.",
+      "detail": "void"
+    },
+    {
+      "name": "tp-dragdrop-over",
+      "emitted": true,
+      "description": "Emitted when the proposed target or relative insertion position changes; source and target identify HTML elements.",
+      "detail": "{ source: HTMLElement; target: HTMLElement | null; position: \"before\" | \"inside\" | \"after\" | null }"
+    },
+    {
+      "name": "tp-dragdrop-start",
+      "emitted": true,
+      "description": "Emitted when an item is grabbed by pointer or keyboard; source is the dragged HTML element.",
+      "detail": "{ source: HTMLElement }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-dragdrop></tp-dragdrop>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/dragdrop/dragdrop.js\";\n\n  const section = document.createElement(\"section\");\n  section.setAttribute(\"id\", \"tasks\");\n  const p = document.createElement(\"p\");\n  p.setAttribute(\"data-task\", \"\");\n  p.textContent = \"Draft\";\n  section.append(p);\n  const p2 = document.createElement(\"p\");\n  p2.setAttribute(\"data-task\", \"\");\n  p2.textContent = \"Review\";\n  section.append(p2);\n  const component = document.createElement(\"tp-dragdrop\");\n  component.setAttribute(\"root\", \"#tasks\");\n  component.setAttribute(\"items\", \"[data-task]\");\n  section.append(component);\n  document.body.append(section);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Drag and drop",
+    "introduction": "The custom `<tp-dragdrop>` element enables content to be dragged and dropped between locations.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Drag an item | Move it to another accepting area, including an empty column. |\n| Drop near an item edge | Insert before or after that item. |\n| Move button in the example | Move the card to the other column without dragging; also usable on touch devices. |\n| Status message | Confirms the new location. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on an item | Grab the item; press again to drop it. |\n| <kbd>←</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>/<kbd>↓</kbd> while grabbed | Choose the target item. |\n| <kbd>Escape</kbd> | Cancel dragging. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Move | Move the card to the other column, including when it is empty. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Grabs the focused item, then drops it at the selected position."
+      },
+      {
+        "key": "Arrow keys",
+        "description": "Selects the previous or next item as the drop target."
+      },
+      {
+        "key": "Escape",
+        "description": "Cancels the current keyboard drag."
+      }
+    ]
+  }
+}

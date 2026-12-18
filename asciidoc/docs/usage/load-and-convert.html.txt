@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AsciiDoc from a file</title>
+<style>
+  html { font-size: 125% }
+</style>
+<main id="output" aria-live="polite"></main>
+<script type="module">
+  import { loadAndConvert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm'; // <1>
+
+  const output = document.querySelector('#output');
+  try {
+    output.innerHTML = await loadAndConvert('../docs/usage-examples/list.adoc'); // <2>
+  } catch (error) { // <3>
+    output.textContent = 'Could not load the document. ' + error.message;
+  }
+</script>
+</html>

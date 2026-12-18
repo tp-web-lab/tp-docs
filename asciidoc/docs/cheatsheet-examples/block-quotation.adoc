@@ -1,0 +1,4 @@
+[quote,Alex,Workshop notes]
+____
+Read the source, then *try a change*.
+____

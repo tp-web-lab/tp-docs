@@ -1,0 +1,3 @@
+audio::/tp-docs/asciidoc/docs/adaptation-assets/sound.mp3[]
+
+video::/tp-docs/asciidoc/docs/adaptation-assets/waterfall.mp4[width=280]

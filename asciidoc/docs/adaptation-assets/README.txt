@@ -1,0 +1,1 @@
+waterfall.mp4 and sound.mp3 are copies of the existing tp-components demonstration assets medias/video/chute-eau.mp4 and medias/audio/glass-break.mp3. captions.vtt is the accompanying English caption written for this example.

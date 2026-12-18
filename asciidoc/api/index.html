@@ -1,0 +1,84 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@tp/tp-asciidoc API</title><meta name="description" content="Documentation for @tp/tp-asciidoc API"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script defer src="assets/custom.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@tp/tp-asciidoc API</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title"></div>
+<div class="tsd-panel tsd-typography"><h1 id="tptp-asciidoc" class="tsd-anchor-link">@tp/tp-asciidoc<a href="#tptp-asciidoc" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Convert AsciiDoc to semantic HTML in the browser or inspect its document tree.
+Built on <a href="https://github.com/asciidoctor/asciidoctor.js">Asciidoctor.js</a>,
+<code>tp-asciidoc</code> supports standard HTML custom elements and lets you choose your own CSS.</p>
+<h2 id="quick-start" class="tsd-anchor-link">Quick start<a href="#quick-start" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Import the package in a JavaScript module and pass the same source to
+<code>parse()</code> and <code>convert()</code> to compare their results.</p>
+<pre><code class="js"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">parse</span><span class="hl-1">, </span><span class="hl-2">convert</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@tp/tp-asciidoc&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">source</span><span class="hl-1"> = </span><span class="hl-3">`= Greetings</span><br/><br/><span class="hl-3">Hello, *AsciiDoc*!`</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">doc</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">parse</span><span class="hl-1">(</span><span class="hl-2">source</span><span class="hl-1">);</span><br/><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-2">doc</span><span class="hl-1">.</span><span class="hl-6">getTitle</span><span class="hl-1">()); </span><span class="hl-7">// Greetings</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">html</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">convert</span><span class="hl-1">(</span><span class="hl-2">source</span><span class="hl-1">);</span><br/><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-2">html</span><span class="hl-1">); </span><span class="hl-7">// &lt;p&gt;Hello, &lt;strong&gt;AsciiDoc&lt;/strong&gt;!&lt;/p&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="choosing-a-function" class="tsd-anchor-link">Choosing a function<a href="#choosing-a-function" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Document tree</th>
+<th>HTML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AsciiDoc text</td>
+<td><code>parse(source)</code></td>
+<td><code>convert(source)</code></td>
+</tr>
+<tr>
+<td>File URL</td>
+<td><code>loadAndParse(url)</code></td>
+<td><code>loadAndConvert(url)</code></td>
+</tr>
+</tbody>
+</table>
+<p>All four functions return a promise and accept an optional second argument.
+For example, <code>convert(source, { standalone: true })</code> produces a complete HTML
+document. By default, <code>convert()</code> returns a fragment.</p>
+<h2 id="interactive-viewer" class="tsd-anchor-link">Interactive viewer<a href="#interactive-viewer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Importing the package registers <code>&lt;tp-adocviewer&gt;</code>. It displays AsciiDoc beside
+the rendered result and lets readers switch to the generated HTML code.</p>
+<pre><code class="html"><span class="hl-8">&lt;</span><span class="hl-9">tp-adocviewer</span><span class="hl-1"> </span><span class="hl-10">value</span><span class="hl-1">=</span><span class="hl-11">&quot;Hello, *AsciiDoc*!&quot;</span><span class="hl-8">&gt;&lt;/</span><span class="hl-9">tp-adocviewer</span><span class="hl-8">&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Use an <code>[adocviewer]</code> block to embed the same viewer in an AsciiDoc document.
+Both forms work without <code>@tp/tp-components</code>.</p>
+<h2 id="further-reading" class="tsd-anchor-link">Further reading<a href="#further-reading" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="https://tp-web-lab.github.io/tp-docs/asciidoc/">Usage, syntax and examples</a></li>
+<li><a href="media/CONVERSION.md">Conversion notes</a></li>
+<li><a href="media/LICENSE">European Union Public Licence 1.2</a></li>
+</ul>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#tptp-asciidoc"><span>@tp/tp-<wbr/>asciidoc</span></a>
+<ul>
+<li><a href="#quick-start"><span>Quick start</span></a></li>
+<li><a href="#choosing-a-function"><span>Choosing a function</span></a></li>
+<li><a href="#interactive-viewer"><span>Interactive viewer</span></a></li>
+<li><a href="#further-reading"><span>Further reading</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@tp/tp-asciidoc API</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

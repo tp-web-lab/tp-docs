@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/listof2.js";export{e as TpListof};

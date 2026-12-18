@@ -1,0 +1,2 @@
+import{t as e}from"../../chunks/markup-multi-slides.js";var t=class extends e{get fixedLanguage(){return`restructuredtext`}};customElements.get(`tp-restructuredtext-multi-slides`)||customElements.define(`tp-restructuredtext-multi-slides`,t);export{t as TpRestructuredTextMultiSlides};
+//# sourceMappingURL=restructuredtext-multi-slides.js.map

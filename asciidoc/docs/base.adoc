@@ -1,0 +1,1139 @@
+= AsciiDoc Syntax Quick Reference
+:relfilesuffix: .adoc
+:show-code-icon: pass:[<tp-icon-button name="code" label="Show code" size="s" disabled aria-hidden="true"></tp-icon-button>]
+:run-icon: pass:[<tp-icon-button name="play" label="Run" size="s" disabled aria-hidden="true"></tp-icon-button>]
+:navtitle: Syntax Quick Reference
+:showtitle:
+:tp-numbering: {"example":{"within":false}}
+:listing-caption!:
+:source-language: asciidoc
+:description: The quick reference for common AsciiDoc document and text formatting markup.
+:collapsible:
+:url-char-xml: https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references
+:url-data-uri: https://developer.mozilla.org/en-US/docs/data_URIs
+:!table-frame:
+:!table-grid:
+// release-version is used for an example; it's not the release version for this document
+:release-version: 2.4.3
+
+[tp-toc%expand-all,position=end]
+====
+====
+
+*tp-asciidoc* adapts https://github.com/asciidoctor/asciidoctor.js[Asciidoctor.js] for the web, with convenient support for TP components and standard HTML elements.
+This quick reference covers AsciiDoc syntax from the link:https://docs.asciidoctor.org/[Asciidoctor documentation]. The additional component and HTML syntax is covered separately in xref:extensions.adoc[Extensions].
+
+[details]
+====
+[summary]
+======
+Source, license and how to use the examples
+======
+
+This quick reference reproduces the https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/[AsciiDoc Syntax Quick Reference] by Sarah White, Dan Allen and other contributors, under https://creativecommons.org/licenses/by/4.0/[CC BY 4.0].
+The https://github.com/asciidoctor/asciidoc-docs/blob/45b7693d7327c8850e7f486049c125fb61e666db/docs/modules/ROOT/pages/syntax-quick-reference.adoc[original source] is pinned to revision `45b7693d7327c8850e7f486049c125fb61e666db`.
+
+Executable examples use the https://tp-web-lab.github.io/tp-components/#/components/asciidoc-viewer/index.md[`tp-asciidoc-viewer`] component from the `@tp/tp-components` library in lite mode. You can easily edit and modify their AsciiDoc source directly in the viewer to experiment with the syntax and immediately see the result.
+
+For this TP adaptation, Antora includes have been expanded, documentation links point to the official site and rendered image paths have been resolved. Examples use continuous numbering. Image URLs and the release-version attribute are made explicit in those isolated examples; outer-listing annotation markers are removed. Examples requiring unavailable files, filesystem access or external services are explicitly marked as syntax-only. Document examples include the attributes and content needed to display their result. The results use the TP semantic HTML renderer and TP styling, so their appearance may differ from the original site. The audio and MP4 examples use bundled TP demonstration assets. YouTube and Vimeo players and other external media depend on their providers; sample filenames in code blocks are illustrative and are not downloadable assets of this guide.
+====
+
+[IMPORTANT]
+The examples on this page demonstrate the output produced by the built-in HTML converter.
+An AsciiDoc converter is expected to produce complementary output when generating other output formats, such as PDF, EPUB, and DocBook.
+
+[#paragraphs]
+== Paragraphs
+
+[#ex-normal.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Paragraph#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-normal.adoc]
+====
+====
+
+
+
+[#ex-literal.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Literal paragraph#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-literal.adoc]
+====
+====
+
+
+
+[#ex-hardbreaks.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Hard line breaks#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-hardbreaks.adoc]
+====
+====
+
+
+
+[#ex-lead.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Lead paragraph#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-lead.adoc]
+====
+====
+
+
+
+TIP: The default Asciidoctor stylesheet automatically styles the first paragraph of the preamble as a https://docs.asciidoctor.org/asciidoc/latest/blocks/preamble-and-lead/[lead paragraph] if no role is specified on that paragraph.
+
+== Text formatting
+
+[#ex-constrained.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Constrained bold, italic, and monospace#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-constrained.adoc]
+====
+====
+
+
+
+[#ex-unconstrained.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Unconstrained bold, italic, and monospace#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-unconstrained.adoc]
+====
+====
+
+
+
+[#ex-lines.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Highlight, underline, strikethrough, and custom role#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-lines.adoc]
+====
+====
+
+
+
+[#ex-sub-sup.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Superscript and subscript#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-sub-sup.adoc]
+====
+====
+
+
+
+[#ex-curved.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Smart quotes and apostrophes#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-curved.adoc]
+====
+====
+
+
+
+== Links
+
+[#ex-urls.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Autolinks, URL macro, and mailto macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-urls.adoc]
+====
+====
+
+
+
+[#ex-linkattrs.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#URL macros with attributes#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-linkattrs.adoc]
+====
+====
+
+
+
+IMPORTANT: The `link:` macro prefix is _not_ required when the target starts with a URL scheme like `https:`.
+The URL scheme acts as an implicit macro prefix.
+
+CAUTION: If the link text contains a comma and the text is followed by one or more named attributes, you must enclose the text in double quotes.
+Otherwise, the text will be cut off at the comma (and the remaining text will get pulled into the attribute parsing).
+
+[#ex-urls-with-spaces-and-special-characters.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#URLs with spaces and special characters#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-urls-with-spaces-and-special-characters.adoc]
+====
+====
+
+[#ex-link-to-relative-file.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Link to relative file#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-link-to-relative-file.adoc]
+====
+====
+
+[#ex-link-using-a-windows-unc-path.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Link using a Windows UNC path#
+
+Syntax only: the referenced document is a placeholder and is not supplied with this example.
+
+[.tp-dark]
+----
+link:\\server\share\whitepaper.pdf[Whitepaper]
+----
+
+[#ex-inline-anchors.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Inline anchors#
+
+An anchor marks a destination. Try the links at the end of the example to jump to each anchor. The last link takes its text from the label defined in the anchor.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-inline-anchors.adoc]
+====
+====
+
+[#ex-xrefs.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Cross references#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-xrefs.adoc]
+====
+====
+
+
+
+[#ex-inter-document-cross-references.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Inter-document cross references#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-inter-document-cross-references.adoc]
+====
+====
+
+== Document header
+
+The https://docs.asciidoctor.org/asciidoc/latest/document/header/[document header] is optional.
+The header may not contain any empty lines and must be separated from the content by at least one empty line.
+
+[#ex-title.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Title#
+
+The first line defines the document title. In an embedded preview, `:showtitle:` displays it as a level-one heading. Select *Show code* {show-code-icon}, remove that attribute and select *Run* {run-icon} to hide the heading while keeping the body text.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-title.adoc]
+====
+====
+
+[#ex-title-and-author-line.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Title and author line#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-title-and-author-line.adoc]
+====
+====
+
+[#ex-title-author-line-and-revision-line.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Title, author line, and revision line#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-title-author-line-and-revision-line.adoc]
+====
+====
+
+IMPORTANT: You cannot have a https://docs.asciidoctor.org/asciidoc/latest/document/revision-line/[revision line] without an https://docs.asciidoctor.org/asciidoc/latest/document/author-line/[author line].
+
+[#ex-document-header-with-attribute-entries.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Document header with attribute entries#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-document-header-with-attribute-entries.adoc]
+====
+====
+
+[#section-titles]
+== Section titles
+
+When the document type is `article` (the default), the document can only have one level 0 section title (`=`), which is the document title (i.e., doctitle).
+
+[#ex-article.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Article section levels#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-article.adoc]
+====
+====
+
+
+
+The `book` document type can have additional level 0 section titles, which are interpreted as https://docs.asciidoctor.org/asciidoc/latest/sections/parts/[parts].
+The presence of at least one part implicitly makes the document a multi-part book.
+
+[#ex-book-section-levels.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Book section levels#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-book-section-levels.adoc]
+====
+====
+
+
+[#ex-discrete.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Discrete heading (not a section)#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-discrete.adoc]
+====
+====
+
+
+
+== Automatic TOC
+
+[#ex-activate-table-of-contents-for-a-document.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Activate Table of Contents for a document#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-activate-table-of-contents-for-a-document.adoc]
+====
+====
+
+The Table of Content's https://docs.asciidoctor.org/asciidoc/latest/toc/title/[title], https://docs.asciidoctor.org/asciidoc/latest/toc/levels/[displayed section depth], and https://docs.asciidoctor.org/asciidoc/latest/toc/position/[position] can be customized.
+
+== Includes
+
+[#ex-include-document-parts.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Include document parts#
+
+Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.
+
+[.tp-dark]
+----
+= Reference Documentation
+Lead Developer
+
+This is documentation for project X.
+
+\include::basics.adoc[]
+
+\include::installation.adoc[]
+
+\include::example.adoc[]
+----
+
+[#ex-include-content-by-tagged-regions-or-lines.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Include content by tagged regions or lines#
+
+Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.
+
+[.tp-dark]
+----
+\include::filename.txt[tag=definition]
+
+\include::filename.txt[lines=5..10]
+----
+
+[#ex-include-content-from-a-url.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Include content from a URL#
+
+Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.
+
+[.tp-dark]
+----
+\include::https://raw.githubusercontent.com/asciidoctor/asciidoctor/main/README.adoc[]
+----
+
+WARNING: Including content from a URL is potentially dangerous, so it's disabled if the safe mode is SECURE or greater.
+Assuming the safe mode is less than SECURE, you must also set the `allow-uri-read` attribute to permit the AsciiDoc processor to read content from a URL.
+
+== Lists
+
+[#ex-ul.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Unordered list#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-ul.adoc]
+====
+====
+
+
+
+TIP: An empty line is required before and after a list to separate it from other blocks.
+You can force two adjacent lists apart by adding an empty attribute list (i.e., `[]`) above the second list or by inserting an empty line followed by a line comment after the first list.
+If you use a line comment, the convention is to use `//-` to provide a hint to other authors that it's serving as a list divider.
+
+[#ex-ul-max.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Unordered list max level nesting#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-ul-max.adoc]
+====
+====
+
+
+
+The https://docs.asciidoctor.org/asciidoc/latest/lists/unordered/#markers[unordered list marker] can be changed using a list style (e.g., `square`).
+
+[#ex-ol.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Ordered list#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-ol.adoc]
+====
+====
+
+
+
+[#ex-ol-max.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Ordered list max level nesting#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-ol-max.adoc]
+====
+====
+
+
+
+Ordered lists support https://docs.asciidoctor.org/asciidoc/latest/lists/ordered/#styles[numeration styles] such as `lowergreek` and `decimal-leading-zero`.
+
+[#ex-check.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Checklist#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-check.adoc]
+====
+====
+
+
+
+[#ex-dlist.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Description list#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-dlist.adoc]
+====
+====
+
+
+
+[#ex-qa.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Question and answer list#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-qa.adoc]
+====
+====
+
+
+
+[#ex-mixed.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Mixed#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-mixed.adoc]
+====
+====
+
+
+
+TIP: Lists can be indented.
+Leading whitespace is not significant.
+
+[#ex-complex.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Complex content in outline lists#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-complex.adoc]
+====
+====
+
+
+
+== Images
+
+You can use the https://docs.asciidoctor.org/asciidoc/latest/macros/images-directory/[imagesdir attribute] to avoid hard coding the common path to your images in every image macro.
+The value of this attribute can be an absolute path, relative path, or base URL.
+If the image target is a relative path, the attribute's value is prepended (i.e., it's resolved relative to the value of the `imagesdir` attribute).
+If the image target is a URL or absolute path, the attribute's value is _not_ prepended.
+
+[#ex-image-blocks.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Block image macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-image-blocks.adoc]
+====
+====
+
+
+
+Two colons following the image keyword in the macro (i.e., `image::`) indicates a block image (aka figure), whereas one colon following the image keyword (i.e., `image:`) indicates an inline image.
+(All macros follow this pattern).
+You use an inline image when you need to place the image in a line of text.
+Otherwise, you should prefer the block form.
+
+[#ex-image-inline.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Inline image macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-image-inline.adoc]
+====
+====
+
+
+
+[#ex-image-role.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Inline image macro with positioning role#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-image-role.adoc]
+====
+====
+
+
+
+[#ex-embedded.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Embedded#
+
+Syntax only: embedding external images as data URIs requires file access during conversion and is not demonstrated by this browser renderer.
+
+[.tp-dark]
+----
+= Document Title
+:data-uri:
+----
+
+When the `data-uri` attribute is set, all images in the document--including admonition icons--are embedded into the document as {url-data-uri}[data URIs].
+You can also pass it as a command line argument using `-a data-uri`.
+
+== Audio
+
+[#ex-block-audio-macro.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Block audio macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-block-audio-macro.adoc]
+====
+====
+
+You can control the audio settings using https://docs.asciidoctor.org/asciidoc/latest/macros/audio-and-video/[additional attributes and options] on the macro.
+
+== Videos
+
+[#ex-block-video-macro.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Block video macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-block-video-macro.adoc]
+====
+====
+
+[#ex-embedded-youtube-video.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Embedded YouTube video#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-embedded-youtube-video.adoc]
+====
+====
+
+[#ex-embedded-vimeo-video.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Embedded Vimeo video#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-embedded-vimeo-video.adoc]
+====
+====
+
+You can control the video settings using https://docs.asciidoctor.org/asciidoc/latest/macros/audio-and-video/[additional attributes and options] on the macro.
+
+== Keyboard, button, and menu macros
+
+NOTE: TP AsciiDoc enables `experimental` by default. Keyboard, menu and button macros work without an `:experimental:` document header. Standard Asciidoctor requires this attribute to be enabled explicitly.
+
+[#ex-kbd.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Keyboard macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-kbd.adoc]
+====
+====
+
+
+
+[#ex-menu.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Menu macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-menu.adoc]
+====
+====
+
+
+
+[#ex-button.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Button macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-button.adoc]
+====
+====
+
+
+
+== Literals and source code
+
+
+[#ex-inline-literal.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Inline literal monospace#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-inline-literal.adoc]
+====
+====
+
+
+
+[#ex-literal-line.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Literal paragraph#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-literal-line.adoc]
+====
+====
+
+
+
+[#ex-literal-block.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Literal block#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-literal-block.adoc]
+====
+====
+
+
+
+[#ex-listing.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Listing block with title#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-listing.adoc]
+====
+====
+
+
+
+[#ex-highlight.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Source block with title and syntax highlighting#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-highlight.adoc]
+====
+====
+
+
+
+[IMPORTANT]
+====
+TP AsciiDoc uses highlight.js by default for syntax highlighting. You do not need to declare the `source-highlighter` attribute.
+
+With standard Asciidoctor, you must enable https://docs.asciidoctor.org/asciidoc/latest/verbatim/source-highlighter/[source highlighting] by setting the `source-highlighter` attribute in the document header, CLI, or API.
+
+[.tp-dark]
+----
+:source-highlighter: rouge
+----
+
+See https://docs.asciidoctor.org/asciidoctor/latest/syntax-highlighting/[Asciidoctor syntax highlighting] to learn which values are accepted when using Asciidoctor.
+====
+
+[#ex-callouts.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Code annotations included when copying#
+
+Select and copy the code in the result: the numbered annotation markers are included. Compare with the next example, which excludes them.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-callouts.adoc]
+====
+====
+
+
+
+[#ex-hide-callouts.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Code annotations excluded from copying#
+
+Select and copy the code in the result: the numbered annotation markers are excluded. These markers refer to the explanations below the code; they are not tp-callout components. Each line illustrates a different language’s comment syntax.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-hide-callouts.adoc]
+====
+====
+
+
+
+[#ex-source-block-content-included-from-a-file.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Source block content included from a file#
+
+Open link:docs/quick-reference-examples/app.rb[app.rb,window=_blank] to inspect the file included below.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-source-block-content-included-from-a-file.adoc]
+====
+====
+
+[#ex-source-block-content-included-from-file-relative-to-source-directory.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Source block content included from file relative to source directory#
+
+Open link:docs/quick-reference-examples/src/main/java/org/asciidoctor/Asciidoctor.java[src/main/java/org/asciidoctor/Asciidoctor.java,window=_blank] to inspect the file included below.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-source-block-content-included-from-file-relative-to-source-directory.adoc]
+====
+====
+
+[#ex-strip-leading-indentation-from-partial-file-content.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Strip leading indentation from partial file content#
+
+Open link:docs/quick-reference-examples/lib/app.rb[lib/app.rb,window=_blank] to inspect the file included below.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-strip-leading-indentation-from-partial-file-content.adoc]
+====
+====
+
+[NOTE]
+====
+The https://docs.asciidoctor.org/asciidoc/latest/directives/include-with-indent/[indent attribute] is frequently used when including source code by https://docs.asciidoctor.org/asciidoc/latest/directives/include-tagged-regions/[tagged region] or https://docs.asciidoctor.org/asciidoc/latest/directives/include-lines/[lines].
+It can be specified on the include directive itself or the enclosing literal, listing, or source block.
+
+When indent is 0, the leading block indent is stripped.
+
+When indent is greater than 0, the leading block indent is first stripped, then a block is indented by the number of columns equal to this value.
+====
+
+[#ex-source-para.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Source paragraph (no empty lines)#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-source-para.adoc]
+====
+====
+
+
+
+== Admonitions
+
+[#ex-admon-para.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Admonition paragraph#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-admon-para.adoc]
+====
+====
+
+
+
+[#ex-admon-block.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Admonition block#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-admon-block.adoc]
+====
+====
+
+
+
+== More delimited blocks
+
+Any block can have a title.
+A block title is defined using a line of text above the block that starts with a dot.
+That dot cannot be followed by a space.
+For block images, the title is displayed below the block.
+For all other blocks, the title is typically displayed above it.
+
+[#ex-sidebar.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Sidebar block#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-sidebar.adoc]
+====
+====
+
+
+
+[#ex-example.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Example block#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-example.adoc]
+====
+====
+
+
+
+[#ex-quotes.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Blockquotes#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-quotes.adoc]
+====
+====
+
+
+
+[#ex-open.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Open blocks#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-open.adoc]
+====
+====
+
+
+
+[#ex-pass-block.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Passthrough block#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-pass-block.adoc]
+====
+====
+
+
+
+[#ex-block-subs.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Customize block substitutions#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-block-subs.adoc]
+====
+====
+
+
+
+== Tables
+
+[#ex-header-row.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table with a title, two columns, a header row, and two rows of content#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-header-row.adoc]
+====
+====
+. Unless the `cols` attribute is specified, the number of columns is equal to the number of cell separators on the first (non-empty) line.
+. When an empty line immediately follows a non-empty line at the start of the table, the cells in the first line get promoted to the table header.
+
+
+
+[#ex-cols.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table with two columns, a header row, and two rows of content#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-cols.adoc]
+====
+====
+. The `+*+` in the `cols` attribute is the repeat operator.
+It means repeat the column specification across the remaining columns.
+In this case, we are repeating the default formatting across 2 columns.
+When the cells in the header are not defined on a single line, you must use the `cols` attribute to set the number of columns in the table and the `%header` option (or `options=header` attribute) to promote the first row to the table header.
+
+
+
+[#ex-cols-widths.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table with three columns, a header row, and two rows of content#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-cols-widths.adoc]
+====
+====
+. In this example, the `cols` attribute has two functions.
+It specifies that this table has three columns, and it sets their relative widths.
+
+
+
+[#ex-table-adoc.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table with column containing AsciiDoc content#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-table-adoc.adoc]
+====
+====
+
+
+
+[#ex-csv.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table from CSV data using shorthand#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-csv.adoc]
+====
+====
+
+
+
+[#ex-csv-formal.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table from CSV data#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-csv-formal.adoc]
+====
+====
+
+
+
+[#ex-csv-include.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table from CSV data in file#
+
+Open link:docs/quick-reference-examples/customers.csv[customers.csv,window=_blank] to inspect the file included below.
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-csv-include.adoc]
+====
+====
+
+[#ex-dsv.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table from DSV data using shorthand#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-dsv.adoc]
+====
+====
+
+
+
+[#ex-cell-format.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Table with formatted, aligned and merged cells#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-cell-format.adoc]
+====
+====
+
+For a step-by-step explanation, start with https://docs.asciidoctor.org/asciidoc/latest/tables/build-a-basic-table/[Build a Basic Table] in the complete AsciiDoc documentation, then follow the subsequent table topics for column formatting, cell alignment, and cells spanning multiple rows or columns.
+
+
+
+== IDs, roles, and options
+
+Roles correspond to CSS classes: `.role` or `role=role` adds a class to the generated HTML element. Options are boolean flags: a present option means `true`, and an absent option means `false`. For TP components, options become boolean HTML attributes; use `%option` or `options=option` to enable them. For standard AsciiDoc elements, options control the converter’s behavior and do not necessarily become HTML attributes.
+
+[#ex-shorthand-method-for-assigning-block-id-anchor-and-role.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Shorthand method for assigning block ID (anchor) and role#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-shorthand-method-for-assigning-block-id-anchor-and-role.adoc]
+====
+====
+
+[TIP]
+====
+* To specify multiple roles using the shorthand syntax, delimit them by dots.
+* The order of `id` and `role` values in the shorthand syntax does not matter.
+====
+
+[#ex-formal-method-for-assigning-block-id-anchor-and-role.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Formal method for assigning block ID (anchor) and role#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-formal-method-for-assigning-block-id-anchor-and-role.adoc]
+====
+====
+
+[#ex-explicit-section-id-anchor.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Explicit section ID (anchor)#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-explicit-section-id-anchor.adoc]
+====
+====
+
+[#ex-assign-id-anchor-and-role-to-inline-formatted-text.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Assign ID (anchor) and role to inline formatted text#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-assign-id-anchor-and-role-to-inline-formatted-text.adoc]
+====
+====
+
+[#ex-shorthand-method-for-assigning-block-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Shorthand method for assigning block options#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-shorthand-method-for-assigning-block-options.adoc]
+====
+====
+
+[#ex-formal-method-for-assigning-block-options.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Formal method for assigning block options#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-formal-method-for-assigning-block-options.adoc]
+====
+====
+
+== Comments
+
+[#ex-line-and-block-comments.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Line and block comments#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-line-and-block-comments.adoc]
+====
+====
+
+== Breaks
+
+[#ex-thematic.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Thematic break (aka horizontal rule)#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-thematic.adoc]
+====
+====
+
+
+
+[#ex-page-break.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Page break#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-page-break.adoc]
+====
+====
+
+== Attributes and substitutions
+
+[#ex-attributes.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Attribute declaration and usage#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-attributes.adoc]
+====
+====
+
+
+
+To learn more about the available attributes and substitution groups see:
+
+* https://docs.asciidoctor.org/asciidoc/latest/attributes/document-attributes-ref/[document attributes ref]
+* https://docs.asciidoctor.org/asciidoc/latest/attributes/character-replacement-ref/[character replacement ref]
+* https://docs.asciidoctor.org/asciidoc/latest/subs/apply-subs-to-blocks/#subs-groups[Substitution Groups]
+
+[#ex-counter.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Counter attributes#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-counter.adoc]
+====
+====
+
+
+
+== Text replacements
+
+[frame=none,grid=rows]
+[%autowidth,cols="~,^~,^~,^~,~"]
+.Textual symbol replacements
+|===
+|Name |Syntax |Unicode Replacement |Rendered |Notes
+
+|Copyright
+|+(C)+
+|+&#169;+
+|(C)
+|
+
+|Registered
+|+(R)+
+|+&#174;+
+|(R)
+|
+
+|Trademark
+|+(TM)+
+|+&#8482;+
+|(TM)
+|
+
+|Em dash
+|+--+
+|+&#8212;+
+|{empty}--{empty}
+|Only replaced if between two word characters, between a word character and a line boundary, or flanked by spaces.
+
+When flanked by space characters (e.g., `+a -- b+`), the normal spaces are replaced by thin spaces (\&#8201;).
+
+|Ellipses
+|+...+
+|+&#8230;+
+|...
+|
+
+|Single right arrow
+|+->+
+|+&#8594;+
+|->
+|
+
+|Double right arrow
+|+=>+
+|+&#8658;+
+|=>
+|
+
+|Single left arrow
+|+<-+
+|+&#8592;+
+|<-
+|
+
+|Double left arrow
+|+<=+
+|+&#8656;+
+|<=
+|
+
+|Typographic apostrophe
+|Sam\'s
+|+Sam&#8217;s+
+|Sam's
+|The typewriter apostrophe is replaced with the typographic (aka curly or smart) apostrophe.
+|===
+
+Any named, numeric or hexadecimal {url-char-xml}[XML character reference^] is supported.
+
+== Escaping substitutions
+
+[#ex-slash.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Backslash#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-slash.adoc]
+====
+====
+
+
+
+[#ex-single-plus.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Single and double plus inline passthroughs#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-single-plus.adoc]
+====
+====
+
+
+
+[#ex-inline-pass.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Triple plus inline passthrough and inline pass macro#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-inline-pass.adoc]
+====
+====
+
+
+
+== Bibliography
+
+[#ex-biblio.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Bibliography with inbound references#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-biblio.adoc]
+====
+====
+
+
+
+[#section-footnotes]
+== Footnotes
+
+[#ex-footnotes.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Normal and reusable footnotes#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-footnotes.adoc]
+====
+====
+
+
+
+[#markdown-compatibility]
+== Markdown compatibility
+
+Markdown compatible syntax is an optional feature of the AsciiDoc language and is currently only available when using Asciidoctor.
+
+[#ex-md-headings.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Markdown-style headings#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-md-headings.adoc]
+====
+====
+
+
+
+[#ex-fenced.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Fenced code block with syntax highlighting#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-fenced.adoc]
+====
+====
+
+
+
+[#ex-md-quote.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Markdown-style blockquote#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-md-quote.adoc]
+====
+====
+
+
+
+[#ex-md-blockquote.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Markdown-style blockquote with block content#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-md-blockquote.adoc]
+====
+====
+
+
+
+[#ex-md-breaks.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Markdown-style thematic breaks#
+
+[tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-md-breaks.adoc]
+====
+====
+
+For more details and further examples, see the https://docs.asciidoctor.org/asciidoc/latest/[complete AsciiDoc documentation].
+
+== List of examples
+
+[tp-listof,selector=".tp-example"]
+====
+====

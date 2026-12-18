@@ -1,0 +1,2 @@
+import{t as e}from"../../chunks/markup-single-page.js";var t=class extends e{get fixedLanguage(){return`asciidoc`}};customElements.get(`tp-asciidoc-single-page`)||customElements.define(`tp-asciidoc-single-page`,t);export{t as TpAsciidocSinglePage};
+//# sourceMappingURL=asciidoc-single-page.js.map

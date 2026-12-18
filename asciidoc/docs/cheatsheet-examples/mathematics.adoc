@@ -1,0 +1,13 @@
+Inline LaTeX: latexmath:[E=mc^2].
+
+[latexmath]
+++++
+\frac{a}{b}+\sqrt{x}
+++++
+
+Inline AsciiMath: asciimath:[sqrt(x)+1/2].
+
+[asciimath]
+++++
+sqrt(x)+1/2
+++++

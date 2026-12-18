@@ -1,0 +1,4 @@
+:workshop: Markup lab
+:places: 12
+
+Welcome to *{workshop}*. There are {places} places.

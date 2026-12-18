@@ -1,0 +1,104 @@
+{
+  "tagname": "tp-cover",
+  "classname": "TpCover",
+  "superclass": "TpRenderable",
+  "description": "Creates a vertical cover layout with an optional centered heading element.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-cover min-height=\"16rem\" heading=\"h2\">\n  <p>A short introduction</p>\n  <h2>A heading centered in the cover</h2>\n  <p>Supporting information stays below.</p>\n</tp-cover>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "gap",
+      "description": "Gap between direct children. When absent, uses the --tp-cover-gap CSS default.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1rem\""
+    },
+    {
+      "name": "heading",
+      "description": "Simple CSS selector (for example h2, .hero or #title) identifying a direct child to center vertically in the available space, not the heading text. Empty by default: no child is selected for centering.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "min-height",
+      "description": "Minimum block size of the cover. When absent, uses the --tp-cover-min-height CSS default.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"100vh\""
+    },
+    {
+      "name": "padding",
+      "description": "Padding applied inside the cover. When absent, uses the --tp-cover-padding CSS default.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1rem\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-cover-gap",
+      "default": "1rem",
+      "description": "Default gap between direct children."
+    },
+    {
+      "name": "--tp-cover-min-height",
+      "default": "100vh",
+      "description": "Default minimum block size."
+    },
+    {
+      "name": "--tp-cover-padding",
+      "default": "1rem",
+      "description": "Default inner padding."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-cover></tp-cover>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-cover>`** element.\n\n  ```html\n  <tp-cover min-height=\"16rem\" heading=\"h2\">\n    <p>A short introduction</p>\n    <h2>A heading centered in the cover</h2>\n    <p>Supporting information stays below.</p>\n  </tp-cover>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/cover/cover.js\";\n\n  const component = document.createElement(\"tp-cover\");\n  component.setAttribute(\"min-height\", \"16rem\");\n  component.setAttribute(\"heading\", \"h2\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"A short introduction\";\n  component.append(p);\n  const h2 = document.createElement(\"h2\");\n  h2.textContent = \"A heading centered in the cover\";\n  component.append(h2);\n  const p2 = document.createElement(\"p\");\n  p2.textContent = \"Supporting information stays below.\";\n  component.append(p2);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Cover",
+    "introduction": "The custom `<tp-cover>` element creates a vertical cover layout with an optional centered heading element.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This component organizes or presents content. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| Embedded controls, when present | Use their normal keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

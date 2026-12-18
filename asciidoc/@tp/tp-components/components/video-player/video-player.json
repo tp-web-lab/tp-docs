@@ -1,0 +1,195 @@
+{
+  "tagname": "tp-video-player",
+  "classname": "TpVideoPlayer",
+  "superclass": "TpRenderable",
+  "description": "Plays video files and YouTube videos.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-video-player src=\"/docs/components/video-player/examples/clip-1.mp4\" controls=\"\" label=\"Moving shapes\"></tp-video-player>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "autoplay",
+      "description": "Requests playback when the source loads; browser autoplay restrictions still apply.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "controls",
+      "description": "Shows the provider's playback controls. YouTube may still display its initial Play button.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "label",
+      "description": "Accessible name for the native video or YouTube iframe.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Video\""
+    },
+    {
+      "name": "loop",
+      "description": "Repeats the video; a looping video does not normally emit ended.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "muted",
+      "description": "Mutes the video, including when changed during playback.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "poster",
+      "description": "Image shown before native video playback; YouTube supplies its own preview.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "preload",
+      "description": "Native video preload hint. YouTube loading is controlled by its embedded player.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"none\" | \"metadata\" | \"auto\"",
+      "default": "\"metadata\""
+    },
+    {
+      "name": "src",
+      "description": "Native media URL or YouTube watch, share, shorts, live or embed URL. Changing it loads the new video from the beginning.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pause(): void",
+      "inherited": false,
+      "description": "Pauses playback and cancels a queued playback request."
+    },
+    {
+      "name": "play(): Promise<void>",
+      "inherited": false,
+      "description": "Requests playback. YouTube requests made before readiness are queued; its autoplay-blocked event reports browser refusal."
+    },
+    {
+      "name": "seekTo(seconds: number): void",
+      "inherited": false,
+      "description": "Seeks to a nonnegative position, queuing the request while a provider loads."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-video-player-autoplay-blocked",
+      "emitted": true,
+      "description": "Emitted when YouTube blocks a playback request. Native play() rejects its promise when blocked.",
+      "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
+    },
+    {
+      "name": "tp-video-player-ended",
+      "emitted": true,
+      "description": "Emitted when a non-looping video reaches its end.",
+      "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
+    },
+    {
+      "name": "tp-video-player-error",
+      "emitted": true,
+      "description": "Emitted when a source is invalid, unavailable or playback fails.",
+      "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\"; message: string; code?: number }"
+    },
+    {
+      "name": "tp-video-player-pause",
+      "emitted": true,
+      "description": "Emitted when playback pauses.",
+      "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
+    },
+    {
+      "name": "tp-video-player-play",
+      "emitted": true,
+      "description": "Emitted when playback starts.",
+      "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
+    },
+    {
+      "name": "tp-video-player-ready",
+      "emitted": true,
+      "description": "Emitted when native metadata or the YouTube player is ready.",
+      "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-video-player-embed-height",
+      "default": "100%",
+      "description": "Height of the embedded video frame."
+    },
+    {
+      "name": "--tp-video-player-embed-width",
+      "default": "100%",
+      "description": "Width of the embedded video frame."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-frame",
+      "summary": "Displays content in a fixed-aspect-ratio frame."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-video-player></tp-video-player>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-video-player src=\"/docs/components/video-player/examples/clip-1.mp4\"></tp-video-player>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/video-player/video-player.js\";\n\n  const component = document.createElement(\"tp-video-player\");\n  component.setAttribute(\"src\", \"/docs/components/video-player/examples/clip-1.mp4\");\n  component.setAttribute(\"controls\", \"\");\n  component.setAttribute(\"label\", \"Moving shapes\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Video player",
+    "introduction": "The custom `<tp-video-player>` element plays video files and YouTube videos.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Play / Pause in the video | Start or pause playback. |\n| Progress bar in the video | Seek to another time when the provider allows seeking. |\n| Volume / Mute in the video | Change or mute the sound when the provider exposes this control. |\n| Fullscreen in the video | Show the video using the provider's fullscreen mode. |\n| Open video / Watch on YouTube | Open the source in a new browser tab. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available playback controls and the source link. |\n| Focused playback controls | Use the browser's or YouTube's standard keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. Move focus out of the YouTube iframe first. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

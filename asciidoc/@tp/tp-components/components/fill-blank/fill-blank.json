@@ -1,0 +1,68 @@
+{
+  "tagname": "tp-fill-blank",
+  "classname": "TpFillBlank",
+  "superclass": "TpRenderable",
+  "description": "Collects answers in text fields and rich-content blanks.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-fill-blank>\n  <p>The capital of France is <tp-textfield name=\"capital\" placeholder=\"City name\" aria-label=\"Capital of France\" clearable=\"\"></tp-textfield>.</p>\n</tp-fill-blank>"
+    }
+  ],
+  "attributes": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": false,
+      "description": "Resets all blanks to initial values."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-fill-blank-change",
+      "emitted": true,
+      "description": "Fired in response to an input or change event from a blank; bubbles and crosses shadow boundaries. The detail contains a plain object of values and a FormData snapshot. For duplicate names, the object keeps the last value while FormData preserves all entries.",
+      "detail": "{ value: Record<string, string>; formData: FormData }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-blank",
+      "summary": "Provides an answer slot for text, images or drawings."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-fill-blank></tp-fill-blank>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-fill-blank>`** element.\n\n  ```html\n  <tp-fill-blank>\n    <p>The capital of France is <tp-textfield name=\"capital\" placeholder=\"City name\" aria-label=\"Capital of France\" clearable=\"\"></tp-textfield>.</p>\n  </tp-fill-blank>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/fill-blank/fill-blank.js\";\n  import \"/components/textfield/textfield.js\";\n\n  const component = document.createElement(\"tp-fill-blank\");\n  const p = document.createElement(\"p\");\n  p.append(\"The capital of France is \");\n  const textfield = document.createElement(\"tp-textfield\");\n  textfield.setAttribute(\"name\", \"capital\");\n  textfield.setAttribute(\"placeholder\", \"City name\");\n  textfield.setAttribute(\"aria-label\", \"Capital of France\");\n  textfield.setAttribute(\"clearable\", \"\");\n  p.append(textfield);\n  p.append(\".\");\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Fill in blank",
+    "introduction": "The custom `<tp-fill-blank>` element collects answers in text fields and rich-content blanks.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Answer choices in the example | Click a shape or drag it onto the blank to assign it. |\n| Using the component | Type in editable fields, or use the answer choices provided by the surrounding exercise for closed blanks. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

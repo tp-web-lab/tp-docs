@@ -1,0 +1,2 @@
+import{TpBase as e}from"../components/base/base.js";var t=`tp-note{display:none!important}`,n=class extends e{static componentStyle={id:`tp-note-styles`,cssText:t};get ref(){return this.getAttribute(`ref`)??``}set ref(e){this.setAttribute(`ref`,e)}};customElements.get(`tp-note`)||customElements.define(`tp-note`,n);export{n as t};
+//# sourceMappingURL=note2.js.map

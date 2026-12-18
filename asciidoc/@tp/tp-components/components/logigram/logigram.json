@@ -1,0 +1,233 @@
+{
+  "tagname": "tp-logigram",
+  "classname": "TpLogigram",
+  "superclass": "TpRenderable",
+  "description": "Solves logic-grid puzzles by matching items across categories using written clues.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-logigram label=\"The reading club\">\n  <dl>\n    <dt>Prompt</dt>\n    <dd><p>Three readers chose different books and drinks. Find every match.</p></dd>\n    <dt>Categories</dt>\n    <dd>\n  <ul>\n    <li>Readers<ul><li>Ada</li><li>Ben</li><li>Cleo</li></ul></li>\n    <li>Books<ul><li>Poetry</li><li>History</li><li>Science</li></ul></li>\n    <li>Drinks<ul><li>Tea</li><li>Juice</li><li>Water</li></ul></li>\n  </ul>\n  </dd>\n    <dt>Clues</dt>\n    <dd>\n  <ol>\n    <li>Ada chose Poetry.</li>\n    <li>The History reader drank Juice.</li>\n    <li>Ben drank Water.</li>\n    <li>Cleo did not choose Poetry.</li>\n  </ol>\n  </dd>\n    <dt>Solution</dt>\n    <dd>\n  <ol>\n    <li><ul><li>Ada</li><li>Poetry</li><li>Tea</li></ul></li>\n    <li><ul><li>Ben</li><li>Science</li><li>Water</li></ul></li>\n    <li><ul><li>Cleo</li><li>History</li><li>Juice</li></ul></li>\n  </ol>\n</dd>\n  </dl>\n</tp-logigram>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "auto-exclude",
+      "description": "Marks other cells in the same pair row and column as no after a yes.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents playing and using game controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "label",
+      "description": "Puzzle title.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Logigram\""
+    },
+    {
+      "name": "src",
+      "description": "Markdown file containing Prompt, Categories, Clues and Solution definitions.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "check(): ReturnType<LogigramModel[\"check\"]> | null",
+      "inherited": false,
+      "description": "Checks all marked cells and counts correct matches. Unknown negatives need not be filled."
+    },
+    {
+      "name": "clearIncorrect(): void",
+      "inherited": false,
+      "description": "Clears incorrect marks from the grid."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "markCell(index: number, mark: LogigramMark): void",
+      "inherited": false,
+      "description": "Marks a cell by its zero-based index and applies the configured automatic exclusions."
+    },
+    {
+      "name": "moveFocus(index: number, vertical: number, horizontal: number): void",
+      "inherited": false,
+      "description": "Focuses the neighbouring box in the same category pair."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "redo(): void",
+      "inherited": false,
+      "description": "Reapplies an undone move."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": false,
+      "description": "Clears the grid; the reset can be undone."
+    },
+    {
+      "name": "revealBlock(): void",
+      "inherited": false,
+      "description": "Reveals the selected category pair."
+    },
+    {
+      "name": "revealCell(): void",
+      "inherited": false,
+      "description": "Reveals the selected grid box."
+    },
+    {
+      "name": "revealSolution(): void",
+      "inherited": false,
+      "description": "Reveals the complete grid and checks the result."
+    },
+    {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
+    },
+    {
+      "name": "undo(): void",
+      "inherited": false,
+      "description": "Restores the preceding move, including automatic exclusions."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-logigram-change",
+      "emitted": true,
+      "description": "Emitted after a move, undo, redo or reset.",
+      "detail": "{ value: number[] }"
+    },
+    {
+      "name": "tp-logigram-check",
+      "emitted": true,
+      "description": "Emitted after checking the grid.",
+      "detail": "{ correct: number; total: number; errors: number[]; complete: boolean }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-logigram-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-logigram-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-checkbox-list",
+      "summary": "Transforms a list into a group of checkboxes."
+    },
+    {
+      "name": "tp-chronometer",
+      "summary": "Chronometer component with play, pause and stop controls."
+    },
+    {
+      "name": "tp-color",
+      "summary": "Brand color preset controller scoped to the containing element."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-theme",
+      "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-logigram></tp-logigram>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-logigram>`.\n\n  ```html\n  <tp-logigram label=\"The reading club\">\n    <dl>\n      <dt>Prompt</dt>\n      <dd><p>Three readers chose different books and drinks. Find every match.</p></dd>\n      <dt>Categories</dt>\n      <dd>\n    <ul>\n      <li>Readers<ul><li>Ada</li><li>Ben</li><li>Cleo</li></ul></li>\n      <li>Books<ul><li>Poetry</li><li>History</li><li>Science</li></ul></li>\n      <li>Drinks<ul><li>Tea</li><li>Juice</li><li>Water</li></ul></li>\n    </ul>\n    </dd>\n      <dt>Clues</dt>\n      <dd>\n    <ol>\n      <li>Ada chose Poetry.</li>\n      <li>The History reader drank Juice.</li>\n      <li>Ben drank Water.</li>\n      <li>Cleo did not choose Poetry.</li>\n    </ol>\n    </dd>\n      <dt>Solution</dt>\n      <dd>\n    <ol>\n      <li><ul><li>Ada</li><li>Poetry</li><li>Tea</li></ul></li>\n      <li><ul><li>Ben</li><li>Science</li><li>Water</li></ul></li>\n      <li><ul><li>Cleo</li><li>History</li><li>Juice</li></ul></li>\n    </ol>\n  </dd>\n    </dl>\n  </tp-logigram>\n  ```\n\ninternal script\n: Use a child script of type `tp/logigram` or `tp/tp-logigram` containing the HTML lists defining the puzzle.\n\nexternal file\n: ```html\n  <tp-logigram src=\"/docs/components/logigram/examples/attributes-src-file1.md\"></tp-logigram>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/logigram/logigram.js\";\n\n  const component = document.createElement(\"tp-logigram\");\n  component.setAttribute(\"label\", \"Visitors and drinks\");\n  component.setAttribute(\"src\", \"/docs/components/logigram/examples/attributes-src-file1.md\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Logigram",
+    "introduction": "The custom `<tp-logigram>` element solves logic-grid puzzles by matching items across categories using written clues.",
+    "interactions": "The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen. Additional game commands remain below the header.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"refresh\"} Reset | Restores the loaded position or puzzle and resets the timer. |\n| :tp-icon:{name=\"undo\"} Undo | Takes back the last move. |\n| :tp-icon:{name=\"redo\"} Redo | Replays the next undone move. Disabled when there is no recorded continuation. |\n| :tp-icon:{name=\"help\"} Help | Opens the dropdown of assistance actions specific to this game. |\n| Help → Show all incorrect boxes | Highlights incorrect marks. |\n| Help → Clear the incorrect boxes | Clears incorrect marks. |\n| Help → Show the box | Reveals the selected match. |\n| Help → Show the category pair | Reveals the selected pair of categories. |\n| Help → Show the solution | Reveals all matches. |\n| Help → Rules of the game | Opens a drawer with the rules of this game. |\n| Chronometer | Displays elapsed play time; starts with play and pauses on completion. Reset clears it. |\n| :tp-icon:{name=\"palette-swatch\"} Color | Changes the brand color of this game only. |\n| :tp-icon:{name=\"sun\"} :tp-icon:{name=\"moon\"} Theme | Changes the light, dark or automatic theme of this game only. |\n| :tp-icon:{name=\"fullscreen\"} :tp-icon:{name=\"fullscreen-exit\"} Fullscreen | Enters or leaves fullscreen for this game. |\n| Click a cell | Cycle unknown → no → yes → unknown. |\n| Right-click a cell | Mark yes. |\n| Ctrl-click / Command-click a cell | Clear its mark. |\n| Clue checkbox | Mark a clue as reviewed. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move among clues, toolbar controls and cells. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate a focused cell or button; <kbd>Space</kbd> toggles a clue checkbox. |\n| <kbd>←</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>/<kbd>↓</kbd> in Help / <kbd>Enter</kbd> | Choose and apply an assistance action using the help dropdown. |\n| <kbd>←</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>/<kbd>↓</kbd> in a matrix | Move to a neighbouring cell in the same matrix. |\n| <kbd>Delete</kbd> / <kbd>Backspace</kbd> in a cell | Clear its mark. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Cycles the focused cell through unknown, no and yes, or activates a control."
+      },
+      {
+        "key": "Arrow keys",
+        "description": "Moves between cells in the same category pair."
+      },
+      {
+        "key": "Delete / Backspace",
+        "description": "Clears the focused cell."
+      }
+    ]
+  }
+}

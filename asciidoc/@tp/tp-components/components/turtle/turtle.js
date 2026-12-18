@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/turtle2.js";export{e as TpTurtle};

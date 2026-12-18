@@ -1,0 +1,114 @@
+{
+  "tagname": "tp-box",
+  "classname": "TpBox",
+  "superclass": "TpRenderable",
+  "description": "Wraps content in a configurable bordered box.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box>\n      The custom HTML element <code>&lt;tp-box&gt;</code> wraps its content in various ways.\n    </tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "border-radius",
+      "description": "Border radius applied to the box. When absent, uses --tp-box-border-radius with a 0px fallback.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"0px\""
+    },
+    {
+      "name": "border-width",
+      "description": "Border width applied to the box. When absent, uses --tp-box-border-width with a 1px fallback.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1px\""
+    },
+    {
+      "name": "invert",
+      "description": "Uses an inverted surface with contrasting text.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "padding",
+      "description": "Padding applied inside the box. When absent, uses --tp-box-padding with a 1rem fallback.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1rem\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-box-background",
+      "default": "var(--tp-paper-color, transparent)",
+      "description": "Default box background."
+    },
+    {
+      "name": "--tp-box-border-radius",
+      "default": "0px",
+      "description": "Default border radius."
+    },
+    {
+      "name": "--tp-box-border-width",
+      "default": "1px",
+      "description": "Default border width."
+    },
+    {
+      "name": "--tp-box-color",
+      "default": "var(--tp-text-body, inherit)",
+      "description": "Default box text color."
+    },
+    {
+      "name": "--tp-box-padding",
+      "default": "1rem",
+      "description": "Default inner padding."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-box></tp-box>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-box>`** element.\n\n  ```html\n  <tp-box>\n    <p>The workshop starts at <strong>9 a.m.</strong></p>\n  </tp-box>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-box\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"Installation instructions\";\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Box",
+    "introduction": "The custom `<tp-box>` element wraps content in a configurable bordered box.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This component organizes or presents content. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| Embedded controls, when present | Use their normal keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

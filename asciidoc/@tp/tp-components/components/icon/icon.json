@@ -1,0 +1,166 @@
+{
+  "tagname": "tp-icon",
+  "classname": "TpIcon",
+  "superclass": "TpRenderable",
+  "description": "Displays icons and vector images.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-icon name=\"heart\" size=\"3rem\" aria-label=\"Heart\"></tp-icon>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "color",
+      "description": "CSS color applied to the SVG and its colorizable fills and strokes, for example red, #2563eb or var(--brand-color). Empty inherits the surrounding text color; explicit fixed SVG colors are preserved.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "fallback",
+      "description": "Plain text displayed only when no SVG can be resolved, including fallback-icon. For example, use ? for an unavailable icon. Empty leaves the reserved icon area blank.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "fallback-icon",
+      "description": "Backup icon identifier used when inline SVG, src and name provide no icon. Looked up in the selected library, then in tp; if unavailable, fallback text is used.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "flip-h",
+      "description": "Mirrors the icon horizontally when present. Remove the attribute to restore its orientation; writing false still enables it.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "flip-v",
+      "description": "Mirrors the icon vertically when present. Can be combined with flip-h and rotate; writing false still enables it.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "library",
+      "description": "Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, chess, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "tp"
+    },
+    {
+      "name": "name",
+      "description": "Icon identifier in the selected library, for example heart or settings. Used when no inline SVG or successfully loaded src is available.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "rotate",
+      "description": "Rotation angle: a number is interpreted in degrees; deg, rad and turn units are also accepted. Negative values rotate in the opposite direction. Invalid values use 0deg; spin overrides this fixed rotation.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "0deg"
+    },
+    {
+      "name": "scale",
+      "description": "Positive numeric multiplier for size, for example 0.5 to halve it or 2 to double it. Zero, negative and invalid values use 1. Changes the space occupied by the icon.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "size",
+      "description": "Base width and height as a CSS length, for example 24px, 2rem or 1.5em. The scale factor multiplies both dimensions; 1em follows the surrounding font size.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "1em"
+    },
+    {
+      "name": "spin",
+      "description": "Continuously rotates the SVG once per second when present, overriding rotate. Respects the reduced-motion preference. Remove the attribute to stop; writing false still enables it.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-icon-size",
+      "default": "1em",
+      "description": "Width and height of the rendered icon; assigned internally from size multiplied by scale."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-icon></tp-icon>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/icon` or `tp/tp-icon` containing SVG.\n\nexternal file\n: ```html\n  <tp-icon src=\"/docs/components/icon/examples/attributes-src-file1.svg\"></tp-icon>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/icon/icon.js\";\n\n  const component = document.createElement(\"tp-icon\");\n  component.setAttribute(\"name\", \"heart\");\n  component.setAttribute(\"size\", \"3rem\");\n  component.setAttribute(\"aria-label\", \"Heart\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Icons",
+    "introduction": "The custom `<tp-icon>` element displays icons and vector images.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This component displays information and has no control to operate. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

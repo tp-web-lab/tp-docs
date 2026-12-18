@@ -1,0 +1,201 @@
+{
+  "tagname": "tp-file-tree",
+  "classname": "TpFileTree",
+  "superclass": "TpRenderable",
+  "description": "Displays folders and files as an expandable tree.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box data-intro-action=\"file-tree\" data-allow-script=\"\">\n  <p>Expand the folders and select a file in this in-memory example.</p>\n  <tp-file-tree></tp-file-tree>\n  <p data-demo-status=\"\" role=\"status\">Select a file to see its path.</p>\n  <script src=\"/docs/components/_shared/introduction-actions.js\"></script>\n</tp-box>"
+    }
+  ],
+  "attributes": [],
+  "methods": [
+    {
+      "name": "beginRenamePath(path: string): void",
+      "inherited": false,
+      "description": "Starts inline renaming for the tree item matching path; does nothing for an empty or missing path."
+    },
+    {
+      "name": "collapseAll(): void",
+      "inherited": false,
+      "description": "Collapses every directory in the displayed tree; has no effect before the internal tree is created."
+    },
+    {
+      "name": "copyPath(path: string): void",
+      "inherited": false,
+      "description": "Requests copying a file path through the same event as the context menu."
+    },
+    {
+      "name": "expandAll(): void",
+      "inherited": false,
+      "description": "Expands every directory in the displayed tree; has no effect before the internal tree is created."
+    },
+    {
+      "name": "getNodes(): TpFileTreeNode[]",
+      "inherited": false,
+      "description": "Returns a detached, recursively sorted copy of the root nodes, with directories before files."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "setActivePath(path: string | null): void",
+      "inherited": false,
+      "description": "Sets the active-file path; null clears the active marker without changing selection."
+    },
+    {
+      "name": "setDirtyPaths(paths: readonly string[]): void",
+      "inherited": false,
+      "description": "Replaces the set of file paths marked as modified; an empty array removes every modified marker."
+    },
+    {
+      "name": "setNodes(nodes: readonly TpFileTreeNode[]): void",
+      "inherited": false,
+      "description": "Replaces the root nodes with a recursively sorted copy while retaining selected, active, open and dirty paths."
+    },
+    {
+      "name": "setOpenPaths(paths: readonly string[]): void",
+      "inherited": false,
+      "description": "Replaces the set of file paths marked as open; does not change the active or selected path."
+    },
+    {
+      "name": "setSelectedPath(path: string | null): void",
+      "inherited": false,
+      "description": "Sets the highlighted selected path; null clears selection. Retains the active path and file states."
+    },
+    {
+      "name": "setState(state: TpFileTreeState): void",
+      "inherited": false,
+      "description": "Replaces the displayed nodes and selected, active, open and dirty paths together; rerenders the tree and expands its directories."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-file-tree-active",
+      "emitted": true,
+      "description": "Emitted when selecting a file makes it active; path identifies the file. Selecting an already active file can emit it again.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-file-tree-add-request",
+      "emitted": true,
+      "description": "Requests creation of a file or directory; path is the target path, or null for the root, and kind specifies the entry type. The consumer performs the creation.",
+      "detail": "{ path: string | null; kind: \"file\" | \"directory\" }"
+    },
+    {
+      "name": "tp-file-tree-clone-request",
+      "emitted": true,
+      "description": "Requests duplication of the entry at path; the consumer performs the copy.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-file-tree-copy-request",
+      "emitted": true,
+      "description": "Requests copying the selected path to the clipboard; the consumer performs the copy.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-file-tree-delete-request",
+      "emitted": true,
+      "description": "Requests deletion of the entry at path; the consumer performs the deletion.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-file-tree-global-action",
+      "emitted": true,
+      "description": "Emitted when a global context-menu action is chosen; actionId contains its identifier.",
+      "detail": "{ actionId: \"expand-all\" | \"collapse-all\" | \"toggle-guides\" }"
+    },
+    {
+      "name": "tp-file-tree-move-request",
+      "emitted": true,
+      "description": "Requests moving sourcePath relative to destinationPath at position; a null destination denotes the root. The consumer performs the move.",
+      "detail": "{ sourcePath: string; destinationPath: string | null; position: \"inside\" | \"before\" | \"after\" }"
+    },
+    {
+      "name": "tp-file-tree-open",
+      "emitted": true,
+      "description": "Emitted when a file is selected for opening; path identifies the file. Selecting an already open file can emit it again.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-file-tree-rename-request",
+      "emitted": true,
+      "description": "Requests renaming the entry at path to newName; the consumer performs the rename.",
+      "detail": "{ path: string; newName: string }"
+    },
+    {
+      "name": "tp-file-tree-select",
+      "emitted": true,
+      "description": "Emitted after a file or directory row is selected; path identifies the selected entry.",
+      "detail": "{ path: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-file-tree-active-color",
+      "default": "inherit",
+      "description": "Text color of the active file row."
+    },
+    {
+      "name": "--tp-file-tree-dirty-color",
+      "default": "#d97706",
+      "description": "Color of the dot marking a file with unsaved changes."
+    },
+    {
+      "name": "--tp-file-tree-icon-size",
+      "default": "1rem",
+      "description": "Width and height of file and directory icons."
+    },
+    {
+      "name": "--tp-file-tree-open-color",
+      "default": "inherit",
+      "description": "Text color of rows whose paths are marked as open."
+    },
+    {
+      "name": "--tp-file-tree-selected-bg",
+      "default": "color-mix(in srgb, currentColor 8%, transparent)",
+      "description": "Background color of the selected path row."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-tree",
+      "summary": "Generic tree component for interactive hierarchical editing."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-file-tree></tp-file-tree>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/file-tree/file-tree.js\";\n\n  const component = document.createElement(\"tp-file-tree\");\n  document.body.append(component);\n  component.setNodes([{ kind: \"file\", name: \"notes.txt\", path: \"/notes.txt\", children: [] }]);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "File Tree",
+    "introduction": "The custom `<tp-file-tree>` element displays folders and files as an expandable tree.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Expand or collapse branches to inspect nested items. |\n| Select | Select available links or entries to use the actions provided by the surrounding page. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

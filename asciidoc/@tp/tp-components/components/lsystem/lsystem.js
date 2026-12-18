@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/lsystem2.js";export{e as TpLsystem};

@@ -1,0 +1,133 @@
+{
+  "tagname": "tp-latex",
+  "classname": "TpLatex",
+  "superclass": "TpRenderable",
+  "description": "Renders LaTeX documents, mathematical formulas and TikZ drawings.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-latex><script type=\"tp/latex\">\\section{A first document}\nThe area of a circle is $A=\\pi r^2$.</script></tp-latex>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "src",
+      "description": "URL of a LaTeX document; takes precedence over value and inline source.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "LaTeX source; takes precedence over inline source when present.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-latex-error",
+      "emitted": true,
+      "description": "Emitted when loading or conversion fails.",
+      "detail": "{ message: string }"
+    },
+    {
+      "name": "tp-latex-rendered",
+      "emitted": true,
+      "description": "Emitted after document conversion. Nested formulas and figures may still be rendering.",
+      "detail": "{ html: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-latex-listing-tab-size",
+      "default": "2",
+      "description": "Width of a tab character in a LaTeX code listing, measured in spaces."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-biblio",
+      "summary": "Defines a hidden bibliography entry for reference tooltips and generated lists."
+    },
+    {
+      "name": "tp-code-editor",
+      "summary": "CodeMirror-based code editor component."
+    },
+    {
+      "name": "tp-listof",
+      "summary": "Builds a list of reference entries or links to labelled document elements."
+    },
+    {
+      "name": "tp-math",
+      "summary": "Displays mathematical expressions as inline formulas or separate equations."
+    },
+    {
+      "name": "tp-ref",
+      "summary": "Displays an inline reference with the corresponding HTML content in a tooltip."
+    },
+    {
+      "name": "tp-theorem",
+      "summary": "Theorems, definitions, examples, remarks and proofs."
+    },
+    {
+      "name": "tp-tikz",
+      "summary": "Compiles TikZ drawings into SVG with Unicode text, colors and directional fading."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-latex",
+      "url": "https://www.npmjs.com/package/@tp/tp-latex",
+      "summary": "LaTeX.js conversion and patched TikZJax assets."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
+      "name": "highlight.js",
+      "url": "https://highlightjs.org/",
+      "summary": "Source-code syntax highlighting."
+    }
+  ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-latex></tp-latex>\n  ```\n\nvalue attribute\n: Set `value` with a source string. An empty value clears the output.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: Use a `script` with `type=\"tp/latex\"` to preserve backslashes and literal source.\n\n  The component also accepts `tp/latex` and `tp/tp-latex`.\n\nexternal file\n: Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.\n\nJavascript API\n: ```js\n  import \"/components/latex/latex.js\";\n\n  const component = document.createElement(\"tp-latex\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/latex\");\n  script.textContent = \"\\\\section{A first document}\\nThe area of a circle is $A=\\\\pi r^2$.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
+  "userHelp": {
+    "displayName": "LaTeX",
+    "introduction": "The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Links and embedded components | Follow document links and use each embedded component’s controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, or the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hierarchy and open its help. |",
+    "keyboard": []
+  }
+}

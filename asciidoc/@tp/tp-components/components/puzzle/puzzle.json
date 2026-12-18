@@ -1,0 +1,237 @@
+{
+  "tagname": "tp-puzzle",
+  "classname": "TpPuzzle",
+  "superclass": "TpRenderable",
+  "description": "Provides an image puzzle with movable and rotatable pieces.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-puzzle src=\"/docs/components/puzzle/examples/landscape.svg\" pieces=\"12\" alt=\"Mountain lake at sunrise\"></tp-puzzle>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "alt",
+      "description": "Description of the image; falls back to the initial img alternative text.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "exact-orientation",
+      "description": "Starts every piece upright instead of randomly rotated; changing it restarts the game.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "pieces",
+      "description": "Exact number of pieces, from 1 to 144. A factor grid is chosen to approximate the image aspect ratio.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "16"
+    },
+    {
+      "name": "shape",
+      "description": "Square, interlocking, equilateral triangle or regular hexagon pieces.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"square\" | \"puzzle\" | \"triangle\" | \"hexagon\"",
+      "default": "\"puzzle\""
+    },
+    {
+      "name": "src",
+      "description": "Image URL (SVG, PNG, WebP or JPEG); overrides an initial img child. Changing it starts a new game.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "cancelInteraction(): void",
+      "inherited": false,
+      "description": "Cancels a drag, dismisses the rotation menu and restores piece focus."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "movePieceBy(id: number, dx: number, dy: number): void",
+      "inherited": false,
+      "description": "Moves a piece by the given horizontal and vertical offsets in board units."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openRotationMenu(id: number, x: number, y: number): void",
+      "inherited": false,
+      "description": "Opens the rotation menu for a piece at viewport coordinates."
+    },
+    {
+      "name": "place(id: number, x: number, y: number, angle?: number): boolean",
+      "inherited": false,
+      "description": "Places a piece in SVG cell units; angles must be multiples of the shape’s rotation step (90° or 60°). Snaps near its solution and clamps to the board."
+    },
+    {
+      "name": "redo(): void",
+      "inherited": false,
+      "description": "Reapplies the most recently undone move."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": false,
+      "description": "Shuffles pieces into the tray and starts a fresh move history."
+    },
+    {
+      "name": "rotate(angle: number, id = this.selected): void",
+      "inherited": false,
+      "description": "Rotates the selected piece by the given angle in degrees."
+    },
+    {
+      "name": "showImage(show = true): void",
+      "inherited": false,
+      "description": "Displays or hides the reference image in the target frame without changing placements."
+    },
+    {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
+    },
+    {
+      "name": "undo(): void",
+      "inherited": false,
+      "description": "Restores the previous accepted move."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-puzzle-change",
+      "emitted": true,
+      "description": "Emitted after a placement, rotation, undo, redo or shuffle; placements are independent copies.",
+      "detail": "{ placements: PuzzlePlacement[]; solved: boolean }"
+    },
+    {
+      "name": "tp-puzzle-complete",
+      "emitted": true,
+      "description": "Emitted when a move first completes the current arrangement.",
+      "detail": "{ placements: PuzzlePlacement[]; solved: boolean }"
+    },
+    {
+      "name": "tp-puzzle-error",
+      "emitted": true,
+      "description": "Emitted when the configuration or image cannot be loaded.",
+      "detail": "{ message: string }"
+    },
+    {
+      "name": "tp-puzzle-load",
+      "emitted": true,
+      "description": "Emitted when the image is loaded and the pieces are ready.",
+      "detail": "{ pieces: number; rows: number; columns: number }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-puzzle-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-puzzle-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    },
+    {
+      "name": "--tp-puzzle-menu-offset",
+      "default": "2px",
+      "description": "Distance between the dropdown and its anchor."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-chronometer",
+      "summary": "Chronometer component with play, pause and stop controls."
+    },
+    {
+      "name": "tp-color",
+      "summary": "Brand color preset controller scoped to the containing element."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-theme",
+      "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [],
+  "initialContent": ":::: tp-tabs\nno content\n: ```html\n  <tp-puzzle></tp-puzzle>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the image directly inside the **`<tp-puzzle>`** element.\n\n  ```html\n  <tp-puzzle pieces=\"12\">\n    <img src=\"/docs/components/puzzle/examples/landscape.svg\" alt=\"Mountain lake at sunrise\">\n  </tp-puzzle>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: Set `src` to an SVG, PNG, WebP or JPEG image. Relative URLs resolve against the containing source document.\n\n  Provide an initial `img` child. Its `src` and `alt` are captured before the game is rendered; explicit component attributes take precedence.\n\nJavascript API\n: ```js\n  import \"/components/puzzle/puzzle.js\";\n\n  const component = document.createElement(\"tp-puzzle\");\n  component.setAttribute(\"src\", \"/docs/components/puzzle/examples/landscape.svg\");\n  component.setAttribute(\"pieces\", \"12\");\n  component.setAttribute(\"alt\", \"Mountain lake at sunrise\");\n  document.body.append(component);\n  ```\n::::",
+  "userHelp": {
+    "displayName": "Puzzle",
+    "introduction": "The custom `<tp-puzzle>` element provides an image puzzle with movable and rotatable pieces.",
+    "interactions": "The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen. Additional game commands remain below the header.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"refresh\"} Reset | Shuffles the puzzle pieces and resets the timer. |\n| :tp-icon:{name=\"undo\"} Undo | Takes back the last move. |\n| :tp-icon:{name=\"redo\"} Redo | Replays the next undone move. Disabled when there is no recorded continuation. |\n| :tp-icon:{name=\"help\"} Help | Opens the dropdown of assistance actions specific to this game. |\n| Help → Show image | Shows or hides the reference image on the board. |\n| Help → Rules of the game | Opens a drawer with the rules of this game. |\n| Chronometer | Displays elapsed play time; starts with play and pauses on completion. Reset clears it. |\n| :tp-icon:{name=\"palette-swatch\"} Color | Changes the brand color of this game only. |\n| :tp-icon:{name=\"sun\"} :tp-icon:{name=\"moon\"} Theme | Changes the light, dark or automatic theme of this game only. |\n| :tp-icon:{name=\"fullscreen\"} :tp-icon:{name=\"fullscreen-exit\"} Fullscreen | Enters or leaves fullscreen for this game. |\n| Drag a piece | Moves it with a mouse, pen or touch. An upright piece snaps near its correct target. |\n| Right-click a piece | Opens its rotation menu at the pointer. |\n| Rotate +90° / Rotate −90° or Rotate +60° / Rotate −60° | Rotates the selected piece clockwise or counterclockwise by 90° (square/interlocking) or 60° (triangle/hexagon), from the menu or toolbar. |\n| Click outside the rotation menu | Closes the menu. |\n\n#### Keyboard interactions\n\n| Key | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Moves focus through controls and pieces. |\n| Arrow keys | Moves the focused piece by 0.05 cell units; hold <kbd>Shift</kbd> for 0.25 units. |\n| <kbd>R</kbd> / <kbd>Shift</kbd>+<kbd>R</kbd> | Rotates the focused piece by ±90° (square/interlocking) or ±60° (triangle/hexagon). |\n| <kbd>ContextMenu</kbd> / <kbd>Shift</kbd>+<kbd>F10</kbd> | Opens the focused piece's rotation menu. |\n| <kbd>Escape</kbd> | Cancels a drag or closes the rotation menu and returns focus to the selected piece. |\n| <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Undoes or redoes a move while a piece is focused. <kbd>Command</kbd> is also accepted. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates a focused toolbar button or menu action. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Opens User help for the component under the pointer, falling back to focus. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Opens contextual component documentation. |",
+    "keyboard": []
+  }
+}

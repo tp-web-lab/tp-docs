@@ -1,0 +1,107 @@
+{
+  "tagname": "tp-lorem-ipsum",
+  "classname": "TpLoremIpsum",
+  "superclass": "TpRenderable",
+  "description": "Generates placeholder sentences, titles, paragraphs or lists.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-lorem-ipsum length=\"1\" words-per-sentence=\"8\" sentences-per-paragraph=\"2\" seed=\"42\"></tp-lorem-ipsum>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "length",
+      "description": "Number or inclusive range of paragraphs or list entries; ignored for title and sentence.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"3-5\""
+    },
+    {
+      "name": "seed",
+      "description": "Integer seed for repeatable output; empty generates fresh random text.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "sentences-per-paragraph",
+      "description": "Number or inclusive range of sentences per paragraph; applies only to p.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"3-6\""
+    },
+    {
+      "name": "type",
+      "description": "Generated structure; title and sentence produce plain text.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"sentence\"|\"title\"|\"p\"|\"dl\"|\"ol\"|\"ul\"",
+      "default": "\"p\""
+    },
+    {
+      "name": "words-per-sentence",
+      "description": "Number or inclusive range of words per sentence or title.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"4-16\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "regenerate(): void",
+      "inherited": false,
+      "description": "Generates new content; the same seed and parameters always reproduce the same output."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-callout",
+      "summary": "Callout component for highlighted contextual content."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-lorem-ipsum></tp-lorem-ipsum>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/lorem-ipsum/lorem-ipsum.js\";\n\n  const component = document.createElement(\"tp-lorem-ipsum\");\n  document.body.append(component);\n  ```\n:::",
+  "userHelp": {
+    "displayName": "Lorem ipsum",
+    "introduction": "The custom `<tp-lorem-ipsum>` element generates placeholder sentences, titles, paragraphs or lists.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Generated text | Read, select or copy the placeholder text. There are no component-specific buttons or gestures. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Generated text | No component-specific keyboard shortcut or extra focus stop. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

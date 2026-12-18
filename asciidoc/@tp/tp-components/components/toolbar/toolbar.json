@@ -1,0 +1,115 @@
+{
+  "tagname": "tp-toolbar",
+  "classname": "TpToolbar",
+  "superclass": "TpRenderable",
+  "description": "Provides a sticky, zoned toolbar for tp-* components.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box padding=\"0\">\n<tp-toolbar>\n  <tp-icon section=\"start\" name=\"home\" aria-label=\"Home\"></tp-icon>\n  <tp-icon section=\"start\" name=\"menu\" aria-label=\"Menu\"></tp-icon>\n  <span section=\"center\">Document</span>\n  <tp-icon section=\"end\" name=\"github\" aria-label=\"GitHub\"></tp-icon>\n  <tp-icon section=\"end\" name=\"settings\" aria-label=\"Settings\"></tp-icon>\n  <tp-icon section=\"end\" name=\"help\" aria-label=\"Help\"></tp-icon>\n</tp-toolbar>\n  <tp-box border-width=\"0\" style=\"min-block-size: 5rem; display: grid; place-items: center\">Document area</tp-box>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "orientation",
+      "description": "`horizontal` (default) or `vertical`.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"horizontal\""
+    },
+    {
+      "name": "placement",
+      "description": "`top` (default for horizontal) | `bottom` | `start` | `end`.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"top (horizontal) / start (vertical)\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "addButtonToSection(button: HTMLElement, section: string): void",
+      "inherited": false,
+      "description": "Moves the supplied element into section start, center or end. Throws if the toolbar is not initialized or the section name is invalid."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-toolbar-divider-size",
+      "default": "2em",
+      "description": "Height of the vertical dividers between toolbar sections and in the document navigation bar."
+    },
+    {
+      "name": "--tp-toolbar-document-logo-height",
+      "default": "2em",
+      "description": "Height of the toolbar logo button."
+    },
+    {
+      "name": "--tp-toolbar-gap",
+      "default": "0.25rem",
+      "description": "Space between the toolbar sections along its main axis."
+    },
+    {
+      "name": "--tp-toolbar-padding",
+      "default": "0.25rem 0.5rem",
+      "description": "Inner spacing around the toolbar content."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Space between controls within a section and around section separators."
+    },
+    {
+      "name": "--tp-toolbar-size",
+      "default": "3rem",
+      "description": "Minimum toolbar thickness: height for a horizontal toolbar, width for a vertical toolbar."
+    },
+    {
+      "name": "--tp-toolbar-z-index",
+      "default": "100",
+      "description": "Stacking level of the sticky toolbar relative to overlapping content."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-toolbar></tp-toolbar>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-toolbar>`** element.\n\n  ```html\n  <tp-toolbar>\n    <tp-icon section=\"start\" name=\"home\" aria-label=\"Home\"></tp-icon>\n    <tp-icon section=\"start\" name=\"menu\" aria-label=\"Menu\"></tp-icon>\n    <span section=\"center\">Document</span>\n    <tp-icon section=\"end\" name=\"github\" aria-label=\"GitHub\"></tp-icon>\n    <tp-icon section=\"end\" name=\"settings\" aria-label=\"Settings\"></tp-icon>\n    <tp-icon section=\"end\" name=\"help\" aria-label=\"Help\"></tp-icon>\n  </tp-toolbar>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/toolbar/toolbar.js\";\n  import \"/components/icon/icon.js\";\n\n  const component = document.createElement(\"tp-toolbar\");\n  const icon = document.createElement(\"tp-icon\");\n  icon.setAttribute(\"section\", \"start\");\n  icon.setAttribute(\"name\", \"home\");\n  icon.setAttribute(\"aria-label\", \"Home\");\n  component.append(icon);\n  const icon2 = document.createElement(\"tp-icon\");\n  icon2.setAttribute(\"section\", \"start\");\n  icon2.setAttribute(\"name\", \"menu\");\n  icon2.setAttribute(\"aria-label\", \"Menu\");\n  component.append(icon2);\n  const span = document.createElement(\"span\");\n  span.setAttribute(\"section\", \"center\");\n  span.textContent = \"Document\";\n  component.append(span);\n  const icon3 = document.createElement(\"tp-icon\");\n  icon3.setAttribute(\"section\", \"end\");\n  icon3.setAttribute(\"name\", \"github\");\n  icon3.setAttribute(\"aria-label\", \"GitHub\");\n  component.append(icon3);\n  const icon4 = document.createElement(\"tp-icon\");\n  icon4.setAttribute(\"section\", \"end\");\n  icon4.setAttribute(\"name\", \"settings\");\n  icon4.setAttribute(\"aria-label\", \"Settings\");\n  component.append(icon4);\n  const icon5 = document.createElement(\"tp-icon\");\n  icon5.setAttribute(\"section\", \"end\");\n  icon5.setAttribute(\"name\", \"help\");\n  icon5.setAttribute(\"aria-label\", \"Help\");\n  component.append(icon5);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Toolbar",
+    "introduction": "The custom `<tp-toolbar>` element provides a sticky, zoned toolbar for tp-* components.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | This component organizes or presents content. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| Embedded controls, when present | Use their normal keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

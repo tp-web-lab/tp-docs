@@ -1,0 +1,2 @@
+import{TpPlaygroundQuestion as e}from"../playground-question/playground-question.js";import{TpPrologPlayground as t}from"../prolog-playground/prolog-playground.js";var n=class extends e{createPlayground(){return new t}};customElements.get(`tp-prolog-playground-question`)||customElements.define(`tp-prolog-playground-question`,n);export{n as TpPrologPlaygroundQuestion};
+//# sourceMappingURL=prolog-playground-question.js.map

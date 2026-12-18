@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/sidebar2.js";export{e as TpSidebar};

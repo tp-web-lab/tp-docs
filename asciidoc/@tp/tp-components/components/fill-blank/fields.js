@@ -1,0 +1,2 @@
+function e(e){return Array.from(e.querySelectorAll(`input, textarea, select, tp-blank, tp-mathfield`)).filter(e=>e.localName===`tp-blank`||e.localName===`tp-mathfield`&&!e.closest(`tp-blank`)||(e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement)&&!e.closest(`tp-blank, tp-mathfield`)&&!e.hasAttribute(`data-tp-numberfield-submission`))}export{e as getBlankFields};
+//# sourceMappingURL=fields.js.map

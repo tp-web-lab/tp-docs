@@ -1,0 +1,1 @@
+|`caption` |Asciidoctor.js |Overrides the caption prefix on one block. Use `caption=""` to suppress the built-in prefix when TP supplies the number.

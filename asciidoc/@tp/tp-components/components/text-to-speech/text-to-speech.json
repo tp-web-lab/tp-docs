@@ -1,0 +1,314 @@
+{
+  "tagname": "tp-text-to-speech",
+  "classname": "TpTextToSpeech",
+  "superclass": "TpRenderable",
+  "description": "Reads text aloud.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-text-to-speech lang=\"en-GB\" show-text=\"\">\n  <script type=\"tp/txt\">\n    Welcome to tp-components. This example uses the browser speech synthesis service.\n  </script>\n</tp-text-to-speech>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "autoplay",
+      "description": "Starts reading after the source is loaded when browser policy permits it.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "for",
+      "description": "ID of an element supplying readable text; overrides local sources and synchronizes word boundaries when the target is tp-typewriting.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "legend",
+      "description": "Caption of the fieldset surrounding the controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Text to speech\""
+    },
+    {
+      "name": "lite",
+      "description": "Replaces playback controls with a single speak/stop icon button.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "pause-after-colon",
+      "description": "Additional silence in milliseconds after colons at a word boundary; zero preserves browser prosody without adding a timer.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "400"
+    },
+    {
+      "name": "pause-after-comma",
+      "description": "Additional silence in milliseconds after commas at a word boundary; zero preserves browser prosody without adding a timer.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "200"
+    },
+    {
+      "name": "pause-after-semicolon",
+      "description": "Additional silence in milliseconds after semicolons at a word boundary; zero preserves browser prosody without adding a timer.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "400"
+    },
+    {
+      "name": "pause-after-sentence",
+      "description": "Additional silence in milliseconds after sentence punctuation (. ! ? and ellipses) at a word boundary; zero preserves browser prosody without adding a timer.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "600"
+    },
+    {
+      "name": "pause-between-lines",
+      "description": "Silence in milliseconds between nonempty lines; an explicit [pause=...] overrides it at a line boundary.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "name": "pause-per-blank-line",
+      "description": "Additional milliseconds for each blank or whitespace-only line between spoken passages; consecutive blank lines accumulate.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1000"
+    },
+    {
+      "name": "pitch",
+      "description": "Speech pitch from 0 to 2.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "rate",
+      "description": "Speech rate from 0.1 to 10.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "show-text",
+      "description": "Displays the source text alongside the playback controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Text file loaded relative to the containing document.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Text supplied directly as an attribute.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "voice",
+      "description": "Preferred installed voice name or language tag.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "volume",
+      "description": "Speech volume from 0 to 1.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pause(): void",
+      "inherited": false,
+      "description": "Pauses speech or a scheduled silence."
+    },
+    {
+      "name": "resume(): void",
+      "inherited": false,
+      "description": "Resumes speech or the remainder of a scheduled silence."
+    },
+    {
+      "name": "speak(): Promise<void>",
+      "inherited": false,
+      "description": "Uses the browser's voice for the language unless a voice is explicitly requested."
+    },
+    {
+      "name": "stop(): void",
+      "inherited": false,
+      "description": "Cancels speech, queued segments and scheduled silence."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-text-to-speech-end",
+      "emitted": true,
+      "description": "Emitted when the complete reading finishes.",
+      "detail": "{ text: string }"
+    },
+    {
+      "name": "tp-text-to-speech-error",
+      "emitted": true,
+      "description": "Emitted when loading or speech synthesis fails.",
+      "detail": "{ error: string }"
+    },
+    {
+      "name": "tp-text-to-speech-pause",
+      "emitted": true,
+      "description": "Emitted when active playback is paused.",
+      "detail": "{ }"
+    },
+    {
+      "name": "tp-text-to-speech-ready",
+      "emitted": true,
+      "description": "Emitted when the current source is loaded and the controls are ready.",
+      "detail": "{ }"
+    },
+    {
+      "name": "tp-text-to-speech-resume",
+      "emitted": true,
+      "description": "Emitted when paused playback resumes.",
+      "detail": "{ }"
+    },
+    {
+      "name": "tp-text-to-speech-start",
+      "emitted": true,
+      "description": "Emitted when speech starts.",
+      "detail": "{ text: string }"
+    },
+    {
+      "name": "tp-text-to-speech-stop",
+      "emitted": true,
+      "description": "Emitted when active playback is cancelled, including source changes.",
+      "detail": "{ }"
+    },
+    {
+      "name": "tp-text-to-speech-trigger",
+      "emitted": true,
+      "description": "Emitted when a named trigger command is reached during playback; commands are never spoken or shown.",
+      "detail": "{ name: string; offset: number }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-dropdown-available-height",
+      "default": "100dvh",
+      "description": "Available vertical space for the scrollable menu."
+    },
+    {
+      "name": "--tp-dropdown-padding",
+      "default": ".25rem",
+      "description": "Padding around the dropdown menu."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-button-group",
+      "summary": "Button group component for organizing multiple buttons."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-typewriting",
+      "summary": "Progressively reveals text one letter or one word at a time."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-text-to-speech></tp-text-to-speech>\n  ```\n\nvalue attribute\n: ```html\n  <tp-text-to-speech value=\"Welcome to tp-components. This example uses the browser speech synthesis service.\"></tp-text-to-speech>\n  ```\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-text-to-speech lang=\"en-GB\" show-text=\"\">\n    <script type=\"tp/txt\">\n      Welcome to tp-components. This example uses the browser speech synthesis service.\n    </script>\n  </tp-text-to-speech>\n  ```\n\n  The component also accepts `tp/text-to-speech` and `tp/tp-text-to-speech`.\n\nexternal file\n: ```html\n  <tp-text-to-speech src=\"/docs/components/text-to-speech/examples/initial-content.txt\"></tp-text-to-speech>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/text-to-speech/text-to-speech.js\";\n\n  const component = document.createElement(\"tp-text-to-speech\");\n  component.setAttribute(\"lang\", \"en-GB\");\n  component.setAttribute(\"show-text\", \"\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/txt\");\n  script.textContent = \"Welcome to tp-components. This example uses the browser speech synthesis service.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
+  "userHelp": {
+    "displayName": "Text to speech",
+    "introduction": "The custom `<tp-text-to-speech>` element reads text aloud.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"speakerphone-off\" size=\"2em\"} :tp-icon:{name=\"speakerphone\" library=\"tp\" size=\"2em\"} Speak | Start reading the text aloud. |\n| Pause | Suspend speech or freeze the remaining scheduled silence. |\n| Resume | Continue paused speech or the remaining silence. |\n| :tp-icon:{name=\"speakerphone\" size=\"2em\"} :tp-icon:{name=\"speakerphone-off\" size=\"2em\"} Stop | End reading and cancel pending segments or pauses. |\n| Settings | Choose a voice for the text language; scroll the voice list when it exceeds the available space; Automatic lets the browser choose. Changing the voice stops reading. |\n| Compact speaker / stop button | Start or stop reading. Pause, Resume and voice settings are not available in this presentation. |\n| Status | Indicates whether speech is ready, playing, paused or unavailable. Voice availability depends on the browser and operating system. |\n| :tp-icon:{name=\"settings\" size=\"2em\"} Text-to-speech controls | Text-to-speech controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Activates the native button inside each tp-button control."
+      }
+    ]
+  }
+}

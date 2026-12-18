@@ -1,0 +1,314 @@
+{
+  "tagname": "tp-mathfield",
+  "classname": "TpMathfield",
+  "superclass": "TpRenderable",
+  "description": "Provides a mathematical expression field with live LaTeX or AsciiMath rendering.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-mathfield label=\"Formula\" value=\"E = mc^2\" clearable=\"\"></tp-mathfield>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "autocomplete",
+      "description": "Native autocomplete hint.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "clearable",
+      "description": "Shows the clear button; it is disabled when empty, readonly or disabled.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "copy-code",
+      "description": "Shows copy buttons for the current value (and rendered SVG for mathematical fields).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the field.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "label",
+      "description": "Visible label associated with the editing field.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "label-position",
+      "description": "Label position (`top`, `bottom`, `start`, or `end`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"top\""
+    },
+    {
+      "name": "mathlive",
+      "description": "Offers a visual MathLive editor in LaTeX mode, loaded on first opening.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Mathematical notation (`latexmath` or `asciimath`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"latexmath\""
+    },
+    {
+      "name": "multiline",
+      "description": "Uses a multiline editor and display-style rendering.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "name",
+      "description": "Name submitted with the containing form; defaults to the initial inline content when omitted.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "placeholder",
+      "description": "Placeholder shown while the field is empty; defaults to the active notation mode.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Type LaTeX formula...\""
+    },
+    {
+      "name": "preview",
+      "description": "Opens the rendered MathJax preview panel.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents value editing.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "required",
+      "description": "Marks the field as required.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "rows",
+      "description": "Minimum number of rows in multiline mode.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "3"
+    },
+    {
+      "name": "value",
+      "description": "Mathematical expression source.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "clear(): void",
+      "inherited": false,
+      "description": "Clears the expression and emits `input`, `change`, and `tp-mathfield-clear`."
+    },
+    {
+      "name": "closeVisualEditor(): void",
+      "inherited": false,
+      "description": "Closes the visual math editor."
+    },
+    {
+      "name": "focus(options?: FocusOptions): void",
+      "inherited": false,
+      "description": "Focuses the expression editor."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": false,
+      "description": "Returns the mathematical expression source."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openVisualEditor(): Promise<void>",
+      "inherited": false,
+      "description": "Opens the visual math editor for the current expression."
+    },
+    {
+      "name": "selectMode(mode: TpMathfieldMode): void",
+      "inherited": false,
+      "description": "Selects a math notation, closes the menu and emits change unless readonly or disabled."
+    },
+    {
+      "name": "toggleModeMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the notation menu unless disabled or readonly."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "emitted": false,
+      "description": "Emitted when the expression is committed or a different notation is selected in the menu.",
+      "detail": "void"
+    },
+    {
+      "name": "input",
+      "emitted": false,
+      "description": "Emitted when the expression changes while editing.",
+      "detail": "void"
+    },
+    {
+      "name": "tp-mathfield-clear",
+      "emitted": true,
+      "description": "Emitted after the embedded button clears the expression.",
+      "detail": "void"
+    },
+    {
+      "name": "tp-mathfield-rendered",
+      "emitted": true,
+      "description": "Emitted when the formula preview reports that rendering has finished; mode is the input notation and value is the current expression.",
+      "detail": "{ mode: \"latexmath\" | \"asciimath\"; value: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-mathfield-inline-size",
+      "default": "28rem",
+      "description": "Preferred width of the math editor, limited by available space; also caps the multiline component width."
+    },
+    {
+      "name": "--tp-mathfield-preview-background",
+      "default": "Canvas",
+      "description": "Background color of the rendered formula preview."
+    },
+    {
+      "name": "--tp-mathfield-preview-border-color",
+      "default": "var(--tp-neutral-stroke-soft)",
+      "description": "Border color of the rendered formula preview."
+    },
+    {
+      "name": "--tp-mathfield-preview-padding",
+      "default": "0.75rem",
+      "description": "Inner spacing around the rendered formula preview."
+    },
+    {
+      "name": "--tp-textfield-padding-inline",
+      "default": "0.75em",
+      "description": "Horizontal padding inside the input."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-copy-code",
+      "summary": "Copy-to-clipboard button component."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
+      "name": "MathLive",
+      "url": "https://mathlive.io/",
+      "summary": "Visual LaTeX editing and mathematical keyboard, loaded on demand."
+    },
+    {
+      "name": "MathJax",
+      "url": "https://www.mathjax.org/",
+      "summary": "Mathematical notation rendering."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-mathfield></tp-mathfield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-mathfield value=\"E = mc^2\"></tp-mathfield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/mathfield/mathfield.js\";\n\n  const component = document.createElement(\"tp-mathfield\");\n  component.setAttribute(\"label\", \"Formula\");\n  component.setAttribute(\"value\", \"E = mc^2\");\n  component.setAttribute(\"clearable\", \"\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Math field",
+    "introduction": "The custom `<tp-mathfield>` element provides a mathematical expression field with live LaTeX or AsciiMath rendering.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Pencil / crossed-out pencil | Open or close the visual LaTeX editor when available. Its keyboard button opens the mathematical keyboard. |\n| Mathfield mark | Open the notation menu; choose latexmath or asciimath. A check identifies the active mode. |\n| Using the component | Use the trailing clear button when available to remove the expression. |\n| Using the component | A required-field marker means an answer is needed. |\n| Using the component | When enabled, the formula copy button copies the mathematical source. |\n| Using the component | Eye opens or closes the rendered preview; when enabled, its copy button copies the rendered SVG. |\n| :tp-icon:{name=\"eye-outline\" size=\"2em\"} Show preview | Show preview. |\n| :tp-icon:{name=\"pencil-off\" size=\"2em\"} :tp-icon:{name=\"pencil\" size=\"2em\"} Close visual editor | Close visual editor. |\n| :tp-icon:{name=\"pencil-off\" size=\"2em\"} :tp-icon:{name=\"pencil\" size=\"2em\"} Edit visually | Edit visually. |\n| :tp-icon:{name=\"copy\" size=\"2em\"} Copy code | Copy the associated code. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on the mathfield mark | Open the notation menu. Use <kbd>Up</kbd> / <kbd>Down</kbd> to navigate, <kbd>Enter</kbd> / <kbd>Space</kbd> to select, and <kbd>Escape</kbd> to close it. |\n| <kbd>Escape</kbd> in the visual editor | Close the editor when no internal menu consumes <kbd>Escape</kbd>. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on the pencil | Open the visual LaTeX editor. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Typing | <kbd>Enter</kbd> or edit the value using the field controls; read-only and disabled fields cannot be edited. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Clear | Activate the clear button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

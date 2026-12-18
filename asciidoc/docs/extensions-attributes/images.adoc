@@ -1,0 +1,8 @@
+|`image-angle` |TP |Rotates the image in degrees. Positive angles turn it counterclockwise.
+|`image-scale` |TP |Scales the image by a positive factor.
+|`image-origin` |TP |Sets the pivot point for transformations.
+|`image-trim` |TP |Specifies how much to trim from the left, bottom, right and top, in that order.
+|`image-clip` |TP |Clips the image to the trimmed area.
+|`image-fit` |TP |Controls how the image fits inside its box.
+|`image-transform` |TP |Applies a sequence of 2D or 3D transformations in the specified order.
+|`image-attributes` |TP |Adds HTML image attributes such as `loading` or `srcset` using percent-encoded JSON.

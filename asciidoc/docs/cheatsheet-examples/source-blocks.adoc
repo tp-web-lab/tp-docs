@@ -1,0 +1,5 @@
+[source.tp-dark,javascript]
+----
+const message = "Hello";
+console.log(message);
+----

@@ -1,0 +1,99 @@
+{
+  "tagname": "tp-menu",
+  "classname": "TpMenu",
+  "superclass": "TpRenderable",
+  "description": "Turns a nested list into a keyboard-accessible menu.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-menu>\n  <ul>\n    <li><a href=\"/#/components/button/index.md\">Buttons</a></li>\n    <li><a href=\"/#/components/tabs/index.md\">Tabs</a></li>\n    <li><a href=\"/#/components/tree/index.md\">Trees</a></li>\n  </ul>\n</tp-menu>\n<script src=\"/docs/components/menu/examples/navigation.js\"></script>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "orientation",
+      "description": "Root menu orientation (`horizontal` or `vertical`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"vertical\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "closeAll(): void",
+      "inherited": false,
+      "description": "Closes all expanded submenu items."
+    },
+    {
+      "name": "focusItem(item: HTMLLIElement | undefined): void",
+      "inherited": false,
+      "description": "Moves keyboard focus to a menu item and updates the roving tab stop."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "refresh(): void",
+      "inherited": false,
+      "description": "Refreshes the menu structure after content changes."
+    },
+    {
+      "name": "selectItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Selects a leaf item and emits its selection event."
+    },
+    {
+      "name": "toggleSubmenu(item: HTMLLIElement, focusChild = false, expanded = item.getAttribute(\"aria-expanded\") !== \"true\"): void",
+      "inherited": false,
+      "description": "Opens or closes a submenu, optionally focusing its first child on opening."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-menu-item-select",
+      "emitted": true,
+      "description": "Emitted when a menu item without submenu is selected.",
+      "detail": "{ item: HTMLLIElement }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-menu-gap",
+      "default": "0.25rem",
+      "description": "Gap between root menu items."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-menu></tp-menu>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the unordered list directly inside the **`<tp-menu>`** element.\n\n  ```html\n  <tp-menu>\n    <ul>\n      <li><a href=\"/#/components/button/index.md\">Buttons</a></li>\n      <li><a href=\"/#/components/tabs/index.md\">Tabs</a></li>\n      <li><a href=\"/#/components/tree/index.md\">Trees</a></li>\n    </ul>\n  </tp-menu>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/menu/menu.js\";\n\n  const component = document.createElement(\"tp-menu\");\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  const a = document.createElement(\"a\");\n  a.setAttribute(\"href\", \"/#/components/button/index.md\");\n  a.textContent = \"Buttons\";\n  li.append(a);\n  ul.append(li);\n  const li2 = document.createElement(\"li\");\n  const a2 = document.createElement(\"a\");\n  a2.setAttribute(\"href\", \"/#/components/tabs/index.md\");\n  a2.textContent = \"Tabs\";\n  li2.append(a2);\n  ul.append(li2);\n  const li3 = document.createElement(\"li\");\n  const a3 = document.createElement(\"a\");\n  a3.setAttribute(\"href\", \"/#/components/tree/index.md\");\n  a3.textContent = \"Trees\";\n  li3.append(a3);\n  ul.append(li3);\n  component.append(ul);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Menu",
+    "introduction": "The custom `<tp-menu>` element turns a nested list into a keyboard-accessible menu.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Open a menu branch to reveal its entries, then choose an available action or link. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>←</kbd> / <kbd>→</kbd> in a horizontal menu, <kbd>↑</kbd> / <kbd>↓</kbd> in a vertical menu | Focus the preceding or following item. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused action or link, or open or close its submenu. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

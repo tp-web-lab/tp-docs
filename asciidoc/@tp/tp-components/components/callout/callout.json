@@ -1,0 +1,189 @@
+{
+  "tagname": "tp-callout",
+  "classname": "TpCallout",
+  "superclass": "TpRenderable",
+  "description": "Highlights a short message with an optional heading, icon and close button.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-callout variant=\"info\" heading=\"Information\">\n  The workshop starts at 9:00.\n</tp-callout>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "closable",
+      "description": "Shows a close button.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "heading",
+      "description": "Optional heading displayed above the content.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "icon",
+      "description": "Optional icon displayed before the heading.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "library",
+      "description": "Optional icon library used by `icon`.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "outlined",
+      "description": "Removes the filled background.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "title",
+      "description": "Native title text observed for authored callouts.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "variant",
+      "description": "Visual variant (`success`, `danger`, `warning`, `info`, `neutral`, or `brand`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpVariantType",
+      "default": "neutral"
+    }
+  ],
+  "methods": [
+    {
+      "name": "closeCallout(): void",
+      "inherited": false,
+      "description": "Dismisses the callout and emits its close notification."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "toast(delay = 3000): void",
+      "inherited": false,
+      "description": "Shows the callout as a status toast and closes it after delay milliseconds. A zero or negative delay keeps it open; calling again replaces the previous timeout."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-callout-accent",
+      "default": "var(--tp-neutral-text-colorful)",
+      "description": "Variant-dependent color of both inline borders."
+    },
+    {
+      "name": "--tp-callout-background",
+      "default": "var(--tp-neutral-fill-softer)",
+      "description": "Background color of the callout; depends on variant and appearance."
+    },
+    {
+      "name": "--tp-callout-border-color",
+      "default": "var(--tp-neutral-stroke-soft)",
+      "description": "Color of the thin block-start and block-end borders."
+    },
+    {
+      "name": "--tp-callout-border-width",
+      "default": "4px",
+      "description": "Thickness of both inline borders."
+    },
+    {
+      "name": "--tp-callout-foreground",
+      "default": "var(--tp-text-body)",
+      "description": "Text color of the heading and body."
+    },
+    {
+      "name": "--tp-callout-heading-font-size",
+      "default": "1rem",
+      "description": "Font size of the callout heading."
+    },
+    {
+      "name": "--tp-callout-heading-gap",
+      "default": "0.625rem",
+      "description": "Space between the heading and body."
+    },
+    {
+      "name": "--tp-callout-padding-block",
+      "default": "0.875rem",
+      "description": "Inner spacing above and below the callout content."
+    },
+    {
+      "name": "--tp-callout-padding-inline",
+      "default": "1rem",
+      "description": "Inner spacing before and after the callout content."
+    },
+    {
+      "name": "--tp-callout-radius",
+      "default": "0.75rem",
+      "description": "Corner radius of the callout panel."
+    },
+    {
+      "name": "--tp-callout-size",
+      "default": "1.75em",
+      "description": "Width and height of the heading icon."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-callout></tp-callout>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: To highlight a fragment of HTML, simply wrap it in the **`<tp-callout>`** element.\n\n  ```html\n  <tp-callout>\n    <p>Here is a paragraph enclosed within the <code>tp-callout</code> element.</p>\n  </tp-callout>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/callout/callout.js\";\n\n  const component = document.createElement(\"tp-callout\");\n  component.setAttribute(\"variant\", \"info\");\n  component.setAttribute(\"heading\", \"Information\");\n  component.textContent = \"The workshop starts at 9:00.\";\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Callout",
+    "introduction": "The custom `<tp-callout>` element highlights a short message with an optional heading, icon and close button.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Message | Read the highlighted information. |\n| Close, when shown | Dismiss the message. |\n| :tp-icon:{name=\"close\" size=\"2em\"} Close callout | Close callout. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the Close button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

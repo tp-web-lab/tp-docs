@@ -1,0 +1,4 @@
+An inline image:/tp-docs/asciidoc/docs/cheatsheet-examples/shapes.svg[Shapes,24,24] in a sentence.
+
+.Geometric shapes
+image::/tp-docs/asciidoc/docs/cheatsheet-examples/shapes.svg[Shapes,160]

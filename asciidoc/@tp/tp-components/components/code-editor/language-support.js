@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n,t as r}from"../../chunks/language-support.js";export{r as getCatalogLanguageFromFilename,t as getLanguageFileExtension,n as getLoadedLanguageSupport,e as loadLanguageSupport};

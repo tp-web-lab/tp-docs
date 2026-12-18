@@ -1,0 +1,71 @@
+{
+  "tagname": "tp-mask",
+  "classname": "TpMask",
+  "superclass": "TpRenderable",
+  "description": "Hides an anchored element and displays its own message in its place while active.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-textfield id=\"mask-answer\" label=\"Answer\" value=\"Thursday\" clearable=\"\"></tp-textfield>\n<tp-mask anchor=\"#mask-answer\" active=\"\">The answer is hidden until the review.</tp-mask>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "active",
+      "description": "Hides the target and displays the mask content in its place.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "anchor",
+      "description": "CSS selector of the element to mask in the same document.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-mask></tp-mask>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-mask>`** element.\n\n  ```html\n  <tp-textfield id=\"mask-answer\" label=\"Answer\" value=\"Thursday\" clearable=\"\"></tp-textfield>\n  <tp-mask anchor=\"#mask-answer\" active=\"\">The answer is hidden until the review.</tp-mask>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/textfield/textfield.js\";\n  import \"/components/mask/mask.js\";\n\n  const textfield = document.createElement(\"tp-textfield\");\n  textfield.setAttribute(\"id\", \"mask-answer\");\n  textfield.setAttribute(\"label\", \"Answer\");\n  textfield.setAttribute(\"value\", \"Thursday\");\n  textfield.setAttribute(\"clearable\", \"\");\n  const component = document.createElement(\"tp-mask\");\n  component.setAttribute(\"anchor\", \"#mask-answer\");\n  component.setAttribute(\"active\", \"\");\n  component.textContent = \"The answer is hidden until the review.\";\n  document.body.append(textfield, component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Mask",
+    "introduction": "The custom `<tp-mask>` element hides an anchored element and displays its own message in its place while active.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Mask message | Read the replacement message. The hidden target cannot be clicked. |\n| Using the component | There is no built-in dismiss button or component-specific pointer gesture. Author-provided controls may change its state. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Skip the hidden target. Any interactive content supplied in the message remains reachable. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

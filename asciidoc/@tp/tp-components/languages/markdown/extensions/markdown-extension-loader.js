@@ -1,0 +1,2 @@
+async function e(e){let t=await import(e),n=t.default??t;if(typeof n!=`function`)throw Error(`Invalid Markdown extension: ${e}`);return n}export{e as loadMarkdownExtension};
+//# sourceMappingURL=markdown-extension-loader.js.map

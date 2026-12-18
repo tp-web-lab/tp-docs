@@ -1,0 +1,200 @@
+{
+  "tagname": "tp-filesystem",
+  "classname": "TpFilesystem",
+  "superclass": "TpRenderable",
+  "description": "Organizes project files and folders in an editable tree.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box data-intro-action=\"filesystem\" data-allow-script=\"\">\n  <p>Expand the folders and select a file in this in-memory example.</p>\n  <tp-filesystem></tp-filesystem>\n  <p data-demo-status=\"\" role=\"status\">Select a file to see its path.</p>\n  <script src=\"/docs/components/_shared/introduction-actions.js\"></script>\n</tp-box>"
+    }
+  ],
+  "attributes": [],
+  "methods": [
+    {
+      "name": "addFile(file: TpFile): void",
+      "inherited": false,
+      "description": "Adds a copied file record and refreshes the tree; a duplicate normalized path is ignored."
+    },
+    {
+      "name": "closeFile(path: string): void",
+      "inherited": false,
+      "description": "Removes path from the open files; if it was active, activates another open file or clears the active path."
+    },
+    {
+      "name": "deleteFile(path: string): void",
+      "inherited": false,
+      "description": "Deletes an existing writable file and clears its open/dirty state; missing or readonly files are unchanged."
+    },
+    {
+      "name": "getActivePath(): string | null",
+      "inherited": false,
+      "description": "Returns the active file path, or null when no file is active."
+    },
+    {
+      "name": "getDirtyPaths(): string[]",
+      "inherited": false,
+      "description": "Returns a new array of paths currently marked as modified."
+    },
+    {
+      "name": "getFiles(): TpFile[]",
+      "inherited": false,
+      "description": "Returns copies of all in-memory file records; modifying the returned array does not update the component."
+    },
+    {
+      "name": "getState(): TpFilesystemState",
+      "inherited": false,
+      "description": "Returns a snapshot of copied files and the current active, open and dirty paths."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "moveFile(oldPath: string, newPath: string): void",
+      "inherited": false,
+      "description": "Renames oldPath to newPath using renameFile(), then emits a move notification with the normalized paths."
+    },
+    {
+      "name": "openFile(path: string, emitEvent = true): void",
+      "inherited": false,
+      "description": "Marks an existing file as open and active. Set emitEvent to false to suppress open/active notifications."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "readFile(path: string): string | null",
+      "inherited": false,
+      "description": "Returns the content of the normalized file path, or null when no file exists at that path."
+    },
+    {
+      "name": "renameFile(oldPath: string, newPath: string): void",
+      "inherited": false,
+      "description": "Changes the normalized path of a writable file and updates its tracked states. Missing, readonly or unchanged source paths are ignored."
+    },
+    {
+      "name": "setActivePath(path: string | null, emitEvent = true): void",
+      "inherited": false,
+      "description": "Sets an existing file as active, or clears it with null. Set emitEvent to false to suppress the active-file notification."
+    },
+    {
+      "name": "setDirtyPaths(paths: readonly string[]): void",
+      "inherited": false,
+      "description": "Replaces the set of modified-file paths and refreshes the tree; unknown paths are discarded."
+    },
+    {
+      "name": "setFiles(files: readonly TpFile[]): void",
+      "inherited": false,
+      "description": "Replaces the in-memory files with copies, removes states for missing files, refreshes the tree and emits a change event."
+    },
+    {
+      "name": "setState(state: TpFilesystemState): void",
+      "inherited": false,
+      "description": "Replaces files and active, open and dirty paths together; removes paths that no longer exist, refreshes the tree and emits change."
+    },
+    {
+      "name": "writeFile(path: string, content: string): void",
+      "inherited": false,
+      "description": "Replaces an existing writable file content, marks it dirty and emits write/change events. Missing and readonly files are unchanged."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-filesystem-active",
+      "emitted": true,
+      "description": "Emitted when the active file changes.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-filesystem-add",
+      "emitted": true,
+      "description": "Emitted when a file is added.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-filesystem-change",
+      "emitted": true,
+      "description": "Emitted when the file list changes.",
+      "detail": "{ files: TpFile[] }"
+    },
+    {
+      "name": "tp-filesystem-delete",
+      "emitted": true,
+      "description": "Emitted when a file is deleted.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-filesystem-move",
+      "emitted": true,
+      "description": "Emitted when a file is moved.",
+      "detail": "{ oldPath: string; newPath: string }"
+    },
+    {
+      "name": "tp-filesystem-open",
+      "emitted": true,
+      "description": "Emitted when a file is opened.",
+      "detail": "{ path: string }"
+    },
+    {
+      "name": "tp-filesystem-rename",
+      "emitted": true,
+      "description": "Emitted when a file or directory is renamed.",
+      "detail": "{ oldPath: string; newPath: string }"
+    },
+    {
+      "name": "tp-filesystem-write",
+      "emitted": true,
+      "description": "Emitted when file content is written.",
+      "detail": "{ path: string; content: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-font-family",
+      "default": "system-ui, sans-serif",
+      "description": "Font family used by the file system."
+    },
+    {
+      "name": "--tp-font-size",
+      "default": "1rem",
+      "description": "Font size used by the file system."
+    },
+    {
+      "name": "--tp-line-height",
+      "default": "1.5",
+      "description": "Line height used by the file system."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-file-tree",
+      "summary": "Displays an interactive file and folder tree."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-filesystem></tp-filesystem>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/filesystem/filesystem.js\";\n\n  const component = document.createElement(\"tp-filesystem\");\n  document.body.append(component);\n  component.setFiles([{ path: \"/notes.txt\", language: \"text\", content: \"Meeting notes\" }]);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Filesystem",
+    "introduction": "The custom `<tp-filesystem>` element organizes project files and folders in an editable tree.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Use the file browser to navigate folders and select files. |\n| Using the component | File access may require permission from the browser. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

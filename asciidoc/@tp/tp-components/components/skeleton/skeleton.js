@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/skeleton2.js";export{e as TpSkeleton};

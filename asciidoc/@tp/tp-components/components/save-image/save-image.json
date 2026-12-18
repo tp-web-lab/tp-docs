@@ -1,0 +1,142 @@
+{
+  "tagname": "tp-save-image",
+  "classname": "TpSaveImage",
+  "superclass": "TpRenderable",
+  "description": "Saves an anchored image in several formats.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box>\n  <p>Save this heart icon as an SVG, PNG or WebP image.</p>\n  <tp-icon id=\"intro-save-diagram\" name=\"heart\" size=\"5rem\" aria-label=\"Heart\"></tp-icon>\n  <tp-save-image anchor=\"#intro-save-diagram\" filename=\"heart\"></tp-save-image>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "anchor",
+      "description": "CSS selector of the image or exportable component.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the trigger.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "filename",
+      "description": "Download filename without its extension.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"image\""
+    },
+    {
+      "name": "name",
+      "description": "Icon used by the trigger.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"image-download\""
+    },
+    {
+      "name": "size",
+      "description": "Size preset forwarded to the trigger icon button: xxs, xs, s, m, l, xl or xxl.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"m\""
+    },
+    {
+      "name": "variant",
+      "description": "Color variant forwarded to the trigger icon button: neutral, brand, success, danger, warning or info.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"neutral\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "save(format: TpSaveImageFormat): Promise<void>",
+      "inherited": false,
+      "description": "Saves the anchored image or exportable component as svg, png or webp using filename. Resolves after saving or cancellation; unsupported formats and missing targets reject."
+    },
+    {
+      "name": "toggleMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the export format menu, respecting the disabled state."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-save-image-error",
+      "emitted": true,
+      "description": "Emitted when the target cannot be exported.",
+      "detail": "{ format: \"svg\" | \"png\" | \"webp\"; error: unknown; anchor: string }"
+    },
+    {
+      "name": "tp-save-image-save",
+      "emitted": true,
+      "description": "Emitted after an image has been prepared for download.",
+      "detail": "{ format: \"svg\" | \"png\" | \"webp\"; filename: string; anchor: string; target: Element }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-save-image></tp-save-image>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/icon/icon.js\";\n  import \"/components/save-image/save-image.js\";\n\n  const icon = document.createElement(\"tp-icon\");\n  icon.setAttribute(\"id\", \"heart\");\n  icon.setAttribute(\"name\", \"heart\");\n  const component = document.createElement(\"tp-save-image\");\n  component.setAttribute(\"anchor\", \"#heart\");\n  component.setAttribute(\"filename\", \"heart\");\n  document.body.append(icon, component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Save image",
+    "introduction": "The custom `<tp-save-image>` element saves an anchored image in several formats.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image button | Download the associated image. The browser handles the download. |\n| :tp-icon:{name=\"file-svg\" size=\"2em\"} SVG | SVG. |\n| :tp-icon:{name=\"file-png\" size=\"2em\"} PNG | PNG. |\n| :tp-icon:{name=\"file-webp\" size=\"2em\"} WebP | WebP. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

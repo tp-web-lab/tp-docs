@@ -1,0 +1,4 @@
+[source.tp-dark,ruby]
+----
+include::lib/app.rb[tag=main,indent=0]
+----

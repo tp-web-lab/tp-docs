@@ -1,0 +1,104 @@
+{
+  "tagname": "tp-sidebar",
+  "classname": "TpSidebar",
+  "superclass": "TpRenderable",
+  "description": "Creates a two-column sidebar and content layout.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-sidebar side-width=\"12rem\" gap=\"1rem\">\n  <tp-box><h3>Navigation</h3><p>Overview</p><p>Examples</p></tp-box>\n  <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>\n</tp-sidebar>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "content-width",
+      "description": "Minimum percentage of the container width reserved for the content column. When absent, uses the --tp-sidebar-content-width CSS default.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"50%\""
+    },
+    {
+      "name": "gap",
+      "description": "Gap between sidebar and content. When absent, uses --tp-sidebar-gap, with a fallback of 1rem.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"1rem\""
+    },
+    {
+      "name": "right-sidebar",
+      "description": "Uses the last child as the sidebar instead of the first child.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "side-width",
+      "description": "Preferred sidebar width before flex space is distributed. By default, uses the item's own width or content-based size through --tp-sidebar-side-width.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"auto\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-sidebar-content-width",
+      "default": "50%",
+      "description": "Default content column width."
+    },
+    {
+      "name": "--tp-sidebar-gap",
+      "default": "1rem",
+      "description": "Default gap between sidebar and content."
+    },
+    {
+      "name": "--tp-sidebar-side-width",
+      "default": "auto",
+      "description": "Default sidebar column width."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-sidebar></tp-sidebar>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-sidebar>`** element.\n\n  ```html\n  <tp-sidebar side-width=\"12rem\" gap=\"1rem\">\n    <tp-box><h3>Navigation</h3><p>Overview</p><p>Examples</p></tp-box>\n    <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>\n  </tp-sidebar>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/sidebar/sidebar.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-sidebar\");\n  component.setAttribute(\"side-width\", \"12rem\");\n  component.setAttribute(\"gap\", \"1rem\");\n  const box = document.createElement(\"tp-box\");\n  const h3 = document.createElement(\"h3\");\n  h3.textContent = \"Navigation\";\n  box.append(h3);\n  const p = document.createElement(\"p\");\n  p.textContent = \"Overview\";\n  box.append(p);\n  const p2 = document.createElement(\"p\");\n  p2.textContent = \"Examples\";\n  box.append(p2);\n  component.append(box);\n  const box2 = document.createElement(\"tp-box\");\n  const h32 = document.createElement(\"h3\");\n  h32.textContent = \"Main content\";\n  box2.append(h32);\n  const p3 = document.createElement(\"p\");\n  p3.textContent = \"The sidebar stays beside this content while there is enough space.\";\n  box2.append(p3);\n  component.append(box2);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Sidebar",
+    "introduction": "The custom `<tp-sidebar>` element creates a two-column sidebar and content layout.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read or use the content in the side panel. Any links and controls inside it retain their usual actions. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| Embedded controls, when present | Use their normal keyboard interactions. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

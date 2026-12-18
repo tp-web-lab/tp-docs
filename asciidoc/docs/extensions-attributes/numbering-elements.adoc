@@ -1,0 +1,4 @@
+|`data-numbering` |TP |Selects the counter for an element, for example `exercise` or `example`.
+|`data-numbering-caption` |TP |Marks the direct child that receives the generated label and number.
+|`data-number` |TP |Sets the number for this item. The next item continues from that number.
+|`data-numbering-ref` |TP |References a numbered element by its ID to display its number in another location.

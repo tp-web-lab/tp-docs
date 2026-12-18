@@ -1,0 +1,12 @@
+= List of examples
+
+[h1,data-appendix="true"]
+====
+{doctitle}
+====
+
+Open a section to browse its examples. Select a title to go directly to the example.
+
+[tp-global-listof,selector=".tp-example"]
+====
+====

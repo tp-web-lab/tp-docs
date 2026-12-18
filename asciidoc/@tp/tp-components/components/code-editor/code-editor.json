@@ -1,0 +1,686 @@
+{
+  "tagname": "tp-code-editor",
+  "classname": "TpCodeEditor",
+  "superclass": "TpRenderable",
+  "description": "Displays and edits source code.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-code-editor language=\"javascript\" line-numbers=\"\">\n  <script type=\"tp/javascript\">\nconst greeting = \"Hello, tp-components!\";\nconsole.log(greeting);\n  </script>\n</tp-code-editor>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "dir",
+      "description": "Text direction inherited from HTMLElement (`ltr`, `rtl`, `auto`).",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"inherited\""
+    },
+    {
+      "name": "filename",
+      "description": "Logical filename associated with the current content.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "fold-gutter",
+      "description": "Shows fold markers in the gutter.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "lang",
+      "description": "Language tag inherited from HTMLElement.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"inherited\""
+    },
+    {
+      "name": "language",
+      "description": "Fallback editing language when it cannot be inferred from a `tp/LANGUAGE` script or `src` extension.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "html"
+    },
+    {
+      "name": "line-number-start",
+      "description": "First displayed line number (positive integer). Changes the gutter labels only.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "line-numbers",
+      "description": "Shows line numbers.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "placeholder",
+      "description": "Text shown when the editor is empty. Defaults to `Type some LANGUAGE code... or F1 to toggle the toolbar` using the resolved language.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Type some LANGUAGE code... or F1 to toggle the toolbar\""
+    },
+    {
+      "name": "readonly",
+      "description": "Enables read-only mode.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "URL of a source file to load.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "toolbar",
+      "description": "Shows the editor UI panel.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "value",
+      "description": "Initial editor content.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "word-wrap",
+      "description": "Enables soft wrapping.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "methods": [
+    {
+      "name": "copySelection(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the copy editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "cutSelection(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the cut editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "dedent(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the dedent editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "focus(): void",
+      "inherited": false,
+      "description": "Moves focus to the CodeMirror editor."
+    },
+    {
+      "name": "foldCode(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the fold code editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "getContentHeight(): number",
+      "inherited": false,
+      "description": "Returns the computed height required by the current editor content, in pixels."
+    },
+    {
+      "name": "getInitialValue(): string",
+      "inherited": false,
+      "description": "Returns the value currently used as the reset target."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": false,
+      "description": "Returns the current editor content."
+    },
+    {
+      "name": "goToLine(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the goto line editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "indent(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the indent editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "isAllSelected(): boolean",
+      "inherited": false,
+      "description": "Returns whether the main selection covers all nonempty source text."
+    },
+    {
+      "name": "isCursorAtEnd(): boolean",
+      "inherited": false,
+      "description": "Returns `true` when the editor selection is collapsed at the end of the document."
+    },
+    {
+      "name": "isCursorAtStart(): boolean",
+      "inherited": false,
+      "description": "Returns `true` when the editor selection is collapsed at the start of the document."
+    },
+    {
+      "name": "moveToStart(): void",
+      "inherited": false,
+      "description": "Collapses the selection at the start of the source."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openReplace(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the replace editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "openSearch(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the search editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "paste(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the paste editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "redo(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the redo editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "reload(): void",
+      "inherited": false,
+      "description": "Reloads the content from `src`, when a source file is configured."
+    },
+    {
+      "name": "replaceSelection(text: string): void",
+      "inherited": false,
+      "description": "Inserts text at the cursor or replaces the selection as an undoable edit."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": false,
+      "description": "Restores the editor content to the initial value and emits `tp-code-editor-reset`."
+    },
+    {
+      "name": "saveAs(): Promise<void>",
+      "inherited": false,
+      "description": "Opens Save as for the current source, including in read-only mode."
+    },
+    {
+      "name": "selectAll(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the select all editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "setCodeCommentNumbers(owner: object, numbers: readonly number[], comments: ReadonlyMap<number, HTMLElement> = new Map()): void",
+      "inherited": false,
+      "description": "Registers a linked annotation list; an empty array removes only that owner's markers."
+    },
+    {
+      "name": "setInitialValue(value: string): void",
+      "inherited": false,
+      "description": "Sets the value used by `reset()` without changing the current editor content."
+    },
+    {
+      "name": "setValue(code: string): void",
+      "inherited": false,
+      "description": "Replaces the current editor content and stores it as an explicit API-provided value."
+    },
+    {
+      "name": "syncHeightToContent(): void",
+      "inherited": false,
+      "description": "Recomputes the editor height from the current content and panels."
+    },
+    {
+      "name": "toggleBlockComment(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the toggle block comment editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "toggleEditorPanel(moveFocus = true): void",
+      "inherited": false,
+      "description": "Shows or hides the editor panel while the toolbar is visible. Pass false to preserve focus during initialization."
+    },
+    {
+      "name": "toggleGutters(): void",
+      "inherited": false,
+      "description": "Shows or hides editor gutters."
+    },
+    {
+      "name": "toggleKeyboardDropdown(): void",
+      "inherited": false,
+      "description": "Opens or closes the keyboard commands menu."
+    },
+    {
+      "name": "toggleLineComment(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the toggle line comment editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "toggleLineNumbers(): void",
+      "inherited": false,
+      "description": "Shows or hides source line numbers."
+    },
+    {
+      "name": "toggleToolbar(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the toggle toolbar editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "undo(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the undo editor command, retaining its readonly and selection behavior."
+    },
+    {
+      "name": "unfoldCode(): Promise<void>",
+      "inherited": false,
+      "description": "Runs the unfold code editor command, retaining its readonly and selection behavior."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-code-editor-boundary",
+      "emitted": true,
+      "description": "Emitted when keyboard navigation reaches the editor boundary.",
+      "detail": "{ direction: \"before\" | \"after\" }"
+    },
+    {
+      "name": "tp-code-editor-change",
+      "emitted": true,
+      "description": "Emitted when the editor content changes after user input.",
+      "detail": "{ filename: string; value: string }"
+    },
+    {
+      "name": "tp-code-editor-error",
+      "emitted": true,
+      "description": "Emitted when a source loading error occurs.",
+      "detail": "{ message: string }"
+    },
+    {
+      "name": "tp-code-editor-input",
+      "emitted": true,
+      "description": "Emitted on user input.",
+      "detail": "{ filename: string; value: string }"
+    },
+    {
+      "name": "tp-code-editor-load",
+      "emitted": true,
+      "description": "Emitted after the editor source has been resolved and loaded.",
+      "detail": "{ filename: string; source: \"api\" | \"script\" | \"src\" | \"value\"; valueLength: number }"
+    },
+    {
+      "name": "tp-code-editor-ready",
+      "emitted": true,
+      "description": "Emitted when the editor has been initialized.",
+      "detail": "void"
+    },
+    {
+      "name": "tp-code-editor-reset",
+      "emitted": true,
+      "description": "Emitted after `reset()` restores the initial value.",
+      "detail": "{ value: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-code-editor-active-line",
+      "default": "var( --tp-syntax-active-line, color-mix(in srgb, var(--tp-neutral-fill-soft, #e5e7eb) 38%, transparent) )",
+      "description": "Background color of the active editor line."
+    },
+    {
+      "name": "--tp-code-editor-caret",
+      "default": "var(--tp-syntax-caret, var(--tp-text-body, #111827))",
+      "description": "Caret color."
+    },
+    {
+      "name": "--tp-code-editor-comment-marker-size",
+      "default": "1.25em",
+      "description": "Size of numbered editor comment markers."
+    },
+    {
+      "name": "--tp-code-editor-fold-background",
+      "default": "var( --tp-syntax-fold-background, color-mix(in srgb, var(--tp-neutral-fill-soft, #e5e7eb) 70%, transparent) )",
+      "description": "Background color of fold placeholders."
+    },
+    {
+      "name": "--tp-code-editor-foreground",
+      "default": "var(--tp-syntax-foreground, var(--tp-text-body, #111827))",
+      "description": "Main editor text color."
+    },
+    {
+      "name": "--tp-code-editor-gutter-background",
+      "default": "var( --tp-syntax-gutter-background, color-mix(in srgb, var(--tp-neutral-fill-softer, #f3f4f6) 88%, transparent) )",
+      "description": "Gutter background color."
+    },
+    {
+      "name": "--tp-code-editor-gutter-border",
+      "default": "var(--tp-syntax-gutter-border, var(--tp-neutral-stroke-soft, #d1d5db))",
+      "description": "Gutter border color."
+    },
+    {
+      "name": "--tp-code-editor-gutter-foreground",
+      "default": "var(--tp-syntax-gutter-foreground, var(--tp-text-muted, #6b7280))",
+      "description": "Gutter text and marker color."
+    },
+    {
+      "name": "--tp-code-editor-muted",
+      "default": "var(--tp-syntax-muted, var(--tp-text-muted, #6b7280))",
+      "description": "Muted editor text color."
+    },
+    {
+      "name": "--tp-code-editor-selection",
+      "default": "var( --tp-syntax-selection, color-mix(in srgb, var(--tp-brand-fill-mid, #60a5fa) 62%, transparent) )",
+      "description": "Selection background color."
+    },
+    {
+      "name": "--tp-code-editor-surface",
+      "default": "var(--tp-syntax-surface, var(--tp-paper-color, #ffffff))",
+      "description": "Editor surface background color."
+    },
+    {
+      "name": "--tp-code-editor-token-comment",
+      "default": "var(--tp-syntax-token-comment, #6b7280)",
+      "description": "Syntax color for comments."
+    },
+    {
+      "name": "--tp-code-editor-token-function",
+      "default": "var(--tp-syntax-token-function, #1d4ed8)",
+      "description": "Syntax color for function names."
+    },
+    {
+      "name": "--tp-code-editor-token-keyword",
+      "default": "var(--tp-syntax-token-keyword, #2563eb)",
+      "description": "Syntax color for keywords."
+    },
+    {
+      "name": "--tp-code-editor-token-link",
+      "default": "var(--tp-syntax-token-link, #0284c7)",
+      "description": "Syntax color for links."
+    },
+    {
+      "name": "--tp-code-editor-token-number",
+      "default": "var(--tp-syntax-token-number, #7c3aed)",
+      "description": "Syntax color for numbers."
+    },
+    {
+      "name": "--tp-code-editor-token-property",
+      "default": "var(--tp-syntax-token-property, #0f766e)",
+      "description": "Syntax color for properties."
+    },
+    {
+      "name": "--tp-code-editor-token-string",
+      "default": "var(--tp-syntax-token-string, #b45309)",
+      "description": "Syntax color for strings."
+    },
+    {
+      "name": "--tp-code-editor-token-type",
+      "default": "var(--tp-syntax-token-type, #1d4ed8)",
+      "description": "Syntax color for types."
+    },
+    {
+      "name": "--tp-code-editor-token-variable",
+      "default": "var(--tp-syntax-token-variable, #0f766e)",
+      "description": "Syntax color for variables."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-badge",
+      "summary": "Badge component for compact status labels."
+    },
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-copy-code",
+      "summary": "Copy-to-clipboard button component."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-theme",
+      "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-tooltip",
+      "summary": "Tooltip component."
+    }
+  ],
+  "credits": [
+    {
+      "name": "CodeMirror",
+      "url": "https://codemirror.net/",
+      "summary": "Code editing and language support."
+    },
+    {
+      "name": "Lezer",
+      "url": "https://lezer.codemirror.net/",
+      "summary": "Syntax tree highlighting."
+    }
+  ],
+  "initialContent": "::: tp-tabs\nno content\n: ``` html\n  <tp-code-editor></tp-code-editor>\n  ```\n\nvalue attribute\n: ``` html\n  <tp-code-editor value=\"<p>hello, world!</p>\"></tp-code-editor>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ``` html\n  <tp-code-editor>\n    <script type=\"tp/javascript\">\n      console.log('hello, world!');\n    </script>\n  </tp-code-editor>\n  ```\n  Use `tp/language` to select the editing language from the script type.\n\n  With `tp/code-editor` or `tp/tp-code-editor`, set `language` or supply a script filename. A configured `src` takes precedence over `value`, followed by the inline script.\n\nexternal file\n: ``` html\n  <tp-code-editor src=\"/path/to/filename.ext\"></tp-code-editor>\n  ```\n  The file extension specifies the language used.\n\nJavascript API\n: ```js\n  import \"/components/code-editor/code-editor.js\";\n\n  const component = document.createElement(\"tp-code-editor\");\n  component.setAttribute(\"language\", \"javascript\");\n  component.setAttribute(\"value\", \"console.log(42);\");\n  document.body.append(component);\n  ```\n:::",
+  "userHelp": {
+    "commands": [
+      {
+        "button": ":tp-icon:{name=\"keyboard-outline\" size=\"2em\"} Keyboard shortcuts",
+        "description": "Open or close the command palette.",
+        "shortcut": "Mod Shift P"
+      },
+      {
+        "button": ":tp-icon:{name=\"keyboard-f1\" library=\"tp\" size=\"2em\"} Toggle toolbar",
+        "description": "Show or hide the toolbar while the editor is visible.",
+        "shortcut": "F1"
+      },
+      {
+        "button": ":tp-icon:{name=\"keyboard-f2\" library=\"tp\" size=\"2em\"} Toggle editor",
+        "description": "Show or hide the editor while the toolbar is visible.",
+        "shortcut": "F2"
+      },
+      {
+        "button": ":tp-icon:{name=\"file-upload-as\" size=\"2em\"} Save as",
+        "description": "Choose a filename and save the current source code, including in read-only mode.",
+        "shortcut": "Mod S"
+      },
+      {
+        "button": ":tp-icon:{name=\"copy\" size=\"2em\"} Copy code",
+        "description": "Copy the entire editor content, unlike Copy in the palette, which copies the selection.",
+        "shortcut": "—"
+      },
+      {
+        "button": ":tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme",
+        "description": "Choose light, dark or automatic appearance for this editor.",
+        "shortcut": "—"
+      },
+      {
+        "button": ":tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen",
+        "description": "Enter or leave fullscreen for this editor.",
+        "shortcut": "—"
+      },
+      {
+        "button": "Palette: Save as",
+        "description": "Choose a filename and save the current source code.",
+        "shortcut": "Mod S"
+      },
+      {
+        "button": "Palette: Undo",
+        "description": "Reverts the last editor change.",
+        "shortcut": "Mod Z"
+      },
+      {
+        "button": "Palette: Redo",
+        "description": "Reapplies the last reverted editor change.",
+        "shortcut": "Mod Shift Z"
+      },
+      {
+        "button": "Palette: Copy",
+        "description": "Copies the current selection.",
+        "shortcut": "Mod C"
+      },
+      {
+        "button": "Palette: Cut",
+        "description": "Cuts the current selection.",
+        "shortcut": "Mod X"
+      },
+      {
+        "button": "Palette: Paste",
+        "description": "Pastes clipboard text at the current selection.",
+        "shortcut": "Mod V"
+      },
+      {
+        "button": "Palette: Select all",
+        "description": "Selects the whole editor content.",
+        "shortcut": "Mod A"
+      },
+      {
+        "button": "Palette: Fold code",
+        "description": "Folds the current foldable code block.",
+        "shortcut": "Mod Alt ↓"
+      },
+      {
+        "button": "Palette: Unfold code",
+        "description": "Unfolds the current folded code block.",
+        "shortcut": "Mod Alt ↑"
+      },
+      {
+        "button": "Palette: Toggle gutters",
+        "description": "Shows or hides the fold gutter.",
+        "shortcut": "Mod Alt G"
+      },
+      {
+        "button": "Palette: Toggle line numbers",
+        "description": "Shows or hides line numbers.",
+        "shortcut": "Mod Alt L"
+      },
+      {
+        "button": "Palette: Indent",
+        "description": "Indents the current line or selection.",
+        "shortcut": "Tab"
+      },
+      {
+        "button": "Palette: Dedent",
+        "description": "Dedents the current line or selection.",
+        "shortcut": "Shift Tab"
+      },
+      {
+        "button": "Palette: Search",
+        "description": "Opens the search panel.",
+        "shortcut": "Mod F"
+      },
+      {
+        "button": "Palette: Replace",
+        "description": "Opens search and runs replace-next.",
+        "shortcut": "Mod Alt F"
+      },
+      {
+        "button": "Palette: Go to line",
+        "description": "Opens the go-to-line prompt.",
+        "shortcut": "Mod G"
+      },
+      {
+        "button": "Palette: Toggle line comment",
+        "description": "Toggles line comments for the current line or selection.",
+        "shortcut": "Mod Alt C"
+      },
+      {
+        "button": "Palette: Toggle block comment",
+        "description": "Toggles block comments for the current selection.",
+        "shortcut": "Mod Alt B"
+      },
+      {
+        "button": "Palette: Toggle Command Palette",
+        "description": "Opens or closes the command palette.",
+        "shortcut": "Mod Shift P"
+      },
+      {
+        "button": "Palette: Toggle toolbar",
+        "description": "Opens or closes the toolbar.",
+        "shortcut": "F1"
+      },
+      {
+        "button": "Palette: Toggle editor panel",
+        "description": "Shows or hides the editor while the toolbar is visible.",
+        "shortcut": "F2"
+      }
+    ],
+    "displayName": "Code editor",
+    "introduction": "The custom `<tp-code-editor>` element displays and edits source code.",
+    "interactions": "F1 toggles the toolbar while the editor is visible. F2 toggles the editor while the toolbar is visible. Mod means ⌘ on macOS and Ctrl elsewhere; Shift and Alt are shown as ⇧ and ⌥ on macOS.\n\nIn read-only mode, the palette omits editing commands: Undo, Redo, Cut, Paste, Indent, Dedent, Replace, Toggle line comment and Toggle block comment. Reading, selection, copying and navigation remain available.\n\nHover over the editing area or focus it to show the F1 toolbar toggle and Copy code in its upper-right corner. Both controls are visible on touch devices.\n\n#### Mouse interactions\n\n| Control or gesture | Result | Shortcut |\n| --- | --- | --- |\n| Editor text | Click to place the cursor; drag to select text. Editing does not execute the code. |  |\n| Numbered comment marker, when linked to tp-code-comment | Hover to read its formatted explanation in a tooltip. |  |\n| :tp-icon:{name=\"keyboard-outline\" size=\"2em\"} Keyboard shortcuts | Open or close the command palette. | Mod Shift P |\n| :tp-icon:{name=\"keyboard-f1\" library=\"tp\" size=\"2em\"} Toggle toolbar | Show or hide the toolbar while the editor is visible. | F1 |\n| :tp-icon:{name=\"keyboard-f2\" library=\"tp\" size=\"2em\"} Toggle editor | Show or hide the editor while the toolbar is visible. | F2 |\n| :tp-icon:{name=\"file-upload-as\" size=\"2em\"} Save as | Choose a filename and save the current source code, including in read-only mode. | Mod S |\n| :tp-icon:{name=\"copy\" size=\"2em\"} Copy code | Copy the entire editor content, unlike Copy in the palette, which copies the selection. | — |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose light, dark or automatic appearance for this editor. | — |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Enter or leave fullscreen for this editor. | — |\n| Language badge / line and column | Display the current language and cursor position; these are indicators, not buttons. |  |\n| Palette: Save as | Choose a filename and save the current source code. | Mod S |\n| Palette: Undo | Reverts the last editor change. | Mod Z |\n| Palette: Redo | Reapplies the last reverted editor change. | Mod Shift Z |\n| Palette: Copy | Copies the current selection. | Mod C |\n| Palette: Cut | Cuts the current selection. | Mod X |\n| Palette: Paste | Pastes clipboard text at the current selection. | Mod V |\n| Palette: Select all | Selects the whole editor content. | Mod A |\n| Palette: Fold code | Folds the current foldable code block. | Mod Alt ↓ |\n| Palette: Unfold code | Unfolds the current folded code block. | Mod Alt ↑ |\n| Palette: Toggle gutters | Shows or hides the fold gutter. | Mod Alt G |\n| Palette: Toggle line numbers | Shows or hides line numbers. | Mod Alt L |\n| Palette: Indent | Indents the current line or selection. | Tab |\n| Palette: Dedent | Dedents the current line or selection. | Shift Tab |\n| Palette: Search | Opens the search panel. | Mod F |\n| Palette: Replace | Opens search and runs replace-next. | Mod Alt F |\n| Palette: Go to line | Opens the go-to-line prompt. | Mod G |\n| Palette: Toggle line comment | Toggles line comments for the current line or selection. | Mod Alt C |\n| Palette: Toggle block comment | Toggles block comments for the current selection. | Mod Alt B |\n| Palette: Toggle Command Palette | Opens or closes the command palette. | Mod Shift P |\n| Palette: Toggle toolbar | Opens or closes the toolbar. | F1 |\n| Palette: Toggle editor panel | Shows or hides the editor while the toolbar is visible. | F2 |\n| Clipboard permission | Paste may require browser permission. Read-only content cannot be edited. |  |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Cmd</kbd>+<kbd>S</kbd> | Save the current source with a chosen filename instead of saving the browser page. |\n| Typing and cursor movement | Edit text and move the insertion point in the focused editor. Editing is unavailable in read-only mode. |\n| <kbd>Mod</kbd>+<kbd>Z</kbd> | Reverts the last editor change. |\n| <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Reapplies the last reverted editor change. |\n| <kbd>Mod</kbd>+<kbd>C</kbd> | Copies the current selection. |\n| <kbd>Mod</kbd>+<kbd>X</kbd> | Cuts the current selection. |\n| <kbd>Mod</kbd>+<kbd>V</kbd> | Pastes clipboard text at the current selection. |\n| <kbd>Mod</kbd>+<kbd>A</kbd> | Selects the whole editor content. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>↓</kbd> | Folds the current foldable code block. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd> | Unfolds the current folded code block. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | Shows or hides the fold gutter. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> | Shows or hides line numbers. |\n| Focus in readonly mode | The code remains keyboard-focusable for reading, selection and scrolling. |\n| <kbd>Tab</kbd> | Indents the current line or selection. |\n| <kbd>Shift</kbd>+<kbd>Tab</kbd> | Dedents the current line or selection. |\n| <kbd>Mod</kbd>+<kbd>F</kbd> | Opens the search panel. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> | Open the search and replacement panel. |\n| <kbd>Mod</kbd>+<kbd>G</kbd> | Opens the go-to-line prompt. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> | Toggles line comments for the current line or selection. |\n| <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> | Toggles block comments for the current selection. |\n| <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Opens or closes the command palette. |\n| <kbd>F1</kbd> | Show or hide the toolbar while the editor is visible. |\n| <kbd>F2</kbd> | Show or hide the editor while the toolbar is visible. |\n| <kbd>Up</kbd> / <kbd>Down</kbd> in the open palette | Move between commands. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> in the open palette | Activate the focused command. |\n| <kbd>Escape</kbd> in the open palette | Close the palette. |\n| Focus a numbered comment marker / <kbd>Escape</kbd> | Show its explanation / close the tooltip without changing the code. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

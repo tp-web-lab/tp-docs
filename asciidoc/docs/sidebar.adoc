@@ -1,0 +1,9 @@
+:relfilesuffix: .adoc
+
+* xref:cover.adoc[*tp-asciidoc*]
+* xref:usage.adoc[Usage]
+* xref:base.adoc[Base]
+* xref:extensions.adoc[Extensions]
+* xref:appendix-api.adoc[API]
+* xref:appendix-cheatsheet.adoc[Cheat sheet]
+* xref:appendix-examples.adoc[List of examples]

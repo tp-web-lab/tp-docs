@@ -1,0 +1,244 @@
+{
+  "tagname": "tp-button",
+  "classname": "TpButton",
+  "superclass": "TpRenderable",
+  "description": "Provides an action button or navigation link, with configurable appearance and loading feedback.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-button href=\"/#/components/button/index.md#usage\">Read the usage guide</tp-button>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "disabled",
+      "description": "Prevents activation, including link navigation, and marks the control as disabled.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "download",
+      "description": "Suggested download filename when href is set. A nonempty value requests a download; browser and server rules determine whether it is honored.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "href",
+      "description": "Destination URL. A nonempty value renders a link instead of a native button.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "loading",
+      "description": "Displays a loading spinner and prevents activation while present.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "loading-mode",
+      "description": "Spinner layout while loading: replace hides the label; inline keeps the label beside the spinner.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpButtonLoadingMode",
+      "default": "replace"
+    },
+    {
+      "name": "outlined",
+      "description": "Uses an outlined appearance instead of a filled background.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "pill",
+      "description": "Rounds the button ends to form a pill.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "rel",
+      "description": "Space-separated relationship tokens forwarded to the link, for example noopener noreferrer; applies only with href.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "size",
+      "description": "Button size preset: xxs, xs, s, m, l, xl or xxl; controls text size and padding.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpSizeType",
+      "default": "m"
+    },
+    {
+      "name": "target",
+      "description": "Browsing context for href, such as _self, _blank or a named frame; ignored in native button mode.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "type",
+      "description": "Native button action: button, submit or reset; ignored when href makes the control a link.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpButtonNativeType",
+      "default": "button"
+    },
+    {
+      "name": "variant",
+      "description": "Color variant: neutral, brand, success, danger, warning or info.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpVariantType",
+      "default": "neutral"
+    }
+  ],
+  "methods": [
+    {
+      "name": "activate(): void",
+      "inherited": false,
+      "description": "Activates the button or follows its link, unless disabled or loading. Browser permission prompts still require a user gesture."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [
+    {
+      "name": "click",
+      "emitted": false,
+      "description": "Native click event bubbling from the inner button or link when activated by pointer or keyboard; disabled controls suppress activation. This is not a CustomEvent, so there is no custom detail payload.",
+      "detail": "void"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-button-accent",
+      "default": "var(--tp-neutral-text-colorful)",
+      "description": "Accent color used for outlined text and borders, and for the hover border; depends on variant."
+    },
+    {
+      "name": "--tp-button-background",
+      "default": "var(--tp-neutral-fill-loud)",
+      "description": "Background color of the button or link; variant and outlined can change it."
+    },
+    {
+      "name": "--tp-button-border-color",
+      "default": "var(--tp-neutral-stroke-mid)",
+      "description": "Border color of the button or link in its resting state."
+    },
+    {
+      "name": "--tp-button-focus-ring-color",
+      "default": "var(--tp-focus-color)",
+      "description": "Color of the outer ring shown on keyboard focus and hover."
+    },
+    {
+      "name": "--tp-button-font-size",
+      "default": "0.875em",
+      "description": "Font size of the button label; size presets also update this value."
+    },
+    {
+      "name": "--tp-button-foreground",
+      "default": "var(--tp-neutral-text-on-loud)",
+      "description": "Text and icon color of the button or link."
+    },
+    {
+      "name": "--tp-button-outline-background",
+      "default": "var(--tp-neutral-fill-softer)",
+      "description": "Background color of an enabled outlined button on hover."
+    },
+    {
+      "name": "--tp-button-outline-foreground",
+      "default": "var(--tp-neutral-text-on-soft)",
+      "description": "Text color of an enabled outlined button or link on hover. Each variant uses its matching text-on-soft color."
+    },
+    {
+      "name": "--tp-button-padding-block",
+      "default": "0.35em",
+      "description": "Inner spacing above and below the button content."
+    },
+    {
+      "name": "--tp-button-padding-inline",
+      "default": "0.7em",
+      "description": "Inner spacing before and after the button content."
+    },
+    {
+      "name": "--tp-button-radius",
+      "default": "0.5em",
+      "description": "Corner radius of the button or link; pill uses a fully rounded radius."
+    },
+    {
+      "name": "--tp-button-spinner-border-width",
+      "default": "2px",
+      "description": "Stroke thickness of the circular loading indicator."
+    },
+    {
+      "name": "--tp-button-spinner-size",
+      "default": "1em",
+      "description": "Width and height of the circular loading indicator."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-button></tp-button>\n  ```\n\n  Without child text the button has no visible label.\n\nvalue attribute\n: The button takes its label from child text.\n\ninternal HTML\n: Place the content directly inside the **`<tp-button>`** element.\n\n  ```html\n  <tp-button href=\"/#/components/button/index.md#usage\">Read the usage guide</tp-button>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/button/button.js\";\n\n  const component = document.createElement(\"tp-button\");\n  component.setAttribute(\"href\", \"/#/components/button/index.md#usage\");\n  component.textContent = \"Read the usage guide\";\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "commands": [],
+    "displayName": "Button",
+    "introduction": "The custom `<tp-button>` element provides an action button or navigation link, with configurable appearance and loading feedback.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result | Shortcut |\n| --- | --- | --- |\n| <!-- button --> Button | Click to perform the action identified by its label. Disabled controls cannot be activated. |  |\n| <!-- button --> Navigation button | Click to open its destination. |  |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> | Activate the focused button or link. |\n| <kbd>Space</kbd> | Activate a focused action button; links use <kbd>Enter</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Uses the browser's native button activation behavior."
+      }
+    ]
+  }
+}

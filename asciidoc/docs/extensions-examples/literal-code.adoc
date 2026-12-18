@@ -1,0 +1,24 @@
+[source,python,linenums,start=20,role="tp-dark",literal-tail="%20%0A"]
+----
+if ready:
+    print("ready")
+----
+
+*End of the generated code*
+
+[output,id=code-end]
+====
+====
+
+[script,type=module]
+====
+const source = document.querySelector('tp-code-editor[language="python"]').getAttribute('value');
+const tail = source.slice(source.trimEnd().length);
+const lastLine = document.createElement('code');
+const line = source.trimEnd().split('\n').at(-1);
+lastLine.textContent = line.replace(/^ +/, spaces => '·'.repeat(spaces.length));
+const marks = document.createElement('mark');
+marks.textContent = tail.replaceAll(' ', '␠').replaceAll('\t', '⇥').replaceAll('\n', '↵');
+lastLine.append(marks);
+document.getElementById('code-end').replaceChildren(lastLine);
+====

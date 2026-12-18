@@ -1,0 +1,2 @@
+import{TpPlaygroundQuestion as e}from"../playground-question/playground-question.js";import{TpTypescriptPlayground as t}from"../typescript-playground/typescript-playground.js";var n=class extends e{createPlayground(){return new t}};customElements.get(`tp-typescript-playground-question`)||customElements.define(`tp-typescript-playground-question`,n);export{n as TpTypescriptPlaygroundQuestion};
+//# sourceMappingURL=typescript-playground-question.js.map

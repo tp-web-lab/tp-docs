@@ -1,0 +1,262 @@
+{
+  "tagname": "tp-game-life",
+  "classname": "TpGameLife",
+  "superclass": "TpRenderable",
+  "description": "Simulates Conway’s Game of Life on an editable grid.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-game-life preset=\"glider\" label=\"Glider\" cell-size=\"14\"></tp-game-life>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "alive-color",
+      "description": "SVG fill color for living cells.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "autoplay",
+      "description": "Starts automatic generation playback after initialization or reset when present.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "background",
+      "description": "SVG background color behind the grid.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "cell-radius",
+      "description": "Corner radius of each cell in SVG units; negative values are clamped to zero.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "cell-size",
+      "description": "Width and height of each cell in SVG units, clamped to at least 1.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "dead-color",
+      "description": "SVG fill color for dead cells.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "grid-color",
+      "description": "SVG stroke color of the cell grid lines.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "grid-stroke-width",
+      "description": "Width of the grid lines in SVG units, clamped to at least 0.1.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "interval",
+      "description": "Delay between automatic generations in milliseconds, clamped to at least 16.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "label",
+      "description": "Optional title displayed above the game controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "padding",
+      "description": "Space around the grid in SVG units; negative values are clamped to zero.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "preset",
+      "description": "Built-in starting pattern: glider, blinker, toad, beacon or gosper-gun. An inline tp/game-life program takes precedence.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "preset-height",
+      "description": "Positive number of grid rows when using preset; absent or invalid uses that preset's height.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "preset-width",
+      "description": "Positive number of grid columns when using preset; absent or invalid uses that preset's width.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "preset-x",
+      "description": "Integer horizontal offset of the preset pattern in grid cells; defaults to the preset position.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "preset-y",
+      "description": "Integer vertical offset of the preset pattern in grid cells; defaults to the preset position.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "src",
+      "description": "URL of a Game of Life program. Takes precedence over an inline program and a preset.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "steps",
+      "description": "Number of generations to compute before the first display and after reset. Zero or a negative value keeps the starting grid.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "wrap",
+      "description": "Connects opposite grid edges so cells at a boundary interact with cells on the opposite side.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pause(): void",
+      "inherited": false,
+      "description": "Pauses automatic simulation playback."
+    },
+    {
+      "name": "play(): void",
+      "inherited": false,
+      "description": "Starts automatic simulation playback."
+    },
+    {
+      "name": "reset(): Promise<void>",
+      "inherited": false,
+      "description": "Restores the declared simulation program."
+    },
+    {
+      "name": "stepOnce(): void",
+      "inherited": false,
+      "description": "Advances the simulation by one generation."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-button-group",
+      "summary": "Button group component for organizing multiple buttons."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-game-life></tp-game-life>\n  ```\n\n  Supply a preset or a pattern to start the simulation.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-game-life>\n    <script type=\"tp/game-life\">\n      grid width=3 height=3\n      pattern(0,0) {\n        .*.\n        ***\n      }\n    </script>\n  </tp-game-life>\n  ```\n\n  The component also accepts `tp/game-life` and `tp/tp-game-life`.\n\nexternal file\n: ```html\n  <tp-game-life src=\"/docs/components/game-life/examples/blinker.life\"></tp-game-life>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/game-life/game-life.js\";\n\n  const component = document.createElement(\"tp-game-life\");\n  component.setAttribute(\"preset\", \"glider\");\n  component.setAttribute(\"label\", \"Glider\");\n  component.setAttribute(\"cell-size\", \"14\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
+  "userHelp": {
+    "displayName": "Game of Life",
+    "introduction": "The custom `<tp-game-life>` element simulates Conway’s Game of Life on an editable grid.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Toggle cells to prepare a pattern. |\n| Using the component | Step advances one generation; Play starts continuous evolution and changes to Pause. |\n| Using the component | Reset restores the starting state. |\n| <!-- button --> Play / Pause | Starts or pauses the simulation. |\n| <!-- button --> Step | Advances the simulation by one generation. |\n| <!-- button --> Reset | Restores the initial pattern. |\n| <!-- button --> Download | Saves the current pattern as a file. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

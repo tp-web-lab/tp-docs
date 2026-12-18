@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using tp-adocviewer in HTML</title>
+<style>
+  html { font-size: 125% }
+  select, button { font-size: inherit }
+  pre { font-size: 1rem }
+</style>
+<script type="module">
+  import 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm'; // <1>
+</script>
+<tp-adocviewer layout="both" allow-script> <!-- <2> -->
+  <script type="text/asciidoc">
+[button,id=increment,type=button]#Add one#
+[output,id=count,for="increment reset",style="font-weight:bold"]#0#
+[button,id=reset,type=button]#Reset#
+
+[script]
+====
+const increment = document.getElementById('increment');
+const reset = document.getElementById('reset');
+const count = document.getElementById('count');
+increment.addEventListener('click', () => {
+  count.value = Number(count.value) + 1;
+});
+reset.addEventListener('click', () => {
+  count.value = 0;
+});
+====
+  </script> <!-- <3> -->
+</tp-adocviewer>
+</html>

@@ -1,0 +1,2 @@
+import{t as e}from"../../chunks/notebook2.js";var t=class extends e{connectedCallback(){this.hasAttribute(`language`)||this.setAttribute(`language`,`sql`),super.connectedCallback()}};customElements.get(`tp-sql-notebook`)||customElements.define(`tp-sql-notebook`,t);export{t as TpSqlNotebook};
+//# sourceMappingURL=sql-notebook.js.map

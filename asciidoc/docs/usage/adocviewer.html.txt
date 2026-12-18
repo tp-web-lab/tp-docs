@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AsciiDoc source and HTML output</title>
+<style>
+  html { font-size: 125% }
+  select { font-size: inherit }
+  pre { font-size: 1rem }
+</style>
+<main id="output"></main>
+<script type="module">
+  import { convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm'; // <1>
+
+  const source = `
+[adocviewer]
+----
+This is a paragraph followed by a list :
+
+- item 1
+- item 2
+----
+`; // <2>
+
+  document.querySelector('#output').innerHTML = await convert(source); // <3>
+</script>
+</html>

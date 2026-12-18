@@ -1,0 +1,131 @@
+{
+  "tagname": "tp-dir",
+  "classname": "TpDir",
+  "superclass": "TpRenderable",
+  "description": "Switches the reading direction of the surrounding content.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box>\n  <tp-dir></tp-dir>\n  <p>Use the direction button to switch this paragraph between left-to-right and right-to-left layout.</p>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "anchor",
+      "description": "CSS selector used as the explicit element that receives the selected direction.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the direction trigger.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Reading-direction mode (`ltr`, `rtl`, `auto`). In `auto`, RTL is inferred from language or supported region codes.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"auto\""
+    },
+    {
+      "name": "size",
+      "description": "Size preset forwarded to the trigger icon button: xxs, xs, s, m, l, xl or xxl.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"m\""
+    },
+    {
+      "name": "variant",
+      "description": "Color variant forwarded to the trigger icon button: neutral, brand, success, danger, warning or info.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"neutral\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectMode(mode: TpDirType): void",
+      "inherited": false,
+      "description": "Applies the chosen mode and closes its menu, unless the controller is disabled."
+    },
+    {
+      "name": "toggleMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the choices menu, unless this control is disabled."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-dir-change",
+      "emitted": true,
+      "description": "Emitted when the reading direction applied to a target changes.",
+      "detail": "{ mode: \"ltr\" | \"rtl\" | \"auto\"; dir: \"ltr\" | \"rtl\"; anchor: string; target: HTMLElement }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-dir></tp-dir>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/dir/dir.js\";\n\n  const component = document.createElement(\"tp-dir\");\n  document.body.append(component);\n  ```\n:::",
+  "userHelp": {
+    "displayName": "Direction switcher",
+    "introduction": "The custom `<tp-dir>` element switches the reading direction of the surrounding content.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Activate the direction button to change the reading direction of the associated content. |\n| :tp-icon:{name=\"arrow-right\" size=\"2em\"} :tp-icon:{name=\"arrow-left\" size=\"2em\"} Direction | Direction. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

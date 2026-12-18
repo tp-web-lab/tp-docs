@@ -1,0 +1,94 @@
+{
+  "tagname": "tp-avatar-group",
+  "classname": "TpAvatarGroup",
+  "superclass": "TpRenderable",
+  "description": "Groups avatars into a compact visual collection.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-avatar-group>\n  <tp-avatar initials=\"AL\" label=\"Ada Lovelace\"></tp-avatar>\n  <tp-avatar initials=\"GH\" label=\"Grace Hopper\"></tp-avatar>\n  <tp-avatar initials=\"KT\" label=\"Katherine Johnson\"></tp-avatar>\n</tp-avatar-group>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "offset",
+      "description": "Overlap between adjacent avatars as a nonnegative CSS length; zero disables overlap.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"0.75rem\""
+    },
+    {
+      "name": "order",
+      "description": "Stacking order: ltr places later avatars in front; rtl places earlier avatars in front.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpAvatarGroupOrder",
+      "default": "\"ltr\""
+    },
+    {
+      "name": "orientation",
+      "description": "Layout axis (horizontal or vertical).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpAvatarGroupOrientation",
+      "default": "\"horizontal\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-avatar-group-index",
+      "default": "unset",
+      "description": "Stacking order of an individual avatar. Assigned internally on each child from its position and the order attribute; no static CSS default."
+    },
+    {
+      "name": "--tp-avatar-group-overlap",
+      "default": "0.75rem",
+      "description": "Overlap distance between adjacent avatars along the current orientation; updated from the offset attribute."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-avatar",
+      "summary": "Visual identity using an image, initials or an icon."
+    },
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-avatar-group></tp-avatar-group>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-avatar-group>`** element.\n\n  ```html\n  <tp-avatar-group>\n    <tp-avatar initials=\"AL\" label=\"Ada Lovelace\"></tp-avatar>\n    <tp-avatar initials=\"GH\" label=\"Grace Hopper\"></tp-avatar>\n    <tp-avatar initials=\"KT\" label=\"Katherine Johnson\"></tp-avatar>\n  </tp-avatar-group>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/avatar-group/avatar-group.js\";\n  import \"/components/avatar/avatar.js\";\n\n  const component = document.createElement(\"tp-avatar-group\");\n  const avatar = document.createElement(\"tp-avatar\");\n  avatar.setAttribute(\"initials\", \"AL\");\n  avatar.setAttribute(\"label\", \"Ada Lovelace\");\n  component.append(avatar);\n  const avatar2 = document.createElement(\"tp-avatar\");\n  avatar2.setAttribute(\"initials\", \"GH\");\n  avatar2.setAttribute(\"label\", \"Grace Hopper\");\n  component.append(avatar2);\n  const avatar3 = document.createElement(\"tp-avatar\");\n  avatar3.setAttribute(\"initials\", \"KT\");\n  avatar3.setAttribute(\"label\", \"Katherine Johnson\");\n  component.append(avatar3);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Avatar group",
+    "introduction": "The custom `<tp-avatar-group>` element groups avatars into a compact visual collection.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read the people represented by the avatars. The group is static and has no mouse or keyboard controls. Overlap changes only their visual presentation: screen readers encounter each labelled avatar in its original reading order. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

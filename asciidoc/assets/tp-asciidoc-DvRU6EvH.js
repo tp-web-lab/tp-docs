@@ -1,0 +1,1 @@
+import{o as e,t}from"./adocviewer-CttXwF-I.js";t();var n=new e;async function r(e,t={}){return n.parse(e,t)}async function i(e,t={}){return n.convert(e,t)}function a(e,t={}){return n.loadAndConvert(e,t)}export{i as n,r,a as t};

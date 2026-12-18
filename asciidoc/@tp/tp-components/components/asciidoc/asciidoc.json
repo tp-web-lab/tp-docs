@@ -1,0 +1,75 @@
+{
+  "tagname": "tp-asciidoc",
+  "classname": "TpAsciidoc",
+  "superclass": "TpRenderable",
+  "description": "Renders AsciiDoc documents.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-asciidoc>\n  <script type=\"tp/asciidoc\">\n== A short document\n\nThis paragraph uses *AsciiDoc*.\n\n* Write content\n* Add components\n* Publish the page\n  </script>\n</tp-asciidoc>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "src",
+      "description": "URL of an external AsciiDoc source file.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-asciidoc-rendered",
+      "emitted": true,
+      "description": "Emitted after conversion and runtime initialization complete.",
+      "detail": "void"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-asciidoc></tp-asciidoc>\n  ```\n\n  Nothing’s happening.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ``` html\n  <tp-asciidoc>\n    <script type=\"tp/asciidoc\">\n      |===\n      | Language | Purpose\n      | AsciiDoc | Technical writing\n      | HTML     | Web documents\n      |===\n    </script>\n  </tp-asciidoc>\n  ```\n\n  Place the AsciiDoc source in a `<script type=\"tp/asciidoc\">` child. Keeping the source in a script\n  element prevents the browser from interpreting it as HTML before the component is initialized.\n\n  The component also accepts `tp/asciidoc` and `tp/tp-asciidoc`.\n\nexternal file\n: ```html\n  <tp-asciidoc src=\"./example.adoc\"></tp-asciidoc>\n  ```\n\n  Set `src` to load an external `.adoc` or `.asciidoc` file. Relative URLs are resolved from the\n  current documentation source.\n\nJavascript API\n: ```js\n  import \"/components/asciidoc/asciidoc.js\";\n\n  const component = document.createElement(\"tp-asciidoc\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/asciidoc\");\n  script.textContent = \"== A short document\\n\\nThis paragraph uses *AsciiDoc*.\\n\\n* Write content\\n* Add components\\n* Publish the page\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
+  "userHelp": {
+    "displayName": "AsciiDoc",
+    "introduction": "The custom `<tp-asciidoc>` element renders AsciiDoc documents.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read the displayed content and use its links and embedded controls. |\n| Using the component | The component itself adds no editing or playback controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

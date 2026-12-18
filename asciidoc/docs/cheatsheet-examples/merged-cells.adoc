@@ -1,0 +1,6 @@
+[cols="1,1",options="header"]
+|===
+2+|Workshop
+|Morning |Afternoon
+|Read |Practice
+|===

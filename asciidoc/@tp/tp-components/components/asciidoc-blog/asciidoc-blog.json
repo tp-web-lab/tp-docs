@@ -1,0 +1,155 @@
+{
+  "tagname": "tp-asciidoc-blog",
+  "classname": "TpAsciidocBlog",
+  "superclass": "TpMarkupBlog",
+  "description": "Lists dated articles with summaries, category and tag filters, pagination and a reader.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-asciidoc-blog page-size=\"2\">\n  <script type=\"tp/asciidoc\">\n    == A small garden\n\n    Id:: garden\n    Date:: 2026-06-03\n    Summary:: Three ideas for a greener balcony.\n    Categories:: Life\n    Tags:: plants, outdoors\n\n    Start with herbs, choose a sunny spot, and water regularly.\n\n    == Learning together\n\n    Id:: learning\n    Date:: 2026-06-02\n    Summary:: Notes from our first workshop.\n    Categories:: Learning\n    Tags:: community, ideas\n\n    A short shared exercise makes a good starting point for discussion.\n\n    == Welcome\n\n    Id:: welcome\n    Date:: 2026-06-01\n    Summary:: What you will find in this blog.\n    Categories:: Life\n    Tags:: community\n\n    We share practical ideas and small discoveries. Come back for the next article.\n  </script>\n</tp-asciidoc-blog>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "article",
+      "description": "Article identifier to open; empty shows the filtered list.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "category",
+      "description": "Exact category filter; empty includes every category.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "page",
+      "description": "One-based list page, clamped to the filtered page count.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "page-size",
+      "description": "Maximum articles per list page; positive integers only, otherwise five.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "5"
+    },
+    {
+      "name": "src",
+      "description": "URL of the markup index; relative article paths resolve against this file.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "tag",
+      "description": "Exact tag filter; combined with the category filter.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Inline markup index, used when src is absent; takes precedence over the internal script.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "nextPage(): void",
+      "inherited": true,
+      "description": "Displays the next page of articles unless already on the last page."
+    },
+    {
+      "name": "openArticle(id: string): void",
+      "inherited": true,
+      "description": "Opens the article with the supplied identifier in the reader."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "previousPage(): void",
+      "inherited": true,
+      "description": "Displays the preceding page of articles unless already on the first page."
+    },
+    {
+      "name": "showArticles(): void",
+      "inherited": true,
+      "description": "Returns to the filtered article list at its current page."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-asciidoc-blog-error",
+      "emitted": true,
+      "description": "Emitted when loading or parsing fails; message describes the failure.",
+      "detail": "{ message: string }"
+    },
+    {
+      "name": "tp-asciidoc-blog-load",
+      "emitted": true,
+      "description": "Emitted after the index is parsed successfully; count is the number of articles.",
+      "detail": "{ count: number }"
+    },
+    {
+      "name": "tp-asciidoc-blog-open",
+      "emitted": true,
+      "description": "Emitted after an article is displayed; id identifies the article.",
+      "detail": "{ id: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-markup-blog",
+      "summary": "Paginated markup articles with category and tag filters."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: Displays “No articles yet.”\n\nvalue attribute\n: Set `value` to the markup index. Escape markup characters in HTML attribute values.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Place the index in a `<script type=\"tp/asciidoc\">` child, as in the introduction.\n\n  The component also accepts `tp/asciidoc-blog` and `tp/tp-asciidoc-blog`.\n\nexternal file\n: Use `src=\"articles.adoc\"`. Article and image paths resolve relative to that file.\n\nJavascript API\n: ```js\n  import \"/components/asciidoc-blog/asciidoc-blog.js\";\n\n  const component = document.createElement(\"tp-asciidoc-blog\");\n  component.setAttribute(\"page-size\", \"2\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/asciidoc\");\n  script.textContent = \"== A small garden\\n\\nId:: garden\\nDate:: 2026-06-03\\nSummary:: Three ideas for a greener balcony.\\nCategories:: Life\\nTags:: plants, outdoors\\n\\nStart with herbs, choose a sunny spot, and water regularly.\\n\\n== Learning together\\n\\nId:: learning\\nDate:: 2026-06-02\\nSummary:: Notes from our first workshop.\\nCategories:: Learning\\nTags:: community, ideas\\n\\nA short shared exercise makes a good starting point for discussion.\\n\\n== Welcome\\n\\nId:: welcome\\nDate:: 2026-06-01\\nSummary:: What you will find in this blog.\\nCategories:: Life\\nTags:: community\\n\\nWe share practical ideas and small discoveries. Come back for the next article.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
+  "userHelp": {
+    "displayName": "AsciiDoc blog",
+    "introduction": "The custom `<tp-asciidoc-blog>` element lists dated articles with summaries, category and tag filters, pagination and a reader.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Article title | Open the complete article in the reader. |\n| Categories and Tags | Filter the list; both filters apply together and reset pagination. All removes that filter. |\n| Previous / Next | Browse the filtered article pages. |\n| Back to articles | Return to the same filters and page. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between filters, article titles and page buttons. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button or filter option. |\n| Arrow keys in a radio group | Select another category or tag using the radio group's standard controls. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the hovered component, falling back to focus; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hovered or focused hierarchy before opening help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS. |",
+    "keyboard": []
+  }
+}

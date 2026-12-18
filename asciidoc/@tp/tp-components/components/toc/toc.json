@@ -1,0 +1,145 @@
+{
+  "tagname": "tp-toc",
+  "classname": "TpToc",
+  "superclass": "TpRenderable",
+  "description": "Provides a table of contents generated from page headings.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box data-tp-toc-scope=\"\">\n  <tp-toc label=\"On this page\" open=\"\" expand-all=\"\"></tp-toc>\n  <h2>Getting started</h2>\n  <p>Choose a heading in the table of contents to jump to its section.</p>\n  <h3>Installation</h3><p>Install the library in your project.</p>\n  <h3>First component</h3><p>Add your first interactive component.</p>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "brand",
+      "description": "Uses the soft brand background and contrasting brand text colors.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "expand-all",
+      "description": "Expands every table of contents subtree.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "label",
+      "description": "Visible summary label.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Contents\""
+    },
+    {
+      "name": "open",
+      "description": "Opens the table of contents panel.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "position",
+      "description": "Placement (`start`, `end`, `center`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"center\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "collapseTree(): void",
+      "inherited": false,
+      "description": "Collapses every branch of the local table of contents."
+    },
+    {
+      "name": "expandTree(): void",
+      "inherited": false,
+      "description": "Expands every branch of the local table of contents."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "toggleSidebarSearch(): void",
+      "inherited": false,
+      "description": "Shows or hides the local heading search."
+    },
+    {
+      "name": "toggleSidebarWidth(): void",
+      "inherited": false,
+      "description": "Widens the local table of contents or restores its usual width."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-toc-background",
+      "default": "color-mix(in srgb, Canvas 94%, CanvasText 6%)",
+      "description": "Panel background color."
+    },
+    {
+      "name": "--tp-toc-border-color",
+      "default": "color-mix(in srgb, CanvasText 12%, transparent)",
+      "description": "Panel border color."
+    },
+    {
+      "name": "--tp-toc-color",
+      "default": "inherit",
+      "description": "Panel text color."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
+    },
+    {
+      "name": "tp-tree",
+      "summary": "Generic tree component for interactive hierarchical editing."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-toc></tp-toc>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/toc/toc.js\";\n\n  const section = document.createElement(\"section\");\n  section.setAttribute(\"data-tp-toc-scope\", \"\");\n  const component = document.createElement(\"tp-toc\");\n  section.append(component);\n  const h2 = document.createElement(\"h2\");\n  h2.textContent = \"Installation\";\n  section.append(h2);\n  const h22 = document.createElement(\"h2\");\n  h22.textContent = \"Usage\";\n  section.append(h22);\n  document.body.append(section);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Table of contents",
+    "introduction": "The custom `<tp-toc>` element provides a table of contents generated from page headings.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Select | Select a heading in the table of contents to navigate to that section. |\n| Using the component | Expand or collapse branches to show or hide nested headings. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

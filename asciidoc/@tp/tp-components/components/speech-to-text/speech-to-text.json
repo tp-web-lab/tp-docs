@@ -1,0 +1,181 @@
+{
+  "tagname": "tp-speech-to-text",
+  "classname": "TpSpeechToText",
+  "superclass": "TpRenderable",
+  "description": "Transcribes speech from the microphone into editable text.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-speech-to-text lang=\"en-US\" interim-results=\"\"></tp-speech-to-text>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "continuous",
+      "description": "Requests multiple recognition results in one session.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables editing and recognition and stops any active session.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "interim-results",
+      "description": "Displays provisional recognition separately from the final transcript.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "legend",
+      "description": "Caption of the fieldset surrounding the controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Speech to text\""
+    },
+    {
+      "name": "record",
+      "description": "Safari only (temporary): records audio alongside recognition for replay and download.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "value",
+      "description": "Final transcript, editable without microphone access.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "abort(): void",
+      "inherited": false,
+      "description": "Cancels recognition, discarding provisional text but retaining final text."
+    },
+    {
+      "name": "clear(): void",
+      "inherited": false,
+      "description": "Clears the transcript after cancelling active recognition."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "start(): void",
+      "inherited": false,
+      "description": "Starts recognition after an explicit user action; never retries automatically."
+    },
+    {
+      "name": "stop(): void",
+      "inherited": false,
+      "description": "Stops listening while allowing the browser to deliver a final result."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-speech-to-text-end",
+      "emitted": true,
+      "description": "Emitted when recognition ends or is aborted.",
+      "detail": "{ value: string }"
+    },
+    {
+      "name": "tp-speech-to-text-error",
+      "emitted": true,
+      "description": "Emitted when recognition fails or is unavailable.",
+      "detail": "{ error: string }"
+    },
+    {
+      "name": "tp-speech-to-text-result",
+      "emitted": true,
+      "description": "Emitted when recognition updates its transcript.",
+      "detail": "{ value: string; interim: string }"
+    },
+    {
+      "name": "tp-speech-to-text-start",
+      "emitted": true,
+      "description": "Emitted when recognition starts listening.",
+      "detail": "{ value: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-audio-recorder",
+      "summary": "Records microphone audio locally for replay and download."
+    },
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-button-group",
+      "summary": "Button group component for organizing multiple buttons."
+    },
+    {
+      "name": "tp-stack",
+      "summary": "Vertical stack layout component."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-speech-to-text></tp-speech-to-text>\n  ```\n\nvalue attribute\n: ```html\n  <tp-speech-to-text value=\"Meeting notes\"></tp-speech-to-text>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/speech-to-text/speech-to-text.js\";\n\n  const component = document.createElement(\"tp-speech-to-text\");\n  component.setAttribute(\"value\", \"Meeting notes\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Speech to text",
+    "introduction": "The custom `<tp-speech-to-text>` element transcribes speech from the microphone into editable text.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| <!-- button --> Start | Request microphone access and begin listening; optionally record audio once recognition starts. |\n| <!-- button --> Stop | Finish recognition and optional audio recording; allow final transcription results to arrive. |\n| <!-- button --> Clear | Cancel listening and remove the transcript and optional recording. |\n| Audio player / Download recording | Replay or save the captured audio when recording is enabled. |\n| Transcript | Click to edit finalized text. Provisional text may change while you speak. |\n| Status | Read permission or service errors. Recognition depends on the browser and may send audio to an online service. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| Typing in the transcript | Edit the recognized text. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Tab / Shift+Tab",
+        "description": "Moves between playback controls and the transcript field."
+      },
+      {
+        "key": "Enter / Space",
+        "description": "Activates a focused button."
+      }
+    ]
+  }
+}

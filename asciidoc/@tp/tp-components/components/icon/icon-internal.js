@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/icon-internal.js";export{e as tpInternalIcons};

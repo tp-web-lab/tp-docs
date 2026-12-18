@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-Dezn_h7o.js";import{n as e}from"./tp-asciidoc-DvRU6EvH.js";var t=document.querySelector(`#output`);try{let n=await fetch(`../docs/usage-examples/list.adoc`);if(!n.ok)throw Error(`HTTP `+n.status);t.innerHTML=await e(await n.text())}catch(e){t.textContent=`Could not load the document. `+e.message}

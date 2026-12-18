@@ -1,0 +1,1 @@
+|`figure-layout` |TP |Turns an example block into a figure. Its value specifies where the caption starts, how many blocks it spans and whether it contains inline text or blocks. Options inside this value include `caption-present` for empty captions and `unwrap` to remove selected paragraph wrappers.

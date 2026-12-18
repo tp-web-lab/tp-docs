@@ -1,0 +1,281 @@
+{
+  "tagname": "tp-datefield",
+  "classname": "TpDatefield",
+  "superclass": "TpRenderable",
+  "description": "Collects a date within optional limits.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-datefield label=\"Date\" value=\"2026-09-03\" clearable=\"\"></tp-datefield>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "autocomplete",
+      "description": "Native autocomplete hint.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "clearable",
+      "description": "Shows an embedded clear button while the field has a value.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "copy-code",
+      "description": "Shows a button to copy the current value.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the field and its action buttons.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "label",
+      "description": "Visible label associated with the native date input.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "label-position",
+      "description": "Label position (`top`, `bottom`, `start`, or `end`).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"top\""
+    },
+    {
+      "name": "max",
+      "description": "Latest selectable date in `YYYY-MM-DD` format.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "min",
+      "description": "Earliest selectable date in `YYYY-MM-DD` format.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "name",
+      "description": "Name submitted with the containing form; defaults to the initial inline content when omitted.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "placeholder",
+      "description": "Hint forwarded to the native input; browsers may ignore it for date and time controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents value editing.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "required",
+      "description": "Marks the field as required.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "step",
+      "description": "Date interval in days.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "value",
+      "description": "Selected date in `YYYY-MM-DD` format.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "clear(): void",
+      "inherited": false,
+      "description": "Clears the selected date and emits `input`, `change`, and `tp-datefield-clear`."
+    },
+    {
+      "name": "focus(options?: FocusOptions): void",
+      "inherited": false,
+      "description": "Focuses the native date input."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": false,
+      "description": "Return the current value for clipboard actions."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "showPicker(): void",
+      "inherited": false,
+      "description": "Opens the native date picker when supported by the browser."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "emitted": false,
+      "description": "Emitted when the selected date is committed.",
+      "detail": "void"
+    },
+    {
+      "name": "input",
+      "emitted": false,
+      "description": "Emitted when the selected date changes while editing.",
+      "detail": "void"
+    },
+    {
+      "name": "tp-datefield-clear",
+      "emitted": true,
+      "description": "Emitted after the embedded button clears the value.",
+      "detail": "void"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-datefield-background",
+      "default": "var(--tp-paper-color)",
+      "description": "Background of the input control, excluding its label."
+    },
+    {
+      "name": "--tp-datefield-border-color",
+      "default": "var(--tp-neutral-stroke-soft)",
+      "description": "Border color of the input control when it is not focused."
+    },
+    {
+      "name": "--tp-datefield-focus-color",
+      "default": "var(--tp-brand-text-colorful)",
+      "description": "Border color and translucent outline tint while focus is inside the control."
+    },
+    {
+      "name": "--tp-datefield-inline-size",
+      "default": "12.5em",
+      "description": "Preferred width of the field, limited by the available container width."
+    },
+    {
+      "name": "--tp-datefield-label-font-weight",
+      "default": "500",
+      "description": "Font weight of the field label."
+    },
+    {
+      "name": "--tp-datefield-label-gap",
+      "default": "0.35em",
+      "description": "Space between the label and the input control."
+    },
+    {
+      "name": "--tp-datefield-padding-block",
+      "default": "0.6em",
+      "description": "Inner spacing above and below the input value."
+    },
+    {
+      "name": "--tp-datefield-padding-inline",
+      "default": "0.75em",
+      "description": "Inner spacing before and after the input value; additional space is reserved for action buttons."
+    },
+    {
+      "name": "--tp-datefield-radius",
+      "default": "var(--tp-border-radius-sm)",
+      "description": "Corner radius of the input control."
+    },
+    {
+      "name": "--tp-datefield-required-color",
+      "default": "var(--tp-danger-text-colorful)",
+      "description": "Color of the asterisk marking a required field."
+    },
+    {
+      "name": "--tp-datefield-value-font-weight",
+      "default": "400",
+      "description": "Font weight of the displayed input value."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-copy-code",
+      "summary": "Copy-to-clipboard button component."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-datefield></tp-datefield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-datefield value=\"2026-09-03\"></tp-datefield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/datefield/datefield.js\";\n\n  const component = document.createElement(\"tp-datefield\");\n  component.setAttribute(\"label\", \"Date\");\n  component.setAttribute(\"value\", \"2026-09-03\");\n  component.setAttribute(\"clearable\", \"\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Date field",
+    "introduction": "The custom `<tp-datefield>` element collects a date within optional limits.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Type a date or use the browser's date picker. |\n| Using the component | The display follows your locale. |\n| Using the component | Use the clear control when available to remove the selected date. |\n| :tp-icon:{name=\"copy\" size=\"2em\"} Copy code (when enabled) | Copy the current value to the clipboard. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Typing | <kbd>Enter</kbd> or edit the value using the field controls; read-only and disabled fields cannot be edited. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Clear | Activate the clear button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}
