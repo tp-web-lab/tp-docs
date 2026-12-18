@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render editable text</title>
+<style>
+  body { font: 1.15rem/1.5 system-ui; margin: .75rem }
+  button, textarea { font: inherit }
+  textarea, iframe { width: 100%; box-sizing: border-box }
+  textarea { field-sizing: content; min-height: 7em }
+  pre { padding: 1em; background: #101721; color: #f0f6fc; overflow: auto; max-height: 12em }
+</style>
+<label for="source">reStructuredText</label>
+<textarea id="source">
+A paragraph followed by a list.
+
+* First item
+* Second item
+</textarea>
+<button type="button">Convert</button>
+<iframe sandbox title="Preview"></iframe>
+<p role="status"></p>
+<script type="module">
+  import { convert } from 'https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js';
+  const status = document.querySelector('[role=status]');
+  async function run() {
+    status.textContent = 'Loading or converting…';
+    try {
+      const source = document.querySelector('#source').value; // <1>
+      document.querySelector('iframe').srcdoc = await convert(source);
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
+  document.querySelector('button')?.addEventListener('click', run);
+  await run();
+</script>
+</html>

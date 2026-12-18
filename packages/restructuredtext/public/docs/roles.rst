@@ -1,13 +1,21 @@
-=========================================
- reStructuredText Interpreted Text Roles
-=========================================
+Interpreted Text Roles
+======================
 
-:Author: David Goodger
-:Contact: docutils-develop@lists.sourceforge.net
-:Revision: $Revision: 10287 $
-:Date: $Date: 2026-01-07 14:40:59 +0100 (Mi, 07. Jan 2026) $
-:Copyright: This document has been placed in the public domain.
-:Abstract:
+.. tp-toc::
+   :expand-all:
+   :position: end
+
+**Author**: David Goodger
+
+**Contact**: docutils-develop@lists.sourceforge.net
+
+**Revision**: $Revision: 10287 $
+
+**Date**: $Date: 2026-01-07 14:40:59 +0100 (Mi, 07. Jan 2026) $
+
+**Copyright**: This document has been placed in the public domain.
+
+**Abstract**:
   This document describes the interpreted text roles implemented in the
   reference reStructuredText parser.
 
@@ -25,7 +33,12 @@ Interpreted text uses backquotes (`) around the text.  An explicit
 role marker may optionally appear before or after the text, delimited
 with colons.  For example:
 
-**Example 1. Role syntax**
+.. p::
+   :id: ex-roles-1
+   :class: tp-example
+   :data-numbering: example
+
+   **Role syntax**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -44,20 +57,22 @@ implementation details, see `Creating reStructuredText Interpreted
 Text Roles`_.
 
 
-.. tp-toc::
-   :expand-all:
-   :position: end
 
 
 Standard Roles
-==============
+--------------
 
 
 --------------
 :abbreviation:
 --------------
 
-**Example 2. :abbreviation:**
+.. p::
+   :id: ex-roles-2
+   :class: tp-example
+   :data-numbering: example
+
+   **:abbreviation:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -77,7 +92,12 @@ An example of an abbreviation is ‘St’ being used instead of ‘Street’.
 :acronym:
 ---------
 
-**Example 3. :acronym:**
+.. p::
+   :id: ex-roles-3
+   :class: tp-example
+   :data-numbering: example
+
+   **:acronym:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -96,7 +116,12 @@ An acronym.
 :code:
 ------
 
-**Example 4. :code:**
+.. p::
+   :id: ex-roles-4
+   :class: tp-example
+   :data-numbering: example
+
+   **:code:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -116,7 +141,12 @@ For syntax highlight of inline code, the `"role" directive`_ can be
 used to create `custom roles`_.  For example, the following creates
 a role "tex" to mark up and highlight LaTeX examples:
 
-**Example 5. :code:**
+.. p::
+   :id: ex-roles-5
+   :class: tp-example
+   :data-numbering: example
+
+   **:code:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -125,7 +155,12 @@ a role "tex" to mark up and highlight LaTeX examples:
 A different `highlight language`_ can be specified in the
 `"language" option`_:
 
-**Example 6. :code:**
+.. p::
+   :id: ex-roles-6
+   :class: tp-example
+   :data-numbering: example
+
+   **:code:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -154,7 +189,12 @@ derived roles defaults to the role name.
 
 Implements emphasis.  These are equivalent:
 
-**Example 7. :emphasis:**
+.. p::
+   :id: ex-roles-7
+   :class: tp-example
+   :data-numbering: example
+
+   **:emphasis:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -171,7 +211,12 @@ Implements emphasis.  These are equivalent:
 
 Implements inline literal text.  These are equivalent:
 
-**Example 8. :literal:**
+.. p::
+   :id: ex-roles-8
+   :class: tp-example
+   :data-numbering: example
+
+   **:literal:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -180,7 +225,12 @@ Implements inline literal text.  These are equivalent:
 Care must be taken with backslash-escapes though.  These are *not*
 equivalent:
 
-**Example 9. :literal:**
+.. p::
+   :id: ex-roles-9
+   :class: tp-example
+   :data-numbering: example
+
+   **:literal:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -208,7 +258,12 @@ formula).
 The input format is LaTeX math syntax without the “math delimiters“
 (``$ $``), for example:
 
-**Example 10. :math:**
+.. p::
+   :id: ex-roles-10
+   :class: tp-example
+   :data-numbering: example
+
+   **:math:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -231,7 +286,12 @@ The :pep-reference: role is used to create an HTTP reference to a
 PEP (Python Enhancement Proposal).  The :PEP: alias is usually
 used.  The content must be a number, for example:
 
-**Example 11. :pep-reference:**
+.. p::
+   :id: ex-roles-11
+   :class: tp-example
+   :data-numbering: example
+
+   **:pep-reference:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -239,7 +299,12 @@ used.  The content must be a number, for example:
 
 This is equivalent to:
 
-**Example 12. :pep-reference:**
+.. p::
+   :id: ex-roles-12
+   :class: tp-example
+   :data-numbering: example
+
+   **:pep-reference:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -258,7 +323,12 @@ The :rfc-reference: role is used to create an HTTP reference to an
 RFC (Internet Request for Comments).  The :RFC: alias is usually
 used.  The content must be a number [#]_, for example:
 
-**Example 13. :rfc-reference:**
+.. p::
+   :id: ex-roles-13
+   :class: tp-example
+   :data-numbering: example
+
+   **:rfc-reference:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -266,7 +336,12 @@ used.  The content must be a number [#]_, for example:
 
 This is equivalent to:
 
-**Example 14. :rfc-reference:**
+.. p::
+   :id: ex-roles-14
+   :class: tp-example
+   :data-numbering: example
+
+   **:rfc-reference:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -293,7 +368,12 @@ This is equivalent to:
 
 Implements strong emphasis.  These are equivalent:
 
-**Example 15. :strong:**
+.. p::
+   :id: ex-roles-15
+   :class: tp-example
+   :data-numbering: example
+
+   **:strong:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -317,7 +397,12 @@ Implements subscripts.
    Backslash-escaped whitespace can be used; the whitespace will be
    removed from the processed document:
 
-   **Example 16. :subscript:**
+   .. p::
+      :id: ex-roles-16
+      :class: tp-example
+      :data-numbering: example
+
+      **:subscript:**
 
    .. tp-restructuredtext-viewer::
       :lite:
@@ -326,7 +411,12 @@ Implements subscripts.
    In such cases, readability of the plain text can be greatly
    improved with substitutions [#]_:
 
-   **Example 17. :subscript:**
+   .. p::
+      :id: ex-roles-17
+      :class: tp-example
+      :data-numbering: example
+
+      **:subscript:**
 
    .. tp-restructuredtext-viewer::
       :lite:
@@ -347,7 +437,12 @@ Implements subscripts.
 :superscript:
 -------------
 
-**Example 18. :superscript:**
+.. p::
+   :id: ex-roles-18
+   :class: tp-example
+   :data-numbering: example
+
+   **:superscript:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -366,7 +461,12 @@ Implements superscripts.  See the tip in `:subscript:`_ above.
 :title-reference:
 -----------------
 
-**Example 19. :title-reference:**
+.. p::
+   :id: ex-roles-19
+   :class: tp-example
+   :data-numbering: example
+
+   **:title-reference:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -391,7 +491,12 @@ descriptive markup.
 Let's assume :title-reference: is the default interpreted text
 role (see below) for this example:
 
-**Example 20. :title-reference:**
+.. p::
+   :id: ex-roles-20
+   :class: tp-example
+   :data-numbering: example
+
+   **:title-reference:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -416,7 +521,7 @@ must be used to obtain a ``title_reference`` element.
 
 
 Specialized Roles
-=================
+-----------------
 
 -----
 :raw:
@@ -454,7 +559,12 @@ more formats (Writer names) must be provided in a `"format" option`_.
 
 For example, the following creates an HTML-specific "raw-html" role:
 
-**Example 21. :raw:**
+.. p::
+   :id: ex-roles-21
+   :class: tp-example
+   :data-numbering: example
+
+   **:raw:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -463,7 +573,12 @@ For example, the following creates an HTML-specific "raw-html" role:
 This role can now be used directly to pass data untouched to the HTML
 Writer.  For example:
 
-**Example 22. :raw:**
+.. p::
+   :id: ex-roles-22
+   :class: tp-example
+   :data-numbering: example
+
+   **:raw:**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -475,7 +590,7 @@ Writer.  For example:
 
 
 Roles Defined in Standard Definition Files
-==========================================
+------------------------------------------
 
 The `reStructuredText Standard Definition Files`_ ``html-roles.txt`` and
 ``s5defs.txt`` define additional roles for `semantic inline markup`_
@@ -483,7 +598,7 @@ and for use in `S5/HTML slide shows`_ (colors, font sizes, display options).
 
 
 Custom Roles
-============
+------------
 
 Custom interpreted text roles can be defined in a document with the
 `"role" directive`_. The new role may be based on an existing role.
@@ -536,16 +651,27 @@ generated roles.
 .. _<title_reference>: https://docutils.sourceforge.io/docs/ref/doctree.html#title-reference
 
 TP rendering notes
-==================
+------------------
 
 The native ``code`` role retains its semantics and language options. TP's parser disables Docutils/Pygments highlighting by default; declaring a language does not by itself guarantee colored inline code in this viewer. The ``math`` role is displayed through TP's MathJax integration.
 
 The standard definition files are not automatically included in browser documents. TP disables filesystem includes by default. Define the roles you need in the document, or use TP's direct HTML roles as described in Extensions. The following example needs no external definition file.
 
-**Example 23. Custom roles and the default role**
+.. p::
+   :id: ex-roles-23
+   :class: tp-example
+   :data-numbering: example
+
+   **Custom roles and the default role**
 
 .. tp-restructuredtext-viewer::
    :lite:
    :src: docs/roles-examples/example-23.rst
 
 For further details, see the `complete Docutils role reference <https://docutils.sourceforge.io/docs/ref/rst/roles.html>`_ and the `role directive <https://docutils.sourceforge.io/docs/ref/rst/directives.html#role>`_.
+
+List of examples
+----------------
+
+.. tp-listof::
+   :selector: .tp-example

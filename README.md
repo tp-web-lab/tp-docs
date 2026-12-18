@@ -163,24 +163,31 @@ Keep the sibling `tp-latex` checkout built. Examples include local image, video 
 
 Start it with `pnpm dev:cheatsheet`. The production build lives in `dist/cheatsheet/`. The home panel links to this package in both development and production. The former home routes `docs/markup-cheatsheet.html` and `docs/markup-cheatsheet-audit.html` redirect to their new locations and preserve anchors. The separate HTML cheatsheet remains in `home`.
 
-## Publishing the AsciiDoc guide
+## Publishing the AsciiDoc and reStructuredText guides
 
-[Publish AsciiDoc documentation](https://github.com/tp-web-lab/tp-docs/actions/workflows/asciidoc-pages.yml)
-runs on changes to the guide, the shared site files and the build configuration
-on `main`. It also checks `tp-asciidoc/main` twice an hour. Scheduled runs skip
-the build when the revision matches the [published revision](https://tp-web-lab.github.io/tp-docs/asciidoc/revision.txt).
+The [Pages workflow](https://github.com/tp-web-lab/tp-docs/actions/workflows/asciidoc-pages.yml)
+runs on changes to either guide, shared site files or build configuration on
+`main`. Twice an hour it checks the public parser repositories against the
+published revisions for [AsciiDoc](https://tp-web-lab.github.io/tp-docs/asciidoc/revision.txt)
+and [reStructuredText](https://tp-web-lab.github.io/tp-docs/restructuredtext/revision.txt).
 Use **Run workflow** on `main` to rebuild immediately.
 
-The workflow checks out the pinned `tp-utilities` revision with the read-only
-`TP_UTILITIES_READ_KEY` deploy key. The parser workspace uses the lockfile in
-`config/asciidoc-ci/`. Refresh that lockfile when parser dependencies change.
-The guide uses the separate lockfile at the root of this repository.
+Both guides deploy together so one publication preserves the other. The workflow
+checks out pinned revisions of the private dependencies with read-only deploy keys
+`TP_UTILITIES_READ_KEY` and `TP_MARKDOWN_READ_KEY`. Refresh the parser workspace
+lockfile in `config/asciidoc-ci/` when parser dependencies change. The guides use
+the separate lockfile at the root of this repository.
 
 The Pages artifact includes the other paths from the `gh-pages` branch.
 It reuses the compiled components from `asciidoc/@tp/tp-components` on that
-branch and replaces the AsciiDoc guide and TypeDoc output in the artifact.
-Keep that runtime available when updating the baseline. Deployments leave
-the branch itself unchanged.
+branch and replaces both guides and TypeDoc outputs in the artifact.
+Keep the runtime available when updating the baseline. Deployments leave
+the branch unchanged.
 
-To check the site locally after building the sibling packages, run
-`bash scripts/build-asciidoc-pages.sh "$(mktemp -d)"` from this repository.
+After building the sibling packages, check both guides locally from this repository.
+
+```sh
+site=$(mktemp -d)
+bash scripts/build-asciidoc-pages.sh "$site" asciidoc
+bash scripts/build-asciidoc-pages.sh "$site" restructuredtext
+```

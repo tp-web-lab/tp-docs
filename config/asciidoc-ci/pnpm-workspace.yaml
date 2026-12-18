@@ -1,3 +1,5 @@
 packages:
   - tp-asciidoc
   - tp-utilities
+  - tp-markdown
+  - tp-restructuredtext

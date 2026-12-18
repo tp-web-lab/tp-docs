@@ -3,6 +3,9 @@
     "./base.json"
   ],
   "name": "@tp/tp-restructuredtext API",
+  "readme": "../../../tp-restructuredtext/README.md",
+  "headings": { "readme": false },
+  "validation": { "notDocumented": true },
   "entryPoints": [
     "../../../tp-restructuredtext/src/restructuredtext.ts"
   ],

@@ -1,5 +1,9 @@
-Base: reStructuredText Demonstration
-====================================
+Base
+====
+
+.. tp-toc::
+   :expand-all:
+   :position: end
 
 **tp-restructuredtext** adapts `Docutils <https://docutils.sourceforge.io/>`_ for the web through Pyodide, with support for TP components and standard HTML elements. This page covers reStructuredText syntax. Continue with `Interpreted Text Roles <roles.rst>`_ for the native role reference; component syntax is described separately in `Extensions <extensions.rst>`_.
 
@@ -13,14 +17,16 @@ Base: reStructuredText Demonstration
 
    The demonstration has been divided into self-contained examples. Referenced targets, notes and substitutions are supplied locally, and the original images are bundled. Python prompts use Python 3 syntax. Short original TP texts replace the quoted song and comedy extracts. Intentional errors are grouped in the final example instead of appearing throughout the guide. TP styling and fragment rendering may differ from the standalone Docutils page; metadata is not promoted to the surrounding page's head.
 
-.. tp-toc::
-   :expand-all:
-   :position: end
 
 Document title and bibliographic fields
 ---------------------------------------
 
-**Example 1. Document title and bibliographic fields**
+.. p::
+   :id: ex-base-1
+   :class: tp-example
+   :data-numbering: example
+
+   **Document title and bibliographic fields**
 
 The title, subtitle, author fields, dedication and abstract belong to the example document, not to this guide.
 
@@ -34,7 +40,12 @@ Structural Elements
 Section Title
 ~~~~~~~~~~~~~
 
-**Example 2. Section Title**
+.. p::
+   :id: ex-base-2
+   :class: tp-example
+   :data-numbering: example
+
+   **Section Title**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -43,7 +54,12 @@ Section Title
 Transitions
 ~~~~~~~~~~~
 
-**Example 3. Transitions**
+.. p::
+   :id: ex-base-3
+   :class: tp-example
+   :data-numbering: example
+
+   **Transitions**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -55,7 +71,12 @@ Body Elements
 Paragraphs
 ~~~~~~~~~~
 
-**Example 4. Paragraphs**
+.. p::
+   :id: ex-base-4
+   :class: tp-example
+   :data-numbering: example
+
+   **Paragraphs**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -64,7 +85,12 @@ Paragraphs
 Inline Markup
 ^^^^^^^^^^^^^
 
-**Example 5. Inline Markup**
+.. p::
+   :id: ex-base-5
+   :class: tp-example
+   :data-numbering: example
+
+   **Inline Markup**
 
 This isolated example supplies its own target, substitution, citation and footnote definitions. The intentionally undefined substitution from the original is shown under Error handling.
 
@@ -75,7 +101,12 @@ This isolated example supplies its own target, substitution, citation and footno
 Bullet Lists
 ~~~~~~~~~~~~
 
-**Example 6. Bullet Lists**
+.. p::
+   :id: ex-base-6
+   :class: tp-example
+   :data-numbering: example
+
+   **Bullet Lists**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -84,7 +115,12 @@ Bullet Lists
 Enumerated Lists
 ~~~~~~~~~~~~~~~~
 
-**Example 7. Enumerated Lists**
+.. p::
+   :id: ex-base-7
+   :class: tp-example
+   :data-numbering: example
+
+   **Enumerated Lists**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -93,7 +129,12 @@ Enumerated Lists
 Definition Lists
 ~~~~~~~~~~~~~~~~
 
-**Example 8. Definition Lists**
+.. p::
+   :id: ex-base-8
+   :class: tp-example
+   :data-numbering: example
+
+   **Definition Lists**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -102,7 +143,12 @@ Definition Lists
 Field Lists
 ~~~~~~~~~~~
 
-**Example 9. Field Lists**
+.. p::
+   :id: ex-base-9
+   :class: tp-example
+   :data-numbering: example
+
+   **Field Lists**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -111,7 +157,12 @@ Field Lists
 Option Lists
 ~~~~~~~~~~~~
 
-**Example 10. Option Lists**
+.. p::
+   :id: ex-base-10
+   :class: tp-example
+   :data-numbering: example
+
+   **Option Lists**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -120,7 +171,12 @@ Option Lists
 Literal Blocks
 ~~~~~~~~~~~~~~
 
-**Example 11. Literal Blocks**
+.. p::
+   :id: ex-base-11
+   :class: tp-example
+   :data-numbering: example
+
+   **Literal Blocks**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -129,7 +185,12 @@ Literal Blocks
 Line Blocks
 ~~~~~~~~~~~
 
-**Example 12. Line Blocks**
+.. p::
+   :id: ex-base-12
+   :class: tp-example
+   :data-numbering: example
+
+   **Line Blocks**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -138,7 +199,12 @@ Line Blocks
 Block Quotes
 ~~~~~~~~~~~~
 
-**Example 13. Block Quotes**
+.. p::
+   :id: ex-base-13
+   :class: tp-example
+   :data-numbering: example
+
+   **Block Quotes**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -147,7 +213,12 @@ Block Quotes
 Doctest Blocks
 ~~~~~~~~~~~~~~
 
-**Example 14. Doctest Blocks**
+.. p::
+   :id: ex-base-14
+   :class: tp-example
+   :data-numbering: example
+
+   **Doctest Blocks**
 
 These prompts are rendered as documentation. They are not executed by this lite viewer; the optional TP doctest feature is described in Extensions.
 
@@ -158,7 +229,12 @@ These prompts are rendered as documentation. They are not executed by this lite 
 Tables
 ~~~~~~
 
-**Example 15. Tables**
+.. p::
+   :id: ex-base-15
+   :class: tp-example
+   :data-numbering: example
+
+   **Tables**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -167,7 +243,12 @@ Tables
 Footnotes
 ~~~~~~~~~
 
-**Example 16. Footnotes**
+.. p::
+   :id: ex-base-16
+   :class: tp-example
+   :data-numbering: example
+
+   **Footnotes**
 
 References and definitions are in the same example. The deliberately missing note from the original is reserved for Error handling.
 
@@ -178,7 +259,12 @@ References and definitions are in the same example. The deliberately missing not
 Citations
 ~~~~~~~~~
 
-**Example 17. Citations**
+.. p::
+   :id: ex-base-17
+   :class: tp-example
+   :data-numbering: example
+
+   **Citations**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -187,7 +273,12 @@ Citations
 Targets
 ~~~~~~~
 
-**Example 18. Targets**
+.. p::
+   :id: ex-base-18
+   :class: tp-example
+   :data-numbering: example
+
+   **Targets**
 
 All internal destinations live in this example. Duplicate and missing targets are demonstrated in Error handling.
 
@@ -203,7 +294,12 @@ Directives introduce specialized content. The examples below cover the directive
 Document Parts
 ^^^^^^^^^^^^^^
 
-**Example 19. Document Parts**
+.. p::
+   :id: ex-base-19
+   :class: tp-example
+   :data-numbering: example
+
+   **Document Parts**
 
 Contents and numbering operate on each isolated document. The guide itself uses tp-toc.
 
@@ -214,7 +310,12 @@ Contents and numbering operate on each isolated document. The guide itself uses 
 Images
 ^^^^^^
 
-**Example 20. Images**
+.. p::
+   :id: ex-base-20
+   :class: tp-example
+   :data-numbering: example
+
+   **Images**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -223,7 +324,12 @@ Images
 Admonitions
 ^^^^^^^^^^^
 
-**Example 21. Admonitions**
+.. p::
+   :id: ex-base-21
+   :class: tp-example
+   :data-numbering: example
+
+   **Admonitions**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -232,7 +338,12 @@ Admonitions
 Topics, Sidebars, and Rubrics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Example 22. Topics, Sidebars, and Rubrics**
+.. p::
+   :id: ex-base-22
+   :class: tp-example
+   :data-numbering: example
+
+   **Topics, Sidebars, and Rubrics**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -241,7 +352,12 @@ Topics, Sidebars, and Rubrics
 Target Footnotes
 ^^^^^^^^^^^^^^^^
 
-**Example 23. Target Footnotes**
+.. p::
+   :id: ex-base-23
+   :class: tp-example
+   :data-numbering: example
+
+   **Target Footnotes**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -250,7 +366,12 @@ Target Footnotes
 Replacement Text
 ^^^^^^^^^^^^^^^^
 
-**Example 24. Replacement Text**
+.. p::
+   :id: ex-base-24
+   :class: tp-example
+   :data-numbering: example
+
+   **Replacement Text**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -259,7 +380,12 @@ Replacement Text
 Compound Paragraph
 ^^^^^^^^^^^^^^^^^^
 
-**Example 25. Compound Paragraph**
+.. p::
+   :id: ex-base-25
+   :class: tp-example
+   :data-numbering: example
+
+   **Compound Paragraph**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -268,7 +394,12 @@ Compound Paragraph
 Meta
 ^^^^
 
-**Example 26. Meta**
+.. p::
+   :id: ex-base-26
+   :class: tp-example
+   :data-numbering: example
+
+   **Meta**
 
 The meta directive describes document metadata. The TP renderer returns a body fragment, so these tags do not update the browser tab title or the parent document head. The visible result is the explanatory paragraph.
 
@@ -279,7 +410,12 @@ The meta directive describes document metadata. The TP renderer returns a body f
 Substitution Definitions
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Example 27. Substitution Definitions**
+.. p::
+   :id: ex-base-27
+   :class: tp-example
+   :data-numbering: example
+
+   **Substitution Definitions**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -288,7 +424,12 @@ Substitution Definitions
 Comments
 ~~~~~~~~
 
-**Example 28. Comments**
+.. p::
+   :id: ex-base-28
+   :class: tp-example
+   :data-numbering: example
+
+   **Comments**
 
 .. tp-restructuredtext-viewer::
    :lite:
@@ -297,7 +438,12 @@ Comments
 Error handling
 --------------
 
-**Example 29. Intentional diagnostics**
+.. p::
+   :id: ex-base-29
+   :class: tp-example
+   :data-numbering: example
+
+   **Intentional diagnostics**
 
 This example intentionally contains six errors inherited from the demonstration. Docutils reports missing substitutions, notes, citations and targets, including an ambiguous duplicate heading. These messages are the expected result, not failures of the other examples. Duplicate headings may also produce informational diagnostics depending on the Docutils settings.
 
@@ -306,3 +452,9 @@ This example intentionally contains six errors inherited from the demonstration.
    :src: docs/demo-examples/intentional-diagnostics.rst
 
 For the complete language description, see the `reStructuredText reference <https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html>`_ and `directive reference <https://docutils.sourceforge.io/docs/ref/rst/directives.html>`_. Continue with `Extensions <extensions.rst>`_ for TP components and HTML elements.
+
+List of examples
+----------------
+
+.. tp-listof::
+   :selector: .tp-example

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display source and rendered HTML</title>
+<style>
+  body { font: 1.15rem/1.5 system-ui; margin: .75rem }
+  button, textarea { font: inherit }
+  textarea, iframe { width: 100%; box-sizing: border-box }
+  textarea { field-sizing: content; min-height: 7em }
+  pre { padding: 1em; background: #101721; color: #f0f6fc; overflow: auto; max-height: 12em }
+</style>
+<main></main>
+<p role="status"></p>
+<script type="module">
+  import { convert, renderRstViewers } from 'https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js';
+  const status = document.querySelector('[role=status]');
+  async function run() {
+    status.textContent = 'Loading or converting…';
+    try {
+      const root = document.querySelector('main');
+      const source = `.. rstviewer::
+   :layout: both
+
+   Hello, **Docutils**!`;
+      root.innerHTML = await convert(source);
+      await renderRstViewers(root); // <1>
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
+  document.querySelector('button')?.addEventListener('click', run);
+  await run();
+</script>
+</html>

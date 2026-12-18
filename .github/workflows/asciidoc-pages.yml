@@ -1,9 +1,11 @@
-name: Publish AsciiDoc documentation
+name: Publish AsciiDoc and reStructuredText documentation
 on:
   push:
     branches: [main]
     paths:
       - 'packages/asciidoc/**'
+      - 'packages/restructuredtext/**'
+      - 'config/api/restructuredtext.json'
       - 'shared/**'
       - 'config/api/base.json'
       - 'config/api/asciidoc.json'
@@ -13,7 +15,7 @@ on:
       - 'pnpm-*.yaml'
       - '.github/workflows/asciidoc-pages.yml'
   workflow_dispatch:
-  # Changes to tp-asciidoc live in another repository.
+  # Check the two public parser repositories without a cross-repository write token.
   schedule:
     - cron: '17,47 * * * *'
 
@@ -30,19 +32,24 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       revision: ${{ steps.source.outputs.revision }}
+      rst: ${{ steps.source.outputs.rst }}
       publish: ${{ steps.source.outputs.publish }}
     steps:
       - id: source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          revision=$(gh api repos/tp-web-lab/tp-asciidoc/commits/main --jq .sha)
-          echo "revision=$revision" >> "$GITHUB_OUTPUT"
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            live=$(curl -fsSL --retry 2 https://tp-web-lab.github.io/tp-docs/asciidoc/revision.txt || true)
-            if [[ "$live" == "$revision" ]]; then exit 0; fi
-          fi
-          echo "publish=true" >> "$GITHUB_OUTPUT"
+          for package in asciidoc restructuredtext; do
+            sha=$(gh api "repos/tp-web-lab/tp-$package/commits/main" --jq .sha)
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+            if [[ "$package" == asciidoc ]]; then key=revision; else key=rst; fi
+            echo "$key=$sha" >> "$GITHUB_OUTPUT"
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+              live=$(curl -fsSL --retry 2 "https://tp-web-lab.github.io/tp-docs/$package/revision.txt" || true)
+              if [[ "$live" == "$sha" ]]; then continue; fi
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          done
 
   build:
     needs: check
@@ -59,6 +66,19 @@ jobs:
           repository: tp-web-lab/tp-asciidoc
           ref: ${{ needs.check.outputs.revision }}
           path: tp-asciidoc
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: tp-web-lab/tp-restructuredtext
+          ref: ${{ needs.check.outputs.rst }}
+          path: tp-restructuredtext
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: tp-web-lab/tp-markdown
+          ref: c9abd6c5bc5141c8b3c1095b4a49ed48c7afea84
+          path: tp-markdown
+          ssh-key: ${{ secrets.TP_MARKDOWN_READ_KEY }}
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
@@ -85,17 +105,22 @@ jobs:
           mv baseline/asciidoc/@tp/tp-components tp-components/dist
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm --dir tp-docs install --frozen-lockfile --ignore-scripts
-      - name: Build and test the parser
+      - name: Build and test both parsers
         run: |
           pnpm --dir tp-utilities build
           pnpm --dir tp-asciidoc typecheck:tests
           pnpm --dir tp-asciidoc test
           pnpm --dir tp-asciidoc build
+          pnpm --dir tp-markdown build
+          pnpm --dir tp-restructuredtext typecheck
+          pnpm --dir tp-restructuredtext test
+          pnpm --dir tp-restructuredtext build
       - name: Assemble GitHub Pages
         run: |
           mkdir site
-          rsync -a --exclude='/.git/' --exclude='/asciidoc/' baseline/ site/
+          rsync -a --exclude='/.git/' --exclude='/asciidoc/' --exclude='/restructuredtext/' baseline/ site/
           bash tp-docs/scripts/build-asciidoc-pages.sh "$GITHUB_WORKSPACE/site"
+          bash tp-docs/scripts/build-asciidoc-pages.sh "$GITHUB_WORKSPACE/site" restructuredtext
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

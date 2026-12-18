@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare the document tree and the HTML fragment</title>
+<style>
+  body { font: 1.15rem/1.5 system-ui; margin: .75rem }
+  button, textarea { font: inherit }
+  textarea, iframe { width: 100%; box-sizing: border-box }
+  textarea { field-sizing: content; min-height: 7em }
+  pre { padding: 1em; background: #101721; color: #f0f6fc; overflow: auto; max-height: 12em }
+</style>
+<label for="source">reStructuredText</label>
+<textarea id="source">
+A paragraph followed by a list.
+
+* First item
+* Second item
+</textarea>
+<button type="button">Convert</button>
+<h3>AST</h3><pre id="tree"></pre>
+<h3>HTML</h3><pre id="html"></pre>
+<iframe sandbox title="Rendered HTML"></iframe>
+<p role="status"></p>
+<script type="module">
+  import { TpRestructuredTextParser } from 'https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js';
+  const status = document.querySelector('[role=status]');
+  async function run() {
+    status.textContent = 'Loading or converting…';
+    try {
+      const parser = new TpRestructuredTextParser({ settings: { raw_enabled: false } });
+      const source = document.querySelector('#source').value;
+      const { ast, html } = await parser.renderDocument(source); // <1>
+      document.querySelector('#tree').textContent = JSON.stringify(ast, null, 2);
+      document.querySelector('#html').textContent = html;
+      document.querySelector('iframe').srcdoc = html;
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
+  document.querySelector('button')?.addEventListener('click', run);
+  await run();
+</script>
+</html>

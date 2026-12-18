@@ -65,6 +65,9 @@ importers:
 
   packages/restructuredtext:
     dependencies:
+      '@tp/tp-restructuredtext':
+        specifier: link:../../../tp-restructuredtext
+        version: link:../../../tp-restructuredtext
       '@tp/tp-components':
         specifier: link:../../../tp-components
         version: link:../../../tp-components

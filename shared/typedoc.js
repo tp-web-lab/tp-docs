@@ -20,7 +20,7 @@ function tpApiEnhancePage() {
   (main ?? document.body).prepend(navigation);
 
   // Keep the README's guide link on the same deployment as the API.
-  const guide = document.querySelector('a[href="https://tp-web-lab.github.io/tp-docs/asciidoc/"]');
+  const guide = document.querySelector('a[href="https://tp-web-lab.github.io/tp-docs/asciidoc/"], a[href="https://tp-web-lab.github.io/tp-docs/restructuredtext/"]');
   if (guide) guide.href = tpApiSiteRoot.href;
 
   const examples = [...document.querySelectorAll('.tsd-tag-example > pre > code')]

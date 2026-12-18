@@ -57,7 +57,7 @@
             :intrinsic:
             :center-text:
             
-            :raw-html:`<tp-button size=xxl variant=brand href="base.rst">Read the doc</tp-button>`
+            :raw-html:`<tp-button size=xxl variant=brand href="usage.rst">Read the doc</tp-button>`
 
     .. tp-card::
 
@@ -72,5 +72,5 @@
             :intrinsic:
             :center-text:
             
-            :raw-html:`<tp-button size=xxl variant=brand href="https://tp-web-lab.github.io/tp-restructuredtext/api/">Explore the API</tp-button>`
+            :raw-html:`<tp-button size=xxl variant=brand href="./api/index.html">Explore the API</tp-button>`
 
