@@ -49,8 +49,10 @@ for path in (site / 'docs').rglob('*.' + ext):
     if updated != text:
         path.write_text(updated)
     required.extend(re.findall(re.escape(prefix) + r'(docs/[\w./-]+)', updated))
-    if rst:
-        required.extend(re.findall(r'^\s*:src: (docs/[\w./-]+)', updated, re.M))
+    if rst and path.parent == site / 'docs':
+        # The RST viewer and code editor resolve src relative to the chapter.
+        for src in re.findall(r'^ *\.\. tp-(?:restructuredtext-viewer|code-editor)::\n(?: +:.*\n)*? +:src: (\S+)', updated, re.M):
+            required.append('docs/' + src)
 for name in required:
     if not (site / name).is_file() or not (site / name).stat().st_size:
         sys.exit(f'Missing publication file: {name}')

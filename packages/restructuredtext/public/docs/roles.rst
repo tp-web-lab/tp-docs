@@ -42,7 +42,7 @@ with colons.  For example:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-01.rst
+   :src: roles-examples/example-01.rst
 
 A "default role" may be defined by applications of reStructuredText; it
 is used if no explicit ``:role:`` prefix or suffix is given.  The
@@ -76,7 +76,7 @@ Standard Roles
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-18.rst
+   :src: roles-examples/example-18.rst
 
 
 .. class:: field-indent-12em
@@ -101,7 +101,7 @@ An example of an abbreviation is ‘St’ being used instead of ‘Street’.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-19.rst
+   :src: roles-examples/example-19.rst
 
 
 .. class:: field-indent-12em
@@ -125,7 +125,7 @@ An acronym.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-20.rst
+   :src: roles-examples/example-20.rst
 
 
 .. class:: field-indent-12em
@@ -150,7 +150,7 @@ a role "tex" to mark up and highlight LaTeX examples:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-02.rst
+   :src: roles-examples/example-02.rst
 
 A different `highlight language`_ can be specified in the
 `"language" option`_:
@@ -164,7 +164,7 @@ A different `highlight language`_ can be specified in the
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-03.rst
+   :src: roles-examples/example-03.rst
 
 Content of the new role is parsed and tagged by the Pygments_ syntax
 highlighter.  See the `"code" directive`_ for more info on syntax highlight
@@ -198,7 +198,7 @@ Implements emphasis.  These are equivalent:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-04.rst
+   :src: roles-examples/example-04.rst
 
 ---------
 :literal:
@@ -220,7 +220,7 @@ Implements inline literal text.  These are equivalent:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-05.rst
+   :src: roles-examples/example-05.rst
 
 Care must be taken with backslash-escapes though.  These are *not*
 equivalent:
@@ -234,7 +234,7 @@ equivalent:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-06.rst
+   :src: roles-examples/example-06.rst
 
 The backslashes in the first line are preserved (and do nothing),
 whereas the backslashes in the second line escape the following
@@ -267,7 +267,7 @@ The input format is LaTeX math syntax without the “math delimiters“
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-07.rst
+   :src: roles-examples/example-07.rst
 
 See the `"math" directive`_ (producing display formulas) for more info
 on mathematical notation in reStructuredText.
@@ -295,7 +295,7 @@ used.  The content must be a number, for example:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-08.rst
+   :src: roles-examples/example-08.rst
 
 This is equivalent to:
 
@@ -308,7 +308,7 @@ This is equivalent to:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-09.rst
+   :src: roles-examples/example-09.rst
 
 ---------------
 :rfc-reference:
@@ -332,7 +332,7 @@ used.  The content must be a number [#]_, for example:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-10.rst
+   :src: roles-examples/example-10.rst
 
 This is equivalent to:
 
@@ -345,7 +345,7 @@ This is equivalent to:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-11.rst
+   :src: roles-examples/example-11.rst
 
 .. [#] You can link to a specific section by saying
    ``:rfc:`number#anchor```. (New in Docutils 0.15.)
@@ -377,7 +377,7 @@ Implements strong emphasis.  These are equivalent:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-12.rst
+   :src: roles-examples/example-12.rst
 
 -----------
 :subscript:
@@ -406,7 +406,7 @@ Implements subscripts.
 
    .. tp-restructuredtext-viewer::
       :lite:
-      :src: docs/roles-examples/example-13.rst
+      :src: roles-examples/example-13.rst
 
    In such cases, readability of the plain text can be greatly
    improved with substitutions [#]_:
@@ -420,7 +420,7 @@ Implements subscripts.
 
    .. tp-restructuredtext-viewer::
       :lite:
-      :src: docs/roles-examples/example-14.rst
+      :src: roles-examples/example-14.rst
 
    See `the reStructuredText spec`__ for further information on
    `character-level markup`__ and `the substitution mechanism`__.
@@ -446,7 +446,7 @@ Implements subscripts.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-21.rst
+   :src: roles-examples/example-21.rst
 
 
 .. class:: field-indent-12em
@@ -470,7 +470,7 @@ Implements superscripts.  See the tip in `:subscript:`_ above.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-22.rst
+   :src: roles-examples/example-22.rst
 
 
 .. class:: field-indent-12em
@@ -500,7 +500,7 @@ role (see below) for this example:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-15.rst
+   :src: roles-examples/example-15.rst
 
 The following document fragment (pseudo-XML_) will result from
 processing::
@@ -568,7 +568,7 @@ For example, the following creates an HTML-specific "raw-html" role:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-16.rst
+   :src: roles-examples/example-16.rst
 
 This role can now be used directly to pass data untouched to the HTML
 Writer.  For example:
@@ -582,7 +582,7 @@ Writer.  For example:
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-17.rst
+   :src: roles-examples/example-17.rst
 
 .. Tip:: Roles based on "raw" should clearly indicate their origin, so
    they are not mistaken for reStructuredText markup.  Using a "raw-"
@@ -666,7 +666,7 @@ The standard definition files are not automatically included in browser document
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/roles-examples/example-23.rst
+   :src: roles-examples/example-23.rst
 
 For further details, see the `complete Docutils role reference <https://docutils.sourceforge.io/docs/ref/rst/roles.html>`_ and the `role directive <https://docutils.sourceforge.io/docs/ref/rst/directives.html#role>`_.
 

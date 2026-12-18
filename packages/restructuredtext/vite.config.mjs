@@ -21,6 +21,7 @@ export default env => mergeConfig(config(env), {
     },
   },
   plugins: env.isPreview ? [] : [viteStaticCopy({ targets: [
+    { src: 'usage/*.html', dest: 'docs' },
     { src: 'usage/*.html', dest: 'docs', rename: name => name + '.html.txt' },
   ] })],
 });

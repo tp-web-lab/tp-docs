@@ -49,7 +49,7 @@ Write a directive named after the element, such as ``.. tp-callout::``. Indent i
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/block.rst
+   :src: extensions-examples/block.rst
 
 
 Use ``.. html-header::`` and ``.. html-footer::`` for in-place HTML containers; the native ``header`` and ``footer`` directives retain their Docutils page-decoration meaning. Paragraph directives preserve one paragraph without nesting a second ``p`` inside it.
@@ -68,7 +68,7 @@ Use an interpreted-text role such as ``:tp-badge:`Ready``` inside a paragraph. T
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/inline.rst
+   :src: extensions-examples/inline.rst
 
 
 Inline component content is plain text, escaped for HTML; it is not recursively parsed as RST. Use the block form when the content needs lists, formatting or nested elements.
@@ -87,7 +87,7 @@ Each ``:name: value`` option becomes an HTML attribute. Use ``:id:`` for an iden
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/attributes.rst
+   :src: extensions-examples/attributes.rst
 
 
 Nested elements
@@ -104,7 +104,7 @@ RST uses indentation, not delimiter lengths, to express nesting. The following e
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/nested.rst
+   :src: extensions-examples/nested.rst
 
 
 Elements without content
@@ -121,7 +121,7 @@ An empty directive can consist of its element name and options alone. If a compo
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/empty.rst
+   :src: extensions-examples/empty.rst
 
 
 Standard HTML and CSS roles
@@ -140,7 +140,7 @@ A role defined without a component base adds CSS classes to inline text. It does
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/html.rst
+   :src: extensions-examples/html.rst
 
 
 Loading another component library
@@ -162,7 +162,7 @@ This example imports only the `Shoelace button <https://shoelace.style/component
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/shoelace.rst
+   :src: extensions-examples/shoelace.rst
 
 
 Change ``:variant: primary`` to ``:variant: success``, or add an empty ``:disabled:`` option to the button.
@@ -181,7 +181,7 @@ React and Vue components are not automatically custom elements. Loading their mo
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/react.rst
+   :src: extensions-examples/react.rst
 
 
 Move the picker or change the initial color in ``useState``. The module shares a pinned React version with its dependencies. It unmounts the React root when leaving the example document; if removing just the container in your application, call ``root.unmount()`` before removing it.
@@ -200,7 +200,7 @@ Vue's `defineCustomElement <https://vuejs.org/guide/extras/web-components.html>`
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/vue.rst
+   :src: extensions-examples/vue.rst
 
 
 Click the counter or change ``:start: 3``. The render function uses ``h()`` without a Vue file compiler. Vue manages the custom element's mount/unmount lifecycle; a new definition requires a new document, as provided when refreshing the viewer result.
@@ -221,7 +221,7 @@ The native ``math`` role and directive accept LaTeX math syntax. TP also provide
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/math.rst
+   :src: extensions-examples/math.rst
 
 
 Executing doctests
@@ -238,7 +238,7 @@ The native RST doctest syntax normally displays Python prompts and expected outp
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/doctest.rst
+   :src: extensions-examples/doctest.rst
    :doctest:
 
 
@@ -267,7 +267,7 @@ These options extend Docutils; they do not turn the table into a custom element.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/column-widths.rst
+   :src: extensions-examples/column-widths.rst
 
 Native table cell alignment
 ---------------------------
@@ -289,7 +289,7 @@ Alignment can be combined with the width options above, rich cell content, line 
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/cell-alignments.rst
+   :src: extensions-examples/cell-alignments.rst
 
 
 Native table cell borders
@@ -308,7 +308,7 @@ Coordinates are one-based row,column pairs, including header rows. Address a mer
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/cell-borders.rst
+   :src: extensions-examples/cell-borders.rst
 
 
 Initial heading level
@@ -325,7 +325,7 @@ The TP directive ``.. heading-level:: 2`` makes the first native section title a
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/heading-level.rst
+   :src: extensions-examples/heading-level.rst
 
 ``.. heading-levels:: 2,4,3,6`` assigns explicit HTML levels to successive native headings and disables document-title promotion. Values must be 1–6. Use this sequence for skipped levels; use ``heading-level`` for a contiguous hierarchy.
 
@@ -338,7 +338,7 @@ The TP directive ``.. heading-level:: 2`` makes the first native section title a
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/heading-levels.rst
+   :src: extensions-examples/heading-levels.rst
 
 Custom list markers and spacing
 -------------------------------
@@ -358,7 +358,7 @@ Wrap one native list in the ``list-options`` directive.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/list-options.rst
+   :src: extensions-examples/list-options.rst
 
 Images and transformations
 --------------------------
@@ -380,7 +380,7 @@ Use options on native image, figure and substitution directives. Inline substitu
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/image-options.rst
+   :src: extensions-examples/image-options.rst
 
 Semantic media
 --------------
@@ -408,7 +408,7 @@ Try playback and enable English subtitles; edit sources or tracks to compare the
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/native-media.rst
+   :src: extensions-examples/native-media.rst
 
 Literal and numbered code
 -------------------------
@@ -426,7 +426,7 @@ The example starts at line 20 and preserves the indentation of its first line.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/literal-code.rst
+   :src: extensions-examples/literal-code.rst
 
 
 Native language scopes and attributes
@@ -443,7 +443,7 @@ The TP ``.. attributes::`` metadata directive applies its options to the next na
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/native-metadata.rst
+   :src: extensions-examples/native-metadata.rst
 
 
 Compound image figures and exact targets
@@ -464,7 +464,7 @@ Exact target names are retained before Docutils normalizes references: ``Part_A_
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/native-complex.rst
+   :src: extensions-examples/native-complex.rst
 
 
 General figures and replacement content
@@ -485,7 +485,7 @@ The following example includes nested figures, empty captions and interleaved me
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/native-nested.rst
+   :src: extensions-examples/native-nested.rst
 
 General figures can start with a code block, a list or another native block instead of an image. Mixed captions retain both phrasing content and paragraphs. The figure-layout option keeps the caption range; unwrap=N,M identifies temporary paragraph positions whose phrasing content must remain directly inside the figure or caption. These are TP options on native structures, not raw HTML payloads. Default presentation remains the responsibility of the host styles.
 
@@ -506,7 +506,7 @@ General figures use native ``.. container::`` with ``:figure-layout:`` and inden
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/native-general.rst
+   :src: extensions-examples/native-general.rst
 
 
 Nested interpreted roles preserve three levels of attributed quotations. Each surrounding role adds one escaping layer to the inner backslashes and backticks; the parser removes one layer before parsing its nested inline content. Literal escapes other than those nesting delimiters remain intact.
@@ -542,7 +542,7 @@ The native ``sectnum`` directive accepts the TP ``start-at`` option, for example
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/automatic-numbering.rst
+   :src: extensions-examples/automatic-numbering.rst
 
 Exercises and examples
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -558,7 +558,7 @@ The TP directives ``exercise-numbering`` and ``example-numbering`` accept ``star
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/extensions-examples/exercises-examples-numbering.rst
+   :src: extensions-examples/exercises-examples-numbering.rst
 
 List of examples
 ----------------

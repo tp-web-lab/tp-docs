@@ -107,7 +107,7 @@ Edit the source and select **Convert** to inspect both outputs. The preview uses
       :word-wrap:
       :language: html
       :filename: parse-convert.html
-      :src: docs/usage/parse-convert.html.txt
+      :src: usage/parse-convert.html
 
    .. tp-code-comment::
       :for: parse-convert-source
@@ -157,7 +157,7 @@ Keep a blank line between the paragraph and the list.
       :word-wrap:
       :language: html
       :filename: string.html
-      :src: docs/usage/string.html.txt
+      :src: usage/string.html
 
    .. tp-code-comment::
       :for: string-source
@@ -204,7 +204,7 @@ Change a list item and select **Convert**. The frame displays the new result.
       :word-wrap:
       :language: html
       :filename: textarea.html
-      :src: docs/usage/textarea.html.txt
+      :src: usage/textarea.html
 
    .. tp-code-comment::
       :for: textarea-source
@@ -251,7 +251,7 @@ Download `list.rst <usage/list.rst>`_ beside the HTML example and serve both fil
       :word-wrap:
       :language: html
       :filename: fetch.html
-      :src: docs/usage/fetch.html.txt
+      :src: usage/fetch.html
 
    .. tp-code-comment::
       :for: fetch-source
@@ -298,7 +298,7 @@ Use the ``rstviewer`` directive to show a document beside its source. After inse
       :word-wrap:
       :language: html
       :filename: rstviewer.html
-      :src: docs/usage/rstviewer.html.txt
+      :src: usage/rstviewer.html
 
    .. tp-code-comment::
       :for: rstviewer-source

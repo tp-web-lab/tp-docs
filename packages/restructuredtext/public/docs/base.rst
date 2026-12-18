@@ -32,7 +32,7 @@ The title, subtitle, author fields, dedication and abstract belong to the exampl
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/document-title-and-bibliographic-fields.rst
+   :src: demo-examples/document-title-and-bibliographic-fields.rst
 
 Structural Elements
 -------------------
@@ -49,7 +49,7 @@ Section Title
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/section-title.rst
+   :src: demo-examples/section-title.rst
 
 Transitions
 ~~~~~~~~~~~
@@ -63,7 +63,7 @@ Transitions
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/transitions.rst
+   :src: demo-examples/transitions.rst
 
 Body Elements
 -------------
@@ -80,7 +80,7 @@ Paragraphs
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/paragraphs.rst
+   :src: demo-examples/paragraphs.rst
 
 Inline Markup
 ^^^^^^^^^^^^^
@@ -96,7 +96,7 @@ This isolated example supplies its own target, substitution, citation and footno
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/inline-markup.rst
+   :src: demo-examples/inline-markup.rst
 
 Bullet Lists
 ~~~~~~~~~~~~
@@ -110,7 +110,7 @@ Bullet Lists
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/bullet-lists.rst
+   :src: demo-examples/bullet-lists.rst
 
 Enumerated Lists
 ~~~~~~~~~~~~~~~~
@@ -124,7 +124,7 @@ Enumerated Lists
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/enumerated-lists.rst
+   :src: demo-examples/enumerated-lists.rst
 
 Definition Lists
 ~~~~~~~~~~~~~~~~
@@ -138,7 +138,7 @@ Definition Lists
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/definition-lists.rst
+   :src: demo-examples/definition-lists.rst
 
 Field Lists
 ~~~~~~~~~~~
@@ -152,7 +152,7 @@ Field Lists
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/field-lists.rst
+   :src: demo-examples/field-lists.rst
 
 Option Lists
 ~~~~~~~~~~~~
@@ -166,7 +166,7 @@ Option Lists
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/option-lists.rst
+   :src: demo-examples/option-lists.rst
 
 Literal Blocks
 ~~~~~~~~~~~~~~
@@ -180,7 +180,7 @@ Literal Blocks
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/literal-blocks.rst
+   :src: demo-examples/literal-blocks.rst
 
 Line Blocks
 ~~~~~~~~~~~
@@ -194,7 +194,7 @@ Line Blocks
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/line-blocks.rst
+   :src: demo-examples/line-blocks.rst
 
 Block Quotes
 ~~~~~~~~~~~~
@@ -208,7 +208,7 @@ Block Quotes
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/block-quotes.rst
+   :src: demo-examples/block-quotes.rst
 
 Doctest Blocks
 ~~~~~~~~~~~~~~
@@ -224,7 +224,7 @@ These prompts are rendered as documentation. They are not executed by this lite 
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/doctest-blocks.rst
+   :src: demo-examples/doctest-blocks.rst
 
 Tables
 ~~~~~~
@@ -238,7 +238,7 @@ Tables
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/tables.rst
+   :src: demo-examples/tables.rst
 
 Footnotes
 ~~~~~~~~~
@@ -254,7 +254,7 @@ References and definitions are in the same example. The deliberately missing not
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/footnotes.rst
+   :src: demo-examples/footnotes.rst
 
 Citations
 ~~~~~~~~~
@@ -268,7 +268,7 @@ Citations
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/citations.rst
+   :src: demo-examples/citations.rst
 
 Targets
 ~~~~~~~
@@ -284,7 +284,7 @@ All internal destinations live in this example. Duplicate and missing targets ar
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/targets.rst
+   :src: demo-examples/targets.rst
 
 Directives
 ~~~~~~~~~~
@@ -305,7 +305,7 @@ Contents and numbering operate on each isolated document. The guide itself uses 
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/document-parts.rst
+   :src: demo-examples/document-parts.rst
 
 Images
 ^^^^^^
@@ -319,7 +319,7 @@ Images
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/images.rst
+   :src: demo-examples/images.rst
 
 Admonitions
 ^^^^^^^^^^^
@@ -333,7 +333,7 @@ Admonitions
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/admonitions.rst
+   :src: demo-examples/admonitions.rst
 
 Topics, Sidebars, and Rubrics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -347,7 +347,7 @@ Topics, Sidebars, and Rubrics
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/topics-sidebars-and-rubrics.rst
+   :src: demo-examples/topics-sidebars-and-rubrics.rst
 
 Target Footnotes
 ^^^^^^^^^^^^^^^^
@@ -361,7 +361,7 @@ Target Footnotes
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/target-footnotes.rst
+   :src: demo-examples/target-footnotes.rst
 
 Replacement Text
 ^^^^^^^^^^^^^^^^
@@ -375,7 +375,7 @@ Replacement Text
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/replacement-text.rst
+   :src: demo-examples/replacement-text.rst
 
 Compound Paragraph
 ^^^^^^^^^^^^^^^^^^
@@ -389,7 +389,7 @@ Compound Paragraph
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/compound-paragraph.rst
+   :src: demo-examples/compound-paragraph.rst
 
 Meta
 ^^^^
@@ -405,7 +405,7 @@ The meta directive describes document metadata. The TP renderer returns a body f
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/meta.rst
+   :src: demo-examples/meta.rst
 
 Substitution Definitions
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -419,7 +419,7 @@ Substitution Definitions
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/substitution-definitions.rst
+   :src: demo-examples/substitution-definitions.rst
 
 Comments
 ~~~~~~~~
@@ -433,7 +433,7 @@ Comments
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/comments.rst
+   :src: demo-examples/comments.rst
 
 Error handling
 --------------
@@ -449,7 +449,7 @@ This example intentionally contains six errors inherited from the demonstration.
 
 .. tp-restructuredtext-viewer::
    :lite:
-   :src: docs/demo-examples/intentional-diagnostics.rst
+   :src: demo-examples/intentional-diagnostics.rst
 
 For the complete language description, see the `reStructuredText reference <https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html>`_ and `directive reference <https://docutils.sourceforge.io/docs/ref/rst/directives.html>`_. Continue with `Extensions <extensions.rst>`_ for TP components and HTML elements.
 
