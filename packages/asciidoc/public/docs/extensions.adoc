@@ -841,6 +841,23 @@ Choose labels with `:figure-caption:`, `:table-caption:` and `:listing-caption:`
 
 By default, object counters restart at each level-one heading. Set `within` in a numbering rule to a heading level from 1 to 6 to choose where to restart, or to `false` for continuous numbering.
 
+[details]
+====
+[summary]
+======
+Custom numbering series
+======
+
+To number musical scores independently of figures and tables, define a `score` series in the document header. The CSS selector matches every `tp-abc-music` element, and `within` keeps the sequence continuous across sections.
+
+[source.tp-dark,asciidoc]
+----
+:tp-numbering: {"score":{"label":"Score","selector":"tp-abc-music","within":false}}
+----
+
+The first two scores receive the labels _Score 1_ and _Score 2_. To count only selected elements, omit `selector` and add `data-numbering="score"` to each element you want to number.
+====
+
 [#ex-automatic-numbering.tp-example,data-numbering="example"]
 [strong,data-numbering-caption="true"]#Numbering sections, figures, tables and code#
 

@@ -125,6 +125,27 @@ The resulting HTML fragment is shown below.
 <p>Hello, <strong>Ada</strong>!</p>
 ----
 
+[details]
+====
+[summary]
+======
+Syntax highlighting and math in dynamically inserted HTML
+======
+
+For source listings and math, `convert()` adds scripts to load Highlight.js and MathJax as needed. Assigning the result to `innerHTML` leaves those scripts inactive.
+
+* For code listings, load https://highlightjs.org/[Highlight.js] and a theme stylesheet on the host page. Call `hljs.highlightElement(code)` for each new code element. The built-in AsciiDoc viewer already highlights its source and HTML panes with a dark theme.
+* For TeX and AsciiMath, load https://www.mathjax.org/[MathJax 4] with the appropriate input processors and SVG output. After inserting the HTML, wait for MathJax to finish loading and typeset only the new content.
+
+[source.tp-dark,javascript]
+----
+const root = document.querySelector('#output');
+root.innerHTML = await convert(source, options);
+await MathJax.startup.promise;
+await MathJax.typesetPromise([root]);
+----
+====
+
 === Compare the AST and HTML
 
 [#ex-usage-parse-convert.tp-example,data-numbering="example"]
