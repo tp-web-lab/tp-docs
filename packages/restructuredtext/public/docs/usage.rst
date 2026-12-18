@@ -16,39 +16,52 @@ The first conversion downloads the Python runtime, Docutils and Pygments. Furthe
 Importing tp-restructuredtext
 -----------------------------
 
+Choose the tab that matches your project. Each example renders the same paragraph in an element with ``id="output"``.
+
 .. tp-tabs::
    :selected: 1
 
    script
-      Use dynamic import in a regular script.
+      In a regular HTML script, use the asynchronous ``import()`` function to load the module from the CDN.
 
       .. code-block:: html
          :class: tp-dark
 
+         <main id="output"></main>
          <script>
-           import('https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js').then(async ({ convert }) => {
-             console.log(await convert('Hello, **tp-restructuredtext**!'));
-           });
+           import('https://cdn.jsdelivr.net/npm/@tp/tp-restructuredtext@1.0.0/+esm')
+             .then(async ({ convert }) => {
+               document.querySelector('#output').innerHTML = await convert('Hello, ``tp-restructuredtext``!');
+             });
          </script>
+
+      The version is optional. Without ``@1.0.0``, jsDelivr serves the latest release. Pinning the version keeps your application on the release you tested, even after an update.
+
+      The ``/+esm`` suffix tells jsDelivr to serve an ECMAScript module and turn dependency names into URLs the browser can load. You can omit it if you provide a browser-ready module or an import map that resolves those names.
 
    import
-      Use a module script for top-level await. The downloadable examples import the browser bundle hosted with this guide.
+      In a JavaScript module, import ``convert`` directly from the CDN. You can also use this code inside a ``<script type="module">`` block.
 
-      .. code-block:: html
+      .. code-block:: javascript
          :class: tp-dark
 
-         <script type="module">
-           import { convert } from 'https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js';
-           console.log(await convert('Hello, **tp-restructuredtext**!'));
-         </script>
+         import { convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-restructuredtext@1.0.0/+esm';
+
+         document.querySelector('#output').innerHTML = await convert('Hello, ``tp-restructuredtext``!');
+
+      The version is optional. Without ``@1.0.0``, jsDelivr serves the latest release. Pinning the version keeps your application on the release you tested, even after an update.
+
+      The ``/+esm`` suffix tells jsDelivr to serve an ECMAScript module and turn dependency names into URLs the browser can load. You can omit it if you provide a browser-ready module or an import map that resolves those names.
 
    bundle
-      If your project resolves the TP workspace packages, import the package by name.
+      Add the package to your project with ``pnpm add @tp/tp-restructuredtext`` or ``npm install @tp/tp-restructuredtext``. Your bundler resolves the package name when it builds your application.
 
       .. code-block:: javascript
          :class: tp-dark
 
          import { convert } from '@tp/tp-restructuredtext';
+
+         document.querySelector('#output').innerHTML = await convert('Hello, ``tp-restructuredtext``!');
 
 Simplified API
 --------------
