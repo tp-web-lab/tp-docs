@@ -8,6 +8,8 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@tp/tp-components": "link:../../../tp-components"
+    "@tp/tp-asciidoc": "link:../../../tp-asciidoc",
+    "@tp/tp-components": "link:../../../tp-components",
+    "highlight.js": "11.11.1"
   }
 }

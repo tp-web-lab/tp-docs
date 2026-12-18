@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AsciiDoc from a string</title>
+<style>
+  html { font-size: 125% }
+</style>
+<main id="output"></main> <!-- <1> -->
+<script type="module">
+  import { convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm'; // <2>
+
+  const source = `
+This is a paragraph followed by a list :
+
+- item 1
+- item 2
+`; // <3>
+
+  document.querySelector('#output').innerHTML = await convert(source); // <4>
+</script>
+</html>

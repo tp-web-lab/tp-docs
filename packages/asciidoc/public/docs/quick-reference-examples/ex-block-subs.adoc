@@ -1,6 +1,6 @@
 :release-version: 2.4.3
 
-[source,xml,subs=attributes+]
+[source.tp-dark,xml,subs=attributes+]
 ----
 <dependency>
   <groupId>org.asciidoctor</groupId>

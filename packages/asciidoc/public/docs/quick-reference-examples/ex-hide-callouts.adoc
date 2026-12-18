@@ -1,4 +1,4 @@
-[source,text,role=no-copy-callouts]
+[source,text,role="no-copy-callouts tp-dark"]
 ----
 line of code // <1>
 line of code # <2>

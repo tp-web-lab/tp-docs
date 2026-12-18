@@ -1,6 +1,7 @@
 ====
 Here's a sample AsciiDoc document:
 
+[.tp-dark]
 ----
 = Title of Document
 Doc Writer

@@ -1,4 +1,4 @@
-[source,javascript]
+[source.tp-dark,javascript]
 ----
 const count = 3; // <1>
 ----

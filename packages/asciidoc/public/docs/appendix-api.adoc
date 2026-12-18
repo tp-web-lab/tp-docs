@@ -1,0 +1,12 @@
+= Application Programming Interface
+
+[h1,data-appendix="true"]
+====
+{doctitle}
+====
+
+link:./api/index.html[Open the API in a new tab,window=_blank]
+
+[iframe,src="./api/index.html",title="@tp/tp-asciidoc API",style="display:block;width:100%;height:max(24rem,calc(100dvh - 13rem));border:0"]
+====
+====

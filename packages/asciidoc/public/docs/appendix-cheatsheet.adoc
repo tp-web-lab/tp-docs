@@ -1,4 +1,5 @@
 = TP AsciiDoc cheat sheet
+:relfilesuffix: .adoc
 
 [h1,data-appendix="true"]
 ====
@@ -9,256 +10,284 @@
 ====
 ====
 
-A compact reference for writing documents with TP AsciiDoc: native syntax and useful TP additions. These examples are written for this guide. Each viewer is an independent document; definitions, attributes and references do not affect the other examples.
+xref:base.adoc[Base — Standard AsciiDoc syntax] · xref:extensions.adoc[Extensions — TP examples]
 
-The editable examples use https://tp-web-lab.github.io/tp-components/#/components/asciidoc-viewer/index.md[`tp-asciidoc-viewer`] from `@tp/tp-components` in lite mode. Use Show code to edit an example and compare its result. See link:base.adoc[Base] and link:extensions.adoc[Extensions] for the full guide.
+== Semantic HTML
 
-== Document and text
+[source.tp-dark,asciidoc]
+----
+[⟨html-element⟩,⟨attributes⟩]
+====
+⟨content⟩
+====
 
-[.tp-example]
-=== Headings and paragraphs
+[⟨inline-element⟩,⟨attributes⟩]#⟨text⟩#
+[span,style="⟨css⟩"]#⟨text⟩#
+----
 
-Use equals signs for heading levels and a blank line between paragraphs.
+See example xref:extensions.adoc#ex-semantic-html[104].
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/headings-and-paragraphs.adoc]
+== Lorem Ipsum extension
+
+[source.tp-dark,asciidoc]
+----
+lorem::[]
+lorem::⟨type⟩[⟨attributes⟩]
+lorem::[type=⟨type⟩,⟨attributes⟩]
+
+⟨type⟩  ::= p | dl | ol | ul | sentence | title
+⟨count⟩ ::= ⟨integer⟩ | ⟨min⟩-⟨max⟩
+
+length=⟨count⟩
+words-per-sentence=⟨count⟩      | wordsPerSentence=⟨count⟩
+sentences-per-paragraph=⟨count⟩ | sentencesPerParagraph=⟨count⟩
+seed=⟨integer⟩
+----
+
+See examples xref:extensions.adoc#ex-lorem-default[105], xref:extensions.adoc#ex-lorem-dl[106], xref:extensions.adoc#ex-lorem-counts[107], xref:extensions.adoc#ex-lorem-ranges[108].
+
+== AsciiDoc viewer extension
+
+[source.tp-dark,asciidoc]
+------
+[adocviewer]
+----
+⟨AsciiDoc⟩
+----
+
+[adocviewer,layout=⟨layout⟩]
+[adocviewer%allow-script]
+⟨layout⟩ ::= both | source | output
+------
+
+See examples xref:extensions.adoc#ex-adocviewer[109], xref:extensions.adoc#ex-adocviewer-allow-script[110].
+
+== Web component extension
+
+=== Block elements
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩,⟨attributes⟩]
+====
+⟨content⟩
+====
+----
+
+See example xref:extensions.adoc#ex-block[111].
+
+=== Inline elements
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩,⟨attributes⟩]#⟨text⟩#
+----
+
+See examples xref:extensions.adoc#ex-inline[112], xref:extensions.adoc#ex-html[116].
+
+=== Attributes, identifiers and classes
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩#⟨id⟩.⟨class⟩%⟨flag⟩,⟨name⟩="⟨value⟩"]
+[⟨custom-element⟩,id="⟨id⟩",role="⟨classes⟩",options="⟨flags⟩"]
+----
+
+See examples xref:extensions.adoc#ex-attributes[113], xref:extensions.adoc#ex-roles[117].
+
+=== Nested elements
+
+[source.tp-dark,asciidoc]
+----
+[⟨outer-element⟩]
+====
+[⟨inner-element⟩]
+======
+⟨content⟩
+======
+====
+----
+
+See example xref:extensions.adoc#ex-nested[114].
+
+=== Elements without content
+
+[source.tp-dark,asciidoc]
+----
+[⟨custom-element⟩,⟨attributes⟩]
 ====
 ====
 
-[.tp-example]
-=== Line breaks and literal text
+[⟨custom-element⟩,⟨attributes⟩]#{empty}#
+----
 
-A plus at the end of a line forces a line break. Indentation creates literal text.
+See example xref:extensions.adoc#ex-empty[115].
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/line-breaks-and-literal-text.adoc]
+=== Loading custom elements
+
+[source.tp-dark,asciidoc]
+----
+[link,rel=stylesheet,href="⟨url⟩"]
 ====
 ====
 
-[.tp-example]
-=== Text formatting
-
-Use stars, underscores and backticks for strong text, emphasis and inline code.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/text-formatting.adoc]
+[script,type=module,src="⟨url⟩"]
 ====
 ====
+----
 
-[.tp-example]
-=== Attributes and substitutions
+See examples xref:extensions.adoc#ex-shoelace[118], xref:extensions.adoc#ex-react[119], xref:extensions.adoc#ex-vue[120].
 
-Declare document attributes before the body and reference them with braces.
+== Native AsciiDoc extensions
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/attributes-and-substitutions.adoc]
+=== Tables
+
+[source.tp-dark,asciidoc]
+----
+[column-widths="⟨width⟩,⟨width⟩,…",table-width="⟨length⟩",table-layout=⟨layout⟩]
+[cell-borders="⟨row⟩,⟨column⟩/⟨property⟩=⟨value⟩; …"]
+
+⟨width⟩  ::= ⟨length⟩ | ⟨percentage⟩ | auto | * | ⟨weight⟩*
+⟨layout⟩ ::= auto | fixed
+----
+
+See examples xref:extensions.adoc#ex-column-widths[121], xref:extensions.adoc#ex-cell-borders[122].
+
+=== Lists
+
+[source.tp-dark,asciidoc]
+----
+[list-label="⟨pattern⟩",list-start=⟨integer⟩]
+[list-resume=true]
+[list-leftmargin="⟨length⟩",list-itemsep="⟨length⟩",list-topsep="⟨length⟩"]
+[list-item-labels="⟨index⟩=⟨label⟩; …"]
+[list-item-markup="⟨index⟩=⟨encoded-markup⟩; …"]
+
+⟨pattern⟩ ::= ⟨prefix⟩⟨counter⟩⟨suffix⟩
+⟨counter⟩ ::= @1 | @a | @A | @i | @I | @@
+----
+
+See example xref:extensions.adoc#ex-list-options[123].
+
+=== Figures and images
+
+[source.tp-dark,asciidoc]
+----
+[example,figure-layout="⟨start⟩:⟨count⟩:⟨format⟩;⟨options⟩"]
 ====
-====
-
-[.tp-example]
-=== Links and anchors
-
-Give a section an ID and use a cross-reference to link to it.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/links-and-anchors.adoc]
-====
-====
-
-== Lists and quotations
-
-[.tp-example]
-=== Nested lists
-
-Repeat the marker for each nesting level.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/nested-lists.adoc]
-====
-====
-
-[.tp-example]
-=== Checklist
-
-Use empty or checked boxes for task items.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/checklist.adoc]
-====
-====
-
-[.tp-example]
-=== Description lists
-
-Put the term before a double colon.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/description-lists.adoc]
-====
+⟨blocks⟩
 ====
 
-[.tp-example]
-=== Block quotation
+⟨format⟩ ::= inline | blocks
+caption-present=true
+unwrap=⟨index⟩,⟨index⟩,…
+figure.⟨attribute⟩=⟨encoded-value⟩
+caption.⟨attribute⟩=⟨encoded-value⟩
 
-Use a quote block and provide its attribution.
+image::⟨url⟩[⟨alt⟩,⟨image-options⟩]
+image-angle=⟨degrees⟩
+image-scale=⟨factor⟩
+image-origin="⟨x⟩ ⟨y⟩"
+image-trim="⟨left⟩ ⟨bottom⟩ ⟨right⟩ ⟨top⟩"
+image-clip=true
+image-fit=contain
+image-transform="⟨css-transform⟩"
+image-attributes="⟨percent-encoded-json⟩"
+----
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/block-quotation.adoc]
-====
-====
+See examples xref:extensions.adoc#ex-native-complex[124], xref:extensions.adoc#ex-native-nested[125], xref:extensions.adoc#ex-native-general[126], xref:extensions.adoc#ex-image-options[127].
 
-[.tp-example]
-=== Admonitions
-
-NOTE, TIP, IMPORTANT, WARNING and CAUTION become TP callouts.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/admonitions.adoc]
-====
-====
-
-== Tables
-
-[.tp-example]
-=== Table, caption and alignment
-
-Use column specifiers for alignment and enable the heading row.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/table-caption-and-alignment.adoc]
-====
-====
-
-[.tp-example]
-=== Merged cells
-
-Prefix a cell with a span: 2+ merges two columns.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/merged-cells.adoc]
-====
-====
-
-[.tp-example]
-=== Rich table cells
-
-An a cell is parsed as AsciiDoc and can contain blocks.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/rich-table-cells.adoc]
-====
-====
-
-[.tp-example]
-=== Column widths
-
-TP table options preserve absolute and mixed widths.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/column-widths.adoc]
-====
-====
-
-== Code, math and references
-
-[.tp-example]
-=== Source blocks
-
-The source language enables syntax highlighting.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/source-blocks.adoc]
-====
-====
-
-[.tp-example]
-=== Code callouts
-
-Number a code annotation and describe it below the listing.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/code-callouts.adoc]
-====
-====
-
-[.tp-example]
-=== Mathematics
-
-Use latexmath or asciimath for inline formulas and display blocks.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/mathematics.adoc]
-====
-====
-
-[.tp-example]
-=== Footnotes
-
-Define a note at its first use and reuse its ID.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/footnotes.adoc]
-====
-====
-
-[.tp-example]
-=== Bibliography
-
-Define a bibliographic anchor and cite it with a cross-reference.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/bibliography.adoc]
-====
-====
-
-[.tp-example]
-=== Keyboard and menu notation
-
-Enable experimental before using keyboard and menu macros.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/keyboard-and-menu-notation.adoc]
-====
-====
-
-== Media, elements and includes
-
-[.tp-example]
-=== Images and captions
-
-Use image: inline and image:: for a standalone figure.
-
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/images-and-captions.adoc]
-====
-====
-
-[.tp-example]
 === Audio and video
 
-Native media macros create browser media controls.
+[source.tp-dark,asciidoc]
+----
+audio::⟨url⟩[tp-media=true,⟨options⟩]
+video::⟨url⟩[tp-media=true,⟨options⟩]
+⟨media⟩::tp-media-sources[tp-media=true,⟨options⟩]
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/audio-and-video.adoc]
+⟨media⟩ ::= audio | video
+⟨flag⟩  ::= true | false
+controls=⟨flag⟩,autoplay=⟨flag⟩,loop=⟨flag⟩,muted=⟨flag⟩
+preload=⟨none | metadata | auto⟩
+sources='[{"src":"⟨url⟩","type":"⟨mime-type⟩","media":"⟨media-query⟩"}]'
+tracks='[⟨track⟩,…]'
+⟨track⟩ ::= {"src":"⟨url⟩","kind":"⟨kind⟩","srclang":"⟨lang⟩",
+             "label":"⟨label⟩","default":⟨flag⟩}
+children-order="⟨child⟩,⟨child⟩,…"
+⟨child⟩ ::= s⟨index⟩ | t⟨index⟩ | b⟨index⟩
+fallback-unwrap="⟨index⟩,⟨index⟩,…"
+
+[example,media-container="⟨inline | blocks⟩"]
 ====
+⟨media-macro⟩
+
+⟨fallback⟩
 ====
+----
 
-[.tp-example]
-=== Nested custom elements
+See examples xref:extensions.adoc#ex-video-options[128], xref:extensions.adoc#ex-native-media[129].
 
-Use longer matching equals-sign fences to distinguish nested components.
+=== Code blocks
 
-[tp-asciidoc-viewer%lite,src=/docs/cheatsheet-examples/nested-custom-elements.adoc]
-====
-====
+[source.tp-dark,asciidoc]
+----
+[source.tp-dark,⟨language⟩,literal-tail="⟨tail⟩"]
+[literal,literal-tail="⟨tail⟩"]
+⟨tail⟩ ::= - | ⟨percent-encoded-whitespace⟩
+----
 
-[.tp-example]
-=== Inline custom elements
+See example xref:extensions.adoc#ex-literal-code[130].
 
-Use an inline element when the component can appear inside a paragraph. For a component that generates its own content, such as `tp-clock`, write `+{empty}+` between the two hash signs.
+=== HTML attributes
 
-[tp-asciidoc-viewer%lite,src=docs/cheatsheet-examples/inline-custom-elements.adoc]
-====
-====
+[source.tp-dark,asciidoc]
+----
+[lang="⟨lang⟩",tp-attributes="⟨percent-encoded-json⟩"]
+[quote,cite="⟨url⟩"]
+[lang="⟨lang⟩"]#⟨text⟩#
+[⟨a⟩]###⟨text⟩ [⟨b⟩]##⟨text⟩ [⟨c⟩]#⟨text⟩# ⟨text⟩## ⟨text⟩###
+[id="⟨id⟩",tp-empty=true]##empty##
+----
 
-[.tp-example]
-=== Include a document
+See examples xref:extensions.adoc#ex-native-metadata[131], xref:extensions.adoc#ex-empty-span[132].
 
-The included file is interpreted as AsciiDoc.
+== Automatic numbering extension
 
-[tp-asciidoc-viewer%lite,src=docs/cheatsheet-examples/include-a-document.adoc]
-====
-====
+=== Sections, figures, tables and code
 
-[.tp-example]
-=== Include source code
+[source.tp-dark,asciidoc]
+----
+:sectnum-start: ⟨number⟩.⟨number⟩
+:figure-numbering:
+:table-numbering:
+:code-numbering:
+:⟨kind⟩-start: ⟨integer⟩
+:⟨kind⟩-prefix: "⟨prefix⟩"
+:code-caption: ⟨label⟩
+:tp-numbering: {"⟨kind⟩":{"within":⟨1…6 | false⟩}}
 
-Place include inside a source block to display the file as code.
+⟨kind⟩ ::= figure | table | code
+[role="unnumbered"]
+----
 
-[tp-asciidoc-viewer%lite,src=docs/cheatsheet-examples/include-source-code.adoc]
-====
-====
+See example xref:extensions.adoc#ex-automatic-numbering[133].
 
-== List of examples
+=== Exercises and examples
 
-[tp-listof,selector=".tp-example"]
-====
-====
+[source.tp-dark,asciidoc]
+----
+:exercise-numbering:
+:example-numbering:
+:⟨kind⟩-start: ⟨integer⟩
+:⟨kind⟩-prefix: "⟨prefix⟩"
+:exercise-caption: ⟨label⟩
+:tp-numbering: {"⟨kind⟩":{"within":⟨1…6 | false⟩}}
+
+⟨kind⟩ ::= exercise | example
+[data-numbering="⟨kind⟩",data-number="⟨integer⟩"]
+[⟨element⟩,data-numbering-caption="true"]#{empty}#
+[⟨element⟩,data-numbering-ref="⟨id⟩"]#{empty}#
+[role="unnumbered"]
+----
+
+See example xref:extensions.adoc#ex-exercises-examples-numbering[134].

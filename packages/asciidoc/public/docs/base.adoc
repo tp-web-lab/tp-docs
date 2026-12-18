@@ -1,4 +1,7 @@
 = AsciiDoc Syntax Quick Reference
+:relfilesuffix: .adoc
+:show-code-icon: pass:[<tp-icon-button name="code" label="Show code" size="s" disabled aria-hidden="true"></tp-icon-button>]
+:run-icon: pass:[<tp-icon-button name="play" label="Run" size="s" disabled aria-hidden="true"></tp-icon-button>]
 :navtitle: Syntax Quick Reference
 :showtitle:
 :tp-numbering: {"example":{"within":false}}
@@ -18,7 +21,7 @@
 ====
 
 *tp-asciidoc* adapts https://github.com/asciidoctor/asciidoctor.js[Asciidoctor.js] for the web, with convenient support for TP components and standard HTML elements.
-This quick reference covers AsciiDoc syntax from the link:https://docs.asciidoctor.org/[Asciidoctor documentation]. The additional component and HTML syntax is covered separately in link:extensions.adoc[Extensions].
+This quick reference covers AsciiDoc syntax from the link:https://docs.asciidoctor.org/[Asciidoctor documentation]. The additional component and HTML syntax is covered separately in xref:extensions.adoc[Extensions].
 
 [details]
 ====
@@ -172,6 +175,7 @@ Otherwise, the text will be cut off at the comma (and the remaining text will ge
 
 Syntax only: the referenced document is a placeholder and is not supplied with this example.
 
+[.tp-dark]
 ----
 link:\\server\share\whitepaper.pdf[Whitepaper]
 ----
@@ -209,7 +213,7 @@ The header may not contain any empty lines and must be separated from the conten
 [#ex-title.tp-example,data-numbering="example"]
 [strong,data-numbering-caption="true"]#Title#
 
-The first line defines the document title. In an embedded preview, `:showtitle:` displays it as a level-one heading. Remove that attribute and run the example again to hide the heading while keeping the body text.
+The first line defines the document title. In an embedded preview, `:showtitle:` displays it as a level-one heading. Select *Show code* {show-code-icon}, remove that attribute and select *Run* {run-icon} to hide the heading while keeping the body text.
 
 [tp-asciidoc-viewer%lite,src=docs/quick-reference-examples/ex-title.adoc]
 ====
@@ -290,6 +294,7 @@ The Table of Content's https://docs.asciidoctor.org/asciidoc/latest/toc/title/[t
 
 Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.
 
+[.tp-dark]
 ----
 = Reference Documentation
 Lead Developer
@@ -308,6 +313,7 @@ This is documentation for project X.
 
 Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.
 
+[.tp-dark]
 ----
 \include::filename.txt[tag=definition]
 
@@ -319,6 +325,7 @@ Syntax only: the source files or remote content referenced here are not bundled.
 
 Syntax only: the source files or remote content referenced here are not bundled. Examples 56–58 demonstrate working includes with supplied files.
 
+[.tp-dark]
 ----
 \include::https://raw.githubusercontent.com/asciidoctor/asciidoctor/main/README.adoc[]
 ----
@@ -464,6 +471,7 @@ Otherwise, you should prefer the block form.
 
 Syntax only: embedding external images as data URIs requires file access during conversion and is not demonstrated by this browser renderer.
 
+[.tp-dark]
 ----
 = Document Title
 :data-uri:
@@ -593,6 +601,7 @@ TP AsciiDoc uses highlight.js by default for syntax highlighting. You do not nee
 
 With standard Asciidoctor, you must enable https://docs.asciidoctor.org/asciidoc/latest/verbatim/source-highlighter/[source highlighting] by setting the `source-highlighter` attribute in the document header, CLI, or API.
 
+[.tp-dark]
 ----
 :source-highlighter: rouge
 ----

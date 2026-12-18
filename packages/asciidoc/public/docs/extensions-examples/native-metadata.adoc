@@ -10,7 +10,7 @@ ____
 A quotation with *emphasis*.
 ____
 
-link:#Part_A[Back to the heading]
+<<Part_A,Back to the heading>>
 
 
 [lang="en"]###Outer [lang="de"]##middle [lang="es"]#*inner*# middle## outer###

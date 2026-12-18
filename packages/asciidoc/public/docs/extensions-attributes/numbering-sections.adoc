@@ -1,0 +1,3 @@
+|`sectnums` |Asciidoctor.js |Enables automatic section numbering.
+|`sectnumlevels` |Asciidoctor.js |Sets the deepest section level to number.
+|`sectnum-start` |TP |Sets the first section number. Use `2.3` to continue an existing outline.

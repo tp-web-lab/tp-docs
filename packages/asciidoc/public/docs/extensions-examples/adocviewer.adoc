@@ -1,0 +1,7 @@
+[adocviewer]
+----
+This is a paragraph followed by a list :
+
+- item 1
+- item 2
+----

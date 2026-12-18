@@ -1,3 +1,80 @@
-audio::../adaptation-assets/sound.mp3[tp-media=true,controls=true,preload=none,aria-label="Glass breaking"]
+*Audio — Glass breaking*
 
-video::tp-media-sources[tp-media=true,controls=true,preload=metadata,width=280,sources='[{"src":"../adaptation-assets/waterfall.mp4","type":"video/mp4"}]',tracks='[{"src":"../adaptation-assets/captions.vtt","kind":"subtitles","srclang":"en","label":"English","default":true},{"src":"../adaptation-assets/captions-fr.vtt","kind":"subtitles","srclang":"fr","label":"French"}]']
+audio::docs/adaptation-assets/sound.mp3[tp-media=true,controls=true,id=glass,preload=none,aria-label="Glass breaking"]
+
+[tp-radio-list%select,id=preload,label="Preload",label-position=start]
+====
+* none
+* metadata
+* auto
+====
+
+[output,id=duration,for=glass]
+====
+Duration unknown. Press Play to load the sound.
+====
+
+*Video — Waterfall*
+
+video::tp-media-sources[tp-media=true,controls=true,preload=metadata,id=waterfall,width=720,aria-label="Waterfall",sources='[{"src":"docs/adaptation-assets/waterfall.mp4","type":"video/mp4"}]',tracks='[{"src":"docs/adaptation-assets/captions.vtt","kind":"subtitles","srclang":"en","label":"English","default":true},{"src":"docs/adaptation-assets/captions-fr.vtt","kind":"subtitles","srclang":"fr","label":"Français"}]']
+
+[tp-radio-list%select,id=subtitles,label="Subtitles",label-position=start]
+====
+* Off
+* English
+* Français
+====
+
+[style]
+====
+#waterfall {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+  margin-block: 0.75rem;
+}
+#waterfall::cue {
+  font-size: clamp(18px, 4vw, 30px);
+  color: white;
+  background-color: rgb(0 0 0 / 85%);
+}
+#preload { margin-block: 0.75rem; }
+#duration { display: block; }
+====
+
+[script,type=module]
+====
+await customElements.whenDefined('tp-radio-list');
+const audio = document.getElementById('glass');
+const preload = document.getElementById('preload');
+preload.value = String(['none', 'metadata', 'auto'].indexOf(audio.preload) + 1);
+preload.addEventListener('tp-radio-list-change', event => {
+  audio.preload = event.detail.label;
+  audio.load();
+  showDuration();
+});
+
+function showDuration() {
+  document.getElementById('duration').textContent = Number.isFinite(audio.duration)
+    ? 'Duration: ' + audio.duration.toFixed(2) + ' s'
+    : 'Duration unknown. Press Play to load the sound.';
+}
+audio.addEventListener('durationchange', showDuration);
+showDuration();
+
+const tracks = document.getElementById('waterfall').textTracks;
+const menu = document.getElementById('subtitles');
+
+// Choice 1 turns subtitles off. Choices 2 and 3 select tracks 0 and 1.
+function syncMenu() {
+  menu.value = String(Array.from(tracks).findIndex(track => track.mode === 'showing') + 2);
+}
+menu.addEventListener('tp-radio-list-change', event => {
+  const selected = Number(event.detail.value) - 2;
+  Array.from(tracks).forEach((track, index) => {
+    track.mode = index === selected ? 'showing' : 'disabled';
+  });
+});
+tracks.addEventListener('change', syncMenu);
+syncMenu();
+====

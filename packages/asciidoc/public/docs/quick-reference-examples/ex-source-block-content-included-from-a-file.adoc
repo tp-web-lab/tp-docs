@@ -1,4 +1,4 @@
-[,ruby]
+[,ruby,role=tp-dark]
 ----
 include::app.rb[]
 ----

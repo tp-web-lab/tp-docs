@@ -38,7 +38,7 @@ image::/docs/adaptation-assets/numbering.svg["Diagram"]
 
 [example,figure-layout="1:1:blocks;caption-present=true"]
 ====
-[source,scheme,literal-tail="%0A"]
+[source.tp-dark,scheme,literal-tail="%0A"]
 ----
 (+ 1 2)
 

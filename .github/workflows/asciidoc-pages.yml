@@ -1,0 +1,113 @@
+name: Publish AsciiDoc documentation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/asciidoc/**'
+      - 'shared/**'
+      - 'config/api/base.json'
+      - 'config/api/asciidoc.json'
+      - 'config/asciidoc-ci/**'
+      - 'scripts/build-asciidoc-pages.sh'
+      - 'package.json'
+      - 'pnpm-*.yaml'
+      - '.github/workflows/asciidoc-pages.yml'
+  workflow_dispatch:
+  # Changes to tp-asciidoc live in another repository.
+  schedule:
+    - cron: '17,47 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tp-docs-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.source.outputs.revision }}
+      publish: ${{ steps.source.outputs.publish }}
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(gh api repos/tp-web-lab/tp-asciidoc/commits/main --jq .sha)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            live=$(curl -fsSL --retry 2 https://tp-web-lab.github.io/tp-docs/asciidoc/revision.txt || true)
+            if [[ "$live" == "$revision" ]]; then exit 0; fi
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: tp-docs
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: tp-web-lab/tp-asciidoc
+          ref: ${{ needs.check.outputs.revision }}
+          path: tp-asciidoc
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: tp-web-lab/tp-utilities
+          ref: a747ce69c704f626459ff407d689b77749744dfa
+          path: tp-utilities
+          ssh-key: ${{ secrets.TP_UTILITIES_READ_KEY }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: baseline
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install dependencies and prepare the published component runtime
+        run: |
+          cp tp-docs/config/asciidoc-ci/{package.json,pnpm-lock.yaml,pnpm-workspace.yaml} .
+          mkdir tp-components
+          mv baseline/asciidoc/@tp/tp-components tp-components/dist
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tp-docs install --frozen-lockfile --ignore-scripts
+      - name: Build and test the parser
+        run: |
+          pnpm --dir tp-utilities build
+          pnpm --dir tp-asciidoc typecheck:tests
+          pnpm --dir tp-asciidoc test
+          pnpm --dir tp-asciidoc build
+      - name: Assemble GitHub Pages
+        run: |
+          mkdir site
+          rsync -a --exclude='/.git/' --exclude='/asciidoc/' baseline/ site/
+          bash tp-docs/scripts/build-asciidoc-pages.sh "$GITHUB_WORKSPACE/site"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

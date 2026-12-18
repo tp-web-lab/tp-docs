@@ -1,0 +1,5 @@
+|`exercise-numbering`, `example-numbering` |TP |Enable separate counters for exercises and examples marked with `data-numbering`.
+|`exercise-start`, `example-start` |TP |Set the first exercise and example numbers independently. Both default to `1`.
+|`exercise-prefix`, `example-prefix` |TP |Add text before each exercise or example number.
+|`example-caption` |Asciidoctor.js |Sets the label for examples. TP also uses it for the example counter.
+|`exercise-caption` |TP |Sets the label for exercises.

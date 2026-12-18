@@ -1,3 +1,11 @@
-A native element: [mark]#highlighted text#.
+[style]
+====
+mark { background-color: yellow; color: black; }
+.yellow { background-color: yellow; color: black; }
+====
 
-A CSS role on a span: [.underline]#underlined text#.
+Semantic HTML: [mark]#text#.
+
+CSS class: [.yellow]#text#.
+
+Inline CSS: [span,style="background-color: yellow; color: black"]#text#.

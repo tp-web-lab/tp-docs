@@ -1,3 +1,4 @@
+[.tp-dark]
 ```ruby
 require 'sinatra'
 

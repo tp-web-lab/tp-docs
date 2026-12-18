@@ -1,5 +1,9 @@
-* link:cover.adoc[*tp-asciidoc*]
-* link:base.adoc[Base]
-* link:extensions.adoc[Extensions]
-* link:appendix-cheatsheet.adoc[Cheat sheet]
-* link:appendix-examples.adoc[List of examples]
+:relfilesuffix: .adoc
+
+* xref:cover.adoc[*tp-asciidoc*]
+* xref:usage.adoc[Usage]
+* xref:base.adoc[Base]
+* xref:extensions.adoc[Extensions]
+* xref:appendix-api.adoc[API]
+* xref:appendix-cheatsheet.adoc[Cheat sheet]
+* xref:appendix-examples.adoc[List of examples]

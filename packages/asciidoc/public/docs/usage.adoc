@@ -1,0 +1,392 @@
+= Usage
+:relfilesuffix: .adoc
+:showtitle:
+:tp-numbering: {"example":{"within":false}}
+
+[tp-toc%expand-all,position=end]
+====
+====
+
+*tp-asciidoc* is an adaptation of https://github.com/asciidoctor/asciidoctor.js[Asciidoctor.js] designed specifically for the browser. Its only output format is https://developer.mozilla.org/en-US/curriculum/core/semantic-html/[*semantic HTML*]. The wider Asciidoctor ecosystem also offers converters for formats such as PDF and EPUB.
+
+The generated HTML requires no particular stylesheet. You can keep the browser’s default styles, write your own CSS or use a stylesheet such as https://watercss.kognise.dev/[Water.css] or https://simplecss.org/[Simple.css]. Both style standard HTML elements without requiring you to add classes. `@tp/tp-components` uses an adaptation of https://matcha.mizu.sh/[matcha.css].
+
+You can mix AsciiDoc with https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements[*standard HTML custom elements*], including those from `@tp/tp-components`. These elements can render their content in the light DOM +++<tp-ref href="^light-dom"></tp-ref>+++ or a shadow DOM +++<tp-ref href="^shadow-dom"></tp-ref>+++. To use a component that exists only in a framework’s virtual DOM +++<tp-ref href="^virtual-dom"></tp-ref>+++, first expose it as a custom element.
+
+[tp-note,ref="light-dom",title="Light DOM"]
+====
+https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model[Light DOM]:: The light DOM is the page’s ordinary document tree. It contains elements written in HTML or added by JavaScript. Page styles can target these elements directly.
++
+https://tp-web-lab.github.io/tp-components/[`tp-components`], https://jquery.com[`jQuery`], https://www.solidjs.com[`SolidJS`], https://svelte.dev[`Svelte`] and https://alpinejs.dev[`Alpine.js`] can all update the light DOM directly.
+====
+
+[tp-note,ref="shadow-dom",title="Shadow DOM"]
+====
+https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM[Shadow DOM]:: A shadow tree attaches to a host element and encapsulates a component’s internal structure and styles. Page selectors do not reach inside the tree. A component can expose styling options through CSS custom properties or parts.
++
+https://docs.fastjs.dev[`FAST`], https://ionicframework.com[`Ionic`] and https://lit.dev[`Lit`] use the shadow DOM in their components.
+====
+
+[tp-note,ref="virtual-dom",title="Virtual DOM"]
+====
+https://en.wikipedia.org/wiki/Virtual_DOM[Virtual DOM]:: A virtual DOM is a JavaScript representation of the interface. A framework compares successive representations to decide which changes to apply to the browser’s DOM. This technique can update either a light DOM or a shadow tree.
++
+https://www.infernojs.org[`Inferno`], https://mithril.js.org[`Mithril`], https://react.dev[`React`] and https://vuejs.org[`Vue`] use this technique.
+====
+
+[#importing-tp-asciidoc]
+== Importing tp-asciidoc
+
+Choose the tab that matches your project. Each example renders the same paragraph in an element with `id="output"`.
+
+[tp-tabs,selected=1]
+====
+script:: In a regular HTML script, use the asynchronous `import()` function to load the module from the CDN.
++
+[source.tp-dark,html]
+----
+<main id="output"></main>
+<script>
+  import('https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm')
+    .then(async ({ convert }) => {
+      document.querySelector('#output').innerHTML = await convert('Hello, `tp-asciidoc`!');
+    });
+</script>
+----
++
+The version is optional. Without `@1.0.0`, jsDelivr serves the latest release. Pinning the version keeps these examples working with the release they were tested against, even after an update.
++
+The `/+esm` suffix tells jsDelivr to serve an ECMAScript module and turn dependency names such as `@asciidoctor/core` into URLs the browser can load. You can omit it if you provide a browser-ready module or an import map that resolves those names.
+
+import:: In a JavaScript module, import `convert` directly from the CDN. You can also use this code inside a `<script type="module">` block.
++
+[source.tp-dark,javascript]
+----
+import { convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm';
+
+document.querySelector('#output').innerHTML = await convert('Hello, `tp-asciidoc`!');
+----
++
+The version is optional. Without `@1.0.0`, jsDelivr serves the latest release. Pinning the version keeps these examples working with the release they were tested against, even after an update.
++
+The `/+esm` suffix tells jsDelivr to serve an ECMAScript module and turn dependency names such as `@asciidoctor/core` into URLs the browser can load. You can omit it if you provide a browser-ready module or an import map that resolves those names.
+
+bundle:: Add the package to your project with `pnpm add @tp/tp-asciidoc`. Your bundler resolves the package name when it builds your application.
++
+[source.tp-dark,javascript]
+----
+import { convert } from '@tp/tp-asciidoc';
+
+document.querySelector('#output').innerHTML = await convert('Hello, `tp-asciidoc`!');
+----
+====
+
+[#simplified-api]
+== Simplified API
+
+Use `parse()` to inspect a document and `convert()` to display it. Both functions are asynchronous. Each accepts an AsciiDoc string and an optional settings object.
+
+=== parse(source, options)
+
+`parse()` returns a promise that resolves to an Asciidoctor `Document`. This is the root of the abstract syntax tree (AST). You can read its title, attributes and blocks before deciding what to display.
+
+[source.tp-dark,javascript]
+----
+import { parse, convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm';
+
+const source = `
+= Greetings
+
+Hello, *{name}*!
+`;
+const options = { attributes: { name: 'Ada', showtitle: '' } };
+
+const doc = await parse(source, options);
+console.log(doc.getTitle());           // Greetings
+console.log(doc.getAttribute('name')); // Ada
+console.log(doc.getBlocks().length);   // 1
+----
+
+=== convert(source, options)
+
+`convert()` returns a promise that resolves to an HTML string. You can call it directly without calling `parse()` first. With the same source and options, `showtitle` includes the document title and `name` supplies the value of `+{name}+`.
+
+[source.tp-dark,javascript]
+----
+const html = await convert(source, options);
+document.querySelector('#output').innerHTML = html;
+----
+
+The resulting HTML fragment is shown below.
+
+[source.tp-dark,html]
+----
+<h1>Greetings</h1>
+<p>Hello, <strong>Ada</strong>!</p>
+----
+
+=== Compare the AST and HTML
+
+[#ex-usage-parse-convert.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#One AsciiDoc source, three views#
+
+Edit the source and select *Parse and convert*. Both functions receive the same text and options. The preview below the two panels shows how the browser renders the HTML returned by `convert()`. Notice how the AST preserves `+{name}+` in the paragraph source while the HTML contains `Ada`. Try adding a list after a blank line to see how the tree changes.
+
+[iframe.usage-auto-height,src="usage/parse-convert.html",title="Compare the AsciiDoc AST and HTML",style="width:100%;height:30rem;border:0"]
+====
+====
+
+The AST panel shows a simplified JSON view of the document. The `describe()` function follows child blocks and skips links back to their parents to avoid circular references.
+
+[a,href="docs/usage/parse-convert.html",download="parse-convert.html"]#Download parse-convert.html#
+
+[details]
+====
+[summary]
+======
+View the complete HTML source
+======
+
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="parse-convert-source",language="html",filename="parse-convert.html",src="docs/usage/parse-convert.html"]
+======
+======
+
+[tp-code-comment,for="parse-convert-source"]
+======
+. The textarea holds the AsciiDoc source. Edit it to compare both functions on the same input.
+. The iframe displays the rendered document. Its sandbox lets the page update the preview while blocking scripts in the submitted HTML.
+. Both functions receive the same attributes. `name` supplies the value of `+{name}+` and `showtitle` includes the title in the HTML.
+. `describe()` walks the child blocks and skips links to parent nodes so that `JSON.stringify()` can serialize the tree.
+. `fitSource()` measures the text after each edit or resize. Resetting the height first lets the textarea shrink when you delete lines.
+. The iframe has its own document. Copying the theme into it gives highlighted code the same colors as the two panels.
+. `compare()` reads the current AsciiDoc source and updates all three views so you can compare the document tree, the generated HTML and the rendered page.
+. `parse()` returns the document tree. The first panel displays its simplified JSON representation with syntax highlighting.
+. `convert()` returns HTML. Highlight.js displays the tags as code in the second panel.
+. Moving the generated nodes into the iframe displays the result and keeps interactive elements such as `<tp-adocviewer>` active.
+. The first call fills all three views on page load. The button runs the same comparison again with your edits.
+======
+====
+
+=== Loading AsciiDoc from a URL
+
+Use link:./api/functions/loadAndParse.html[`loadAndParse()`,window=_blank] to inspect a file or link:./api/functions/loadAndConvert.html[`loadAndConvert()`,window=_blank] to display it. Both accept a URL or a path relative to the page and an optional settings object. They check the HTTP response and pass the text to `parse()` or `convert()` with the same options.
+
+[source.tp-dark,javascript]
+----
+import { loadAndParse, loadAndConvert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm';
+
+const url = '../docs/usage-examples/list.adoc';
+const doc = await loadAndParse(url);
+console.log(doc.getBlocks().length);
+
+const html = await loadAndConvert(url);
+document.querySelector('#output').innerHTML = html;
+----
+
+Each call fetches the file. If you need both results from a single request, <<usage-fetch,fetch the source once>> and pass it to `parse()` and `convert()`. Both loading methods are also available on link:./api/classes/TpAsciidocParser.html[`TpAsciidocParser`,window=_blank] instances.
+
+=== Options
+
+Omit the second argument to use the defaults. Settings apply to the current call only.
+
+[cols="1,3",options="header"]
+|===
+|Option |Purpose
+
+|`attributes`
+|Pass document attributes as an object, a string or an array of strings. An empty string enables a flag such as `showtitle`. TP enables `experimental` by default.
+
+|`doctype`
+|Choose the document type. The default is `'article'`. Use `'book'` for chapters or `'inline'` to convert a short phrase without a paragraph wrapper.
+
+|`safe`
+|Choose the Asciidoctor safe mode. The default, `'secure'`, restricts access to external resources. Other modes are `'server'`, `'safe'` and `'unsafe'`.
+
+|`base_dir`
+|Set the base directory for relative paths, including permitted file inclusions.
+
+|`sourcemap`
+|Set to `true` to record source locations on blocks in the AST. The default is `false`.
+
+|`standalone`
+|Set to `true` for `convert()` to produce a complete HTML document. The default is `false`, which produces a fragment for insertion into a page.
+|===
+
+See the xref:appendix-api.adoc[full TypeDoc API] for details about link:./api/functions/parse.html[`parse()`,window=_blank], link:./api/functions/convert.html[`convert()`,window=_blank] and link:./api/types/TpAsciidocOptions.html[`TpAsciidocOptions`,window=_blank].
+
+== Examples
+
+=== A string in JavaScript
+
+Use backticks to write the AsciiDoc string across several lines. Leave a blank line between the paragraph and the list, then pass the string to `convert()`.
+
+[#ex-usage-string.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Render a string#
+
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="string-source",language="html",filename="string.html",src="docs/usage/string.html"]
+====
+====
+
+[tp-code-comment,for="string-source"]
+====
+. The empty `<main>` element is where the rendered document will appear.
+. The module imports `convert()` so you can call it directly and use `await` at the top level.
+. Backticks preserve the line breaks in the AsciiDoc string. The blank line separates the paragraph from the list.
+. `await` waits for `convert()` to return the HTML. Assigning it to `innerHTML` displays the paragraph and list.
+====
+
+[a,href="docs/usage/string.html.txt",download="string.html"]#Download string.html#
+
+[iframe,src="usage/string.html",title="Rendered AsciiDoc string",style="width:100%;height:9rem;border:0"]
+====
+====
+
+=== Text from a textarea
+
+Edit the text below and select *Render*. Each click reads the current `value` of the textarea. Try surrounding a word with asterisks to make it bold.
+
+[#ex-usage-textarea.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Render the current contents of a textarea#
+
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="textarea-source",language="html",filename="textarea.html",src="docs/usage/textarea.html"]
+====
+====
+
+[tp-code-comment,for="textarea-source"]
+====
+. The text between the tags supplies the initial AsciiDoc. The `value` property reflects the reader’s edits.
+. `fitSource()` resets the height before measuring the content and borders so the textarea can shrink as well as grow.
+. Recalculate the height after each edit and whenever the window changes size. The first call fits the initial text.
+. `render()` reads the current text, converts it to HTML and replaces the previous result.
+. Clicking *Render* runs the conversion with your edits. The call on the next line displays the initial result on page load.
+====
+
+[a,href="docs/usage/textarea.html.txt",download="textarea.html"]#Download textarea.html#
+
+[iframe.usage-auto-height,src="usage/textarea.html",title="Edit and render AsciiDoc",style="width:100%;height:21rem;border:0"]
+====
+====
+
+[#usage-fetch]
+=== Loading an AsciiDoc file
+
+[a,href="docs/usage-examples/list.adoc",download="list.adoc"]#Download list.adoc# and save it in `docs/usage-examples/`. Save either HTML example in the `usage` directory, alongside `docs`.
+
+[source.tp-dark,asciidoc]
+----
+include::usage-examples/list.adoc[]
+----
+
+[#ex-usage-fetch.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Fetch and render an AsciiDoc file#
+
+Both tabs load the same file and produce the same HTML.
+
+[tp-tabs]
+====
+fetch:: Use `fetch()` when you also need the source text. Check the HTTP response, read the text and pass it to `convert()`.
++
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="fetch-source",language="html",filename="fetch.html",src="docs/usage/fetch.html"]
+======
+======
++
+[tp-code-comment,for="fetch-source"]
+======
+. `fetch()` resolves the path to `list.adoc` relative to the HTML page and returns a response.
+. Check the HTTP status explicitly. A missing file can return a 404 response without rejecting the promise.
+. Read the response body as a string. At this point you can inspect or edit the AsciiDoc before conversion.
+. Convert the source string to HTML and display it in `<main>`.
+. If loading or conversion fails, `textContent` displays the error message as plain text.
+======
++
+[a,href="docs/usage/fetch.html.txt",download="fetch.html"]#Download fetch.html#
++
+[iframe,src="usage/fetch.html",title="File rendered with fetch and convert",style="width:100%;height:9rem;border:0"]
+======
+======
+
+loadAndConvert():: Use `loadAndConvert()` when you only need the HTML. It fetches the file, checks the HTTP response and converts the text in one call.
++
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="load-and-convert-source",language="html",filename="load-and-convert.html",src="docs/usage/load-and-convert.html"]
+======
+======
++
+[tp-code-comment,for="load-and-convert-source"]
+======
+. Import `loadAndConvert()` when you only need the rendered HTML.
+. The function fetches `list.adoc`, checks the response and converts the source. Assign the resulting HTML directly to the output element.
+. The same handler reports both loading and conversion errors as plain text.
+======
++
+[a,href="docs/usage/load-and-convert.html.txt",download="load-and-convert.html"]#Download load-and-convert.html#
++
+[iframe,src="usage/load-and-convert.html",title="File rendered with loadAndConvert",style="width:100%;height:9rem;border:0"]
+======
+======
+====
+
+== AsciiDoc viewer
+
+[#using-adocviewer]
+=== Documents with adocviewer blocks
+
+The xref:extensions.adoc#adocviewer[`adocviewer` extension] lets readers compare AsciiDoc source with the rendered result or the generated HTML code, without loading `@tp/tp-components`.
+
+Wrap the paragraph and list from the previous examples in an `[adocviewer]` block. Use `convert()` as before. The viewer displays the source and result automatically when you insert the HTML into the page.
+
+[#ex-usage-adocviewer.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Display AsciiDoc source and HTML with adocviewer#
+
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="adocviewer-source",language="html",filename="adocviewer.html",src="docs/usage/adocviewer.html"]
+====
+====
+
+[tp-code-comment,for="adocviewer-source"]
+====
+. Use the same `convert()` function as for a regular AsciiDoc document. It recognizes the `adocviewer` extension.
+. The `[adocviewer]` line tells the converter to present the text between the two dashed lines in an interactive viewer.
+. Inserting the converted HTML into `<main>` activates the viewer. Readers can compare the source, the rendered result and the HTML code.
+====
+
+[a,href="docs/usage/adocviewer.html.txt",download="adocviewer.html"]#Download adocviewer.html#
+
+Select *HTML code* to inspect the generated tags. Switch back to *Rendered HTML* to see the paragraph and list.
+
+[iframe,src="usage/adocviewer.html",title="Compare AsciiDoc source and HTML output",style="width:100%;height:23rem;border:0"]
+====
+====
+
+[#direct-adocviewer]
+=== Using tp-adocviewer directly in HTML
+
+Importing `@tp/tp-asciidoc` registers the link:./api/classes/TpAdocViewer.html[`TpAdocViewer` class,window=_blank] as `<tp-adocviewer>`. Place the element directly in your page. It reads the AsciiDoc source and renders it automatically, without `@tp/tp-components` or a call to `convert()`.
+
+[#ex-usage-direct-adocviewer.tp-example,data-numbering="example"]
+[strong,data-numbering-caption="true"]#Run a counter with the HTML allow-script attribute#
+
+[tp-code-editor.tp-dark%readonly%line-numbers%word-wrap,id="direct-adocviewer-source",language="html",filename="direct-adocviewer.html",src="docs/usage/direct-adocviewer.html"]
+====
+====
+
+[tp-code-comment,for="direct-adocviewer-source"]
+====
+. Importing the module registers `<tp-adocviewer>` in the browser. The page can now use the element directly.
+. The boolean `allow-script` attribute lets the viewer run the counter script in the rendered output. Enable it only for trusted content. The `both` layout shows the source and result together.
+. The browser treats the inner script as AsciiDoc text. The viewer converts the `[button]` and `[output]` markup to HTML, then runs the `[script]` block to connect both buttons to the counter.
+====
+
+[a,href="docs/usage/direct-adocviewer.html.txt",download="direct-adocviewer.html"]#Download direct-adocviewer.html#
+
+Click *Add one* to increase the counter and *Reset* to return it to zero. In the downloaded file, remove `allow-script` and reload the page. The counter now stays at zero.
+
+[iframe,src="usage/direct-adocviewer.html",title="Interactive counter using tp-adocviewer and allow-script",style="width:100%;height:30rem;border:0"]
+====
+====
+
+Compare the buttons with those in xref:extensions.adoc#ex-adocviewer-allow-script[Example 110], which uses `%allow-script`. Here the buttons keep the browser’s default appearance apart from their font size. In Example 110, the viewer applies the `tp-components` stylesheet. Both examples generate the same HTML, so you can change the CSS without changing the AsciiDoc.
+
+== List of examples
+
+[tp-listof,selector=".tp-example"]
+====
+====

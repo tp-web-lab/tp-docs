@@ -1,4 +1,4 @@
-[source,javascript]
+[source.tp-dark,javascript]
 ----
 include::greeting.js[]
 ----

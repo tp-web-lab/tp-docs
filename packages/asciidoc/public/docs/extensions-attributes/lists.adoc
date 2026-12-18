@@ -1,0 +1,8 @@
+|`list-label` |TP |Defines the marker pattern, for example `(@a)` for (a), (b), (c).
+|`list-start` |TP |Sets the initial counter value.
+|`list-resume` |TP |Continues the previous list of the same kind at the same nesting depth.
+|`list-leftmargin` |TP |Reserves space on the left for markers.
+|`list-itemsep` |TP |Sets the space between items.
+|`list-topsep` |TP |Sets the space above the list.
+|`list-item-labels` |TP |Replaces selected markers with plain text.
+|`list-item-markup` |TP |Replaces selected markers with formatted AsciiDoc content.

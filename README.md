@@ -162,3 +162,25 @@ Keep the sibling `tp-latex` checkout built. Examples include local image, video 
 `packages/cheatsheet` (`@tp/docs-cheatsheet`) owns the comparative markup guide, its 33 editable `tp-markup-converter` examples, local media, included fragments and conversion audits. HTML is the default source language; examples of language-specific features retain their original source language. Code and rendered output remain visible together.
 
 Start it with `pnpm dev:cheatsheet`. The production build lives in `dist/cheatsheet/`. The home panel links to this package in both development and production. The former home routes `docs/markup-cheatsheet.html` and `docs/markup-cheatsheet-audit.html` redirect to their new locations and preserve anchors. The separate HTML cheatsheet remains in `home`.
+
+## Publishing the AsciiDoc guide
+
+[Publish AsciiDoc documentation](https://github.com/tp-web-lab/tp-docs/actions/workflows/asciidoc-pages.yml)
+runs on changes to the guide, the shared site files and the build configuration
+on `main`. It also checks `tp-asciidoc/main` twice an hour. Scheduled runs skip
+the build when the revision matches the [published revision](https://tp-web-lab.github.io/tp-docs/asciidoc/revision.txt).
+Use **Run workflow** on `main` to rebuild immediately.
+
+The workflow checks out the pinned `tp-utilities` revision with the read-only
+`TP_UTILITIES_READ_KEY` deploy key. The parser workspace uses the lockfile in
+`config/asciidoc-ci/`. Refresh that lockfile when parser dependencies change.
+The guide uses the separate lockfile at the root of this repository.
+
+The Pages artifact includes the other paths from the `gh-pages` branch.
+It reuses the compiled components from `asciidoc/@tp/tp-components` on that
+branch and replaces the AsciiDoc guide and TypeDoc output in the artifact.
+Keep that runtime available when updating the baseline. Deployments leave
+the branch itself unchanged.
+
+To check the site locally after building the sibling packages, run
+`bash scripts/build-asciidoc-pages.sh "$(mktemp -d)"` from this repository.

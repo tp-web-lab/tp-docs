@@ -13,14 +13,14 @@ source = source.split('\n').filter(line => {
   }
   return true;
 }).join('\n');
-source = source.replace(':navtitle: Syntax Quick Reference', ':navtitle: Syntax Quick Reference\n:showtitle:\n:tp-numbering: {"example":{"within":false}}\n:listing-caption: Example\n:source-language: asciidoc');
+source = source.replace(':navtitle: Syntax Quick Reference', ':navtitle: Syntax Quick Reference\n:relfilesuffix: .adoc\n:show-code-icon: pass:[<tp-icon-button name="code" label="Show code" size="s" disabled aria-hidden="true"></tp-icon-button>]\n:run-icon: pass:[<tp-icon-button name="play" label="Run" size="s" disabled aria-hidden="true"></tp-icon-button>]\n:showtitle:\n:tp-numbering: {"example":{"within":false}}\n:listing-caption: Example\n:source-language: asciidoc');
 const intro = `
 [tp-toc%expand-all,position=end]
 ====
 ====
 
 *tp-asciidoc* adapts https://github.com/asciidoctor/asciidoctor.js[Asciidoctor.js] for the web, with convenient support for TP components and standard HTML elements.
-This quick reference covers AsciiDoc syntax from the link:https://docs.asciidoctor.org/[Asciidoctor documentation]. The additional component and HTML syntax is covered separately in link:extensions.adoc[Extensions].
+This quick reference covers AsciiDoc syntax from the link:https://docs.asciidoctor.org/[Asciidoctor documentation]. The additional component and HTML syntax is covered separately in xref:extensions.adoc[Extensions].
 
 [tp-callout,variant=info]
 ====
@@ -131,7 +131,7 @@ source = source.replace(/^\[#(ex-[^\]]+)\]\n\*([^\n]+)\*|^\.([^\n]+)\n(?:\[#([^\
     if (id === 'ex-inline-anchors') code += "\nJump to the <<bookmark-a,first sentence>>, the <<bookmark-b,marked phrase>>, the <<bookmark-c,third paragraph>> or the <<bookmark-d>>.\n";
     const note = {
       'ex-inline-anchors': 'An anchor marks a destination. Try the links at the end of the example to jump to each anchor. The last link takes its text from the label defined in the anchor.',
-      'ex-title': 'The first line defines the document title. In an embedded preview, `:showtitle:` displays it as a level-one heading. Remove that attribute and run the example again to hide the heading while keeping the body text.',
+      'ex-title': 'The first line defines the document title. In an embedded preview, `:showtitle:` displays it as a level-one heading. Select *Show code* {show-code-icon}, remove that attribute and select *Run* {run-icon} to hide the heading while keeping the body text.',
     }[id];
     writeFileSync(new URL(`${id}.adoc`, examples), code);
     standalone++;

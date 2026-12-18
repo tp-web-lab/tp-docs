@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AsciiDoc from a textarea</title>
+<style>
+  html { font-size: 125% }
+  body { display: flow-root; margin: 0; padding: 8px }
+  textarea, button { display: block; font-size: inherit; margin-top: 0.5rem }
+  textarea { font-size: 1rem; width: 100%; box-sizing: border-box; overflow-y: hidden; resize: none }
+</style>
+<label for="source">AsciiDoc</label>
+<textarea id="source" rows="5">
+This is a paragraph followed by a list :
+
+- item 1
+- item 2
+</textarea> <!-- <1> -->
+<button type="button">Render</button>
+<main id="output" aria-live="polite"></main>
+<script type="module">
+  import { convert } from 'https://cdn.jsdelivr.net/npm/@tp/tp-asciidoc@1.0.0/+esm';
+
+  const source = document.querySelector('#source');
+  const output = document.querySelector('#output');
+
+  function fitSource() { // <2>
+    source.style.height = 'auto';
+    const borders = source.offsetHeight - source.clientHeight;
+    source.style.height = (source.scrollHeight + borders) + 'px';
+  }
+
+  source.addEventListener('input', fitSource); // <3>
+  window.addEventListener('resize', fitSource);
+  fitSource();
+
+  async function render() { // <4>
+    output.innerHTML = await convert(source.value);
+  }
+
+  document.querySelector('button').addEventListener('click', render); // <5>
+  await render();
+</script>
+</html>

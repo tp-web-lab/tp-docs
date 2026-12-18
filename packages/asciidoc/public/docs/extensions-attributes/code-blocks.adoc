@@ -1,0 +1,3 @@
+|`linenums` |Asciidoctor.js |Requests line numbers. TP displays the source in a read-only `tp-code-editor`.
+|`start` |Asciidoctor.js |Sets the first line number.
+|`literal-tail` |TP |Preserves trailing spaces and line breaks in source or literal blocks.

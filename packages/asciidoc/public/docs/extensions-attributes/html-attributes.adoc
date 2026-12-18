@@ -1,0 +1,6 @@
+|`id` |Asciidoctor.js |Gives an element a unique identifier for links and selectors.
+|`role` |Asciidoctor.js |Assigns one or more CSS classes to the element.
+|`lang` |TP |Sets the HTML language of a block or inline passage. Asciidoctor.js also supports `lang` at document level.
+|`cite` |TP |Sets the HTML `cite` attribute on a quotation to its source URL.
+|`tp-attributes` |TP |Passes HTML attributes as percent-encoded JSON to preserve characters such as tabs and line breaks.
+|`tp-empty` |TP |Creates an empty span that retains its identifier and other attributes.

@@ -1,4 +1,4 @@
-[source,ruby]
+[source.tp-dark,ruby]
 ----
 require 'sinatra' // <1>
 
