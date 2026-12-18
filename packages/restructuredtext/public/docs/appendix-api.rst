@@ -3,7 +3,12 @@
 
    Application Programming Interface
 
-`Open the API in a separate page <./api/index.html>`_
+.. a::
+   :href: ./api/index.html
+   :target: _blank
+   :rel: noopener
+
+   Open the API in a new tab
 
 .. iframe::
    :src: ./api/index.html

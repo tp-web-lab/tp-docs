@@ -115,6 +115,10 @@ jobs:
           pnpm --dir tp-restructuredtext typecheck
           pnpm --dir tp-restructuredtext test
           pnpm --dir tp-restructuredtext build
+      - name: Check the lorem directive with Docutils
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/rst-tests" docutils==0.22.4
+          PYTHONPATH="$RUNNER_TEMP/rst-tests" node tp-restructuredtext/scripts/test-lorem.mjs
       - name: Assemble GitHub Pages
         run: |
           mkdir site

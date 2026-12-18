@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { sites } from './sites.mjs';
 
-export function docsConfig(id) {
+export function docsConfig(id, transform) {
   const site = sites.find(site => site.id === id);
   if (!site) throw new Error(`Unknown documentation: ${id}`);
   return defineConfig(({ isPreview }) => {
@@ -25,6 +25,7 @@ export function docsConfig(id) {
         src: 'node_modules/@tp/tp-components/dist/**/*',
         dest: '@tp/tp-components',
         rename: { stripBase: 4 },
+        transform,
       }, ...(id === 'components' ? [{
         src: 'node_modules/@tp/tp-components/public/docs/{components,medias,appendices,component-authoring,exercises,fr}',
         dest: 'docs',

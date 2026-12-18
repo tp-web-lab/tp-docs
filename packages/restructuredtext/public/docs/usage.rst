@@ -5,9 +5,13 @@ Usage
    :expand-all:
    :position: end
 
-**tp-restructuredtext** runs `Docutils <https://docutils.sourceforge.io/>`_ in your browser through `Pyodide <https://pyodide.org/>`_. It generates semantic HTML and gives you access to the document tree. Use your own CSS and combine reStructuredText with standard HTML custom elements.
+**tp-restructuredtext** is an adaptation of `Docutils <https://docutils.sourceforge.io/>`_ for the browser. It runs Python through `Pyodide <https://pyodide.org/>`_ and generates `semantic HTML <https://developer.mozilla.org/en-US/curriculum/core/semantic-html/>`_.
 
-The first conversion downloads the Python runtime, Docutils and Pygments. Further conversions in the same page reuse the runtime. Open one example at a time to keep memory use low.
+**tp-restructuredtext** is CSS-agnostic. Keep the browser defaults, write your own CSS or use `Water.css <https://watercss.kognise.dev/>`_, `Simple.css <https://simplecss.org/>`_ or `matcha.css <https://matcha.mizu.sh/>`_. TP components use an adaptation of matcha.css.
+
+**tp-restructuredtext** supports `standard HTML custom elements <https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements>`_. They can render in the light DOM :tp-note:`The ordinary document tree, styled by the page’s CSS.` or a shadow DOM :tp-note:`A separate tree attached to a host element, with its own style scope.`. If a component exists only in a framework’s virtual DOM :tp-note:`A JavaScript representation used to update the browser DOM.`, expose it as a custom element first.
+
+The first conversion downloads the Python runtime, Docutils and Pygments. Further conversions in the same page reuse the runtime.
 
 Importing tp-restructuredtext
 -----------------------------
@@ -23,7 +27,7 @@ Importing tp-restructuredtext
 
          <script>
            import('https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js').then(async ({ convert }) => {
-             console.log(await convert('Hello, **Docutils**!'));
+             console.log(await convert('Hello, **tp-restructuredtext**!'));
            });
          </script>
 
@@ -35,7 +39,7 @@ Importing tp-restructuredtext
 
          <script type="module">
            import { convert } from 'https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js';
-           console.log(await convert('Hello, **Docutils**!'));
+           console.log(await convert('Hello, **tp-restructuredtext**!'));
          </script>
 
    bundle
@@ -54,10 +58,74 @@ parse(source)
 
 ``await parse(source)`` returns the root of the Docutils abstract syntax tree (AST). Each node has a ``type``. Inspect ``children`` to traverse the tree and ``source`` for leaf text.
 
+.. code-block:: javascript
+   :class: tp-dark
+
+   const ast = await parse('Hello, **tp-restructuredtext**!');
+
 convert(source)
 ~~~~~~~~~~~~~~~
 
 ``await convert(source)`` returns an HTML fragment. The ``render()`` function produces the same result. When you need both outputs, call ``await parser.renderDocument(source)`` once as shown below.
+
+.. code-block:: javascript
+   :class: tp-dark
+
+   const html = await convert('Hello, **tp-restructuredtext**!');
+
+Compare the AST and HTML
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Edit the source and select **Convert** to inspect both outputs. The preview uses a sandboxed frame with scripting disabled.
+
+.. p::
+   :id: ex-usage-parse-convert
+   :class: tp-example
+   :data-numbering: example
+
+   **Compare the document tree and the HTML fragment**
+
+.. iframe::
+   :title: Compare the document tree and the HTML fragment
+   :src: usage/parse-convert.html
+   :loading: lazy
+   :class: usage-auto-height
+   :style: display:block;width:100%;height:12rem;border:0
+
+.. details::
+
+   .. summary::
+
+      View the complete HTML source
+
+   .. tp-code-editor::
+      :class: tp-dark
+      :id: parse-convert-source
+      :readonly:
+      :line-numbers:
+      :word-wrap:
+      :language: html
+      :filename: parse-convert.html
+      :src: usage/parse-convert.html
+
+   .. tp-code-comment::
+      :for: parse-convert-source
+
+      1. One conversion supplies both panels and the rendered preview.
+
+   .. a::
+      :href: docs/usage/parse-convert.html.txt
+      :download: parse-convert.html
+
+      Download parse-convert.html
+
+Loading from a URL
+~~~~~~~~~~~~~~~~~~
+
+Fetch the file and pass its text to ``parse()`` or ``convert()``. See `Loading a reStructuredText file`_ for a complete example.
+
+Options
+~~~~~~~
 
 Create a ``TpRestructuredTextParser`` to set options. Use ``configure()`` to change them for subsequent calls. See the `complete API <appendix-api.rst>`_ for details.
 
@@ -81,58 +149,11 @@ Create a ``TpRestructuredTextParser`` to set options. Use ``configure()`` to cha
    * - ``initializationTimeout``, ``packageTimeout``
      - Set the two loading timeouts in milliseconds. Each defaults to 60000.
 
-Compare the AST and HTML
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Edit the source and select **Convert** to inspect both outputs. The preview uses a sandboxed frame with scripting disabled.
-
-.. p::
-   :id: ex-usage-parse-convert
-   :class: tp-example
-   :data-numbering: example
-
-   **Compare the document tree and the HTML fragment**
-
-.. details::
-
-   .. summary::
-
-      View the complete HTML source
-
-   .. tp-code-editor::
-      :class: tp-dark
-      :id: parse-convert-source
-      :readonly:
-      :line-numbers:
-      :word-wrap:
-      :language: html
-      :filename: parse-convert.html
-      :src: usage/parse-convert.html
-
-   .. tp-code-comment::
-      :for: parse-convert-source
-
-      1. One conversion supplies both panels and the rendered preview.
-
-   `Download parse-convert.html <docs/usage/parse-convert.html.txt>`_
-
-.. details::
-
-   .. summary::
-
-      Run the example
-
-   .. iframe::
-      :title: Compare the document tree and the HTML fragment
-      :src: usage/parse-convert.html
-      :loading: lazy
-      :style: display:block;width:100%;height:50rem;border:0
-
 Examples
 --------
 
-From a string
-~~~~~~~~~~~~~
+A string in JavaScript
+~~~~~~~~~~~~~~~~~~~~~~
 
 Keep a blank line between the paragraph and the list.
 
@@ -143,43 +164,36 @@ Keep a blank line between the paragraph and the list.
 
    **Convert a multiline string**
 
-.. details::
+.. tp-code-editor::
+   :class: tp-dark
+   :id: string-source
+   :readonly:
+   :line-numbers:
+   :word-wrap:
+   :language: html
+   :filename: string.html
+   :src: usage/string.html
 
-   .. summary::
+.. tp-code-comment::
+   :for: string-source
 
-      View the complete HTML source
+   1. Insert the converted fragment into the main element.
 
-   .. tp-code-editor::
-      :class: tp-dark
-      :id: string-source
-      :readonly:
-      :line-numbers:
-      :word-wrap:
-      :language: html
-      :filename: string.html
-      :src: usage/string.html
+.. a::
+   :href: docs/usage/string.html.txt
+   :download: string.html
 
-   .. tp-code-comment::
-      :for: string-source
+   Download string.html
 
-      1. Insert the converted fragment into the main element.
+.. iframe::
+   :title: Convert a multiline string
+   :src: usage/string.html
+   :loading: lazy
+   :class: usage-auto-height
+   :style: display:block;width:100%;height:12rem;border:0
 
-   `Download string.html <docs/usage/string.html.txt>`_
-
-.. details::
-
-   .. summary::
-
-      Run the example
-
-   .. iframe::
-      :title: Convert a multiline string
-      :src: usage/string.html
-      :loading: lazy
-      :style: display:block;width:100%;height:26rem;border:0
-
-From a text area
-~~~~~~~~~~~~~~~~
+Text from a textarea
+~~~~~~~~~~~~~~~~~~~~
 
 Change a list item and select **Convert**. The frame displays the new result.
 
@@ -190,45 +204,44 @@ Change a list item and select **Convert**. The frame displays the new result.
 
    **Render editable text**
 
-.. details::
+.. tp-code-editor::
+   :class: tp-dark
+   :id: textarea-source
+   :readonly:
+   :line-numbers:
+   :word-wrap:
+   :language: html
+   :filename: textarea.html
+   :src: usage/textarea.html
 
-   .. summary::
+.. tp-code-comment::
+   :for: textarea-source
 
-      View the complete HTML source
+   1. Read the current text each time the button is pressed.
 
-   .. tp-code-editor::
-      :class: tp-dark
-      :id: textarea-source
-      :readonly:
-      :line-numbers:
-      :word-wrap:
-      :language: html
-      :filename: textarea.html
-      :src: usage/textarea.html
+.. a::
+   :href: docs/usage/textarea.html.txt
+   :download: textarea.html
 
-   .. tp-code-comment::
-      :for: textarea-source
+   Download textarea.html
 
-      1. Read the current text each time the button is pressed.
+.. iframe::
+   :title: Render editable text
+   :src: usage/textarea.html
+   :loading: lazy
+   :class: usage-auto-height
+   :style: display:block;width:100%;height:12rem;border:0
 
-   `Download textarea.html <docs/usage/textarea.html.txt>`_
+Loading a reStructuredText file
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. details::
+Save both files in the same directory and serve them over HTTP.
 
-   .. summary::
+.. a::
+   :href: usage/list.rst
+   :download: list.rst
 
-      Run the example
-
-   .. iframe::
-      :title: Render editable text
-      :src: usage/textarea.html
-      :loading: lazy
-      :style: display:block;width:100%;height:26rem;border:0
-
-From a file
-~~~~~~~~~~~
-
-Download `list.rst <usage/list.rst>`_ beside the HTML example and serve both files over HTTP.
+   Download list.rst
 
 .. p::
    :id: ex-usage-fetch
@@ -237,43 +250,39 @@ Download `list.rst <usage/list.rst>`_ beside the HTML example and serve both fil
 
    **Load a reStructuredText file**
 
-.. details::
+.. tp-code-editor::
+   :class: tp-dark
+   :id: fetch-source
+   :readonly:
+   :line-numbers:
+   :word-wrap:
+   :language: html
+   :filename: fetch.html
+   :src: usage/fetch.html
 
-   .. summary::
+.. tp-code-comment::
+   :for: fetch-source
 
-      View the complete HTML source
+   1. Read the response as plain text before conversion.
 
-   .. tp-code-editor::
-      :class: tp-dark
-      :id: fetch-source
-      :readonly:
-      :line-numbers:
-      :word-wrap:
-      :language: html
-      :filename: fetch.html
-      :src: usage/fetch.html
+.. a::
+   :href: docs/usage/fetch.html.txt
+   :download: fetch.html
 
-   .. tp-code-comment::
-      :for: fetch-source
+   Download fetch.html
 
-      1. Read the response as plain text before conversion.
-
-   `Download fetch.html <docs/usage/fetch.html.txt>`_
-
-.. details::
-
-   .. summary::
-
-      Run the example
-
-   .. iframe::
-      :title: Load a reStructuredText file
-      :src: usage/fetch.html
-      :loading: lazy
-      :style: display:block;width:100%;height:26rem;border:0
+.. iframe::
+   :title: Load a reStructuredText file
+   :src: usage/fetch.html
+   :loading: lazy
+   :class: usage-auto-height
+   :style: display:block;width:100%;height:12rem;border:0
 
 reStructuredText viewer
 -----------------------
+
+Documents with rstviewer blocks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use the ``rstviewer`` directive to show a document beside its source. After inserting the converted fragment, call ``renderRstViewers()`` on its parent. The viewer can display rendered HTML or HTML code. For formulas outside viewers, call ``renderRestructuredTextMath(root)`` after inserting the HTML.
 
@@ -284,40 +293,33 @@ Use the ``rstviewer`` directive to show a document beside its source. After inse
 
    **Display source and rendered HTML**
 
-.. details::
+.. tp-code-editor::
+   :class: tp-dark
+   :id: rstviewer-source
+   :readonly:
+   :line-numbers:
+   :word-wrap:
+   :language: html
+   :filename: rstviewer.html
+   :src: usage/rstviewer.html
 
-   .. summary::
+.. tp-code-comment::
+   :for: rstviewer-source
 
-      View the complete HTML source
+   1. Initialize the viewer after its controls have been inserted into the page.
 
-   .. tp-code-editor::
-      :class: tp-dark
-      :id: rstviewer-source
-      :readonly:
-      :line-numbers:
-      :word-wrap:
-      :language: html
-      :filename: rstviewer.html
-      :src: usage/rstviewer.html
+.. a::
+   :href: docs/usage/rstviewer.html.txt
+   :download: rstviewer.html
 
-   .. tp-code-comment::
-      :for: rstviewer-source
+   Download rstviewer.html
 
-      1. Initialize the viewer after its controls have been inserted into the page.
-
-   `Download rstviewer.html <docs/usage/rstviewer.html.txt>`_
-
-.. details::
-
-   .. summary::
-
-      Run the example
-
-   .. iframe::
-      :title: Display source and rendered HTML
-      :src: usage/rstviewer.html
-      :loading: lazy
-      :style: display:block;width:100%;height:26rem;border:0
+.. iframe::
+   :title: Display source and rendered HTML
+   :src: usage/rstviewer.html
+   :loading: lazy
+   :class: usage-auto-height
+   :style: display:block;width:100%;height:12rem;border:0
 
 List of examples
 ----------------

@@ -1,27 +1,30 @@
 .. role:: raw-html(raw)
   :format: html
 
-.. tp-stack:: 
+.. tp-stack::
   :style: gap:2em;
 
-  .. h2:: 
-    :style: "text-align:center;"
+  .. h2::
+    :class: unnumbered
+    :style: text-align:center;
 
     Welcome to **tp-restructuredtext** documentation
 
-  .. tp-callout:: 
-    :variant: brand 
+  .. tp-callout::
+    :variant: brand
     :style: font-size:1.2em;
 
-    .. tp-center:: 
+    .. tp-center::
       :intrinsic:
       :center-text:
-      
-      .. class:: marge-custom
+
+      .. attributes::
+         :style: margin-bottom:1rem;
 
       **tp-restructuredtext** is an adaptation of `docutils <https://docutils.sourceforge.io/>`_ under `pyodide <https://pyodide.org/>`_ to make it easy to use **tp-components**.
 
-      .. class:: marge-custom
+      .. attributes::
+         :style: margin-bottom:1rem;
 
       tp-restructuredtext and tp-components are parts of the :raw-html:`<tp-icon name="logo-tp" size=2em></tp-icon>` web ecosystem, a collection of web tools designed for creating **interactive technical documents for educational purposes**.
 
@@ -41,7 +44,7 @@
           .. tp-center::
             :intrinsic:
             :center-text:
-            
+
             :raw-html:`<tp-button size=xxl variant=brand href="https://tp-web-lab.github.io/tp-examples/">Browse the examples</tp-button>`
 
     .. tp-card::
@@ -56,7 +59,7 @@
           .. tp-center::
             :intrinsic:
             :center-text:
-            
+
             :raw-html:`<tp-button size=xxl variant=brand href="usage.rst">Read the doc</tp-button>`
 
     .. tp-card::
@@ -71,6 +74,6 @@
           .. tp-center::
             :intrinsic:
             :center-text:
-            
+
             :raw-html:`<tp-button size=xxl variant=brand href="./api/index.html">Explore the API</tp-button>`
 

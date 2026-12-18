@@ -1,5 +1,10 @@
 """Adapt the public-domain Docutils roles reference with executable RST samples."""
 from pathlib import Path
+if __name__ == '__main__':
+    from rst_guide import build_base
+    build_base(Path(__file__).resolve().parents[1] / 'packages/restructuredtext/public/docs')
+    raise SystemExit
+
 from rst_guide import guide_page
 from urllib.parse import urljoin
 import json
@@ -114,7 +119,7 @@ This uses the changed default role: `important text`.
 The native default is restored: `A Book`.
 ''','Custom roles and the default role')
 source+='\nFor further details, see the `complete Docutils role reference <https://docutils.sourceforge.io/docs/ref/rst/roles.html>`_ and the `role directive <https://docutils.sourceforge.io/docs/ref/rst/directives.html#role>`_.\n'
-(DOCS/'roles.rst').write_text(guide_page(source, 'roles'))
+chapter = guide_page(source, 'roles')
 for index, entry in enumerate(ordered+[manifest[-1]], 1):
     entry['number'] = index
 (EXAMPLES/'manifest.json').write_text(json.dumps(ordered+[manifest[-1]],indent=2)+'\n')

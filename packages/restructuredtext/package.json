@@ -8,6 +8,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "highlight.js": "11.11.1",
     "@tp/tp-restructuredtext": "link:../../../tp-restructuredtext",
     "@tp/tp-components": "link:../../../tp-components"
   }

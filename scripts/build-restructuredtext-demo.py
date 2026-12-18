@@ -1,5 +1,10 @@
 """Generate the RST Base guide from the preserved public-domain Docutils demo."""
 from pathlib import Path
+if __name__ == '__main__':
+    from rst_guide import build_base
+    build_base(Path(__file__).resolve().parents[1] / 'packages/restructuredtext/public/docs')
+    raise SystemExit
+
 from rst_guide import guide_page
 import hashlib
 import json
@@ -179,6 +184,6 @@ An ambiguous reference: `Duplicate Target Names`_.
 |*** Expect a diagnostic for this undefined substitution too. ***|
 ''', 'This example intentionally contains six errors inherited from the demonstration. Docutils reports missing substitutions, notes, citations and targets, including an ambiguous duplicate heading. These messages are the expected result, not failures of the other examples. Duplicate headings may also produce informational diagnostics depending on the Docutils settings.', True)
 page.append('For the complete language description, see the `reStructuredText reference <https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html>`_ and `directive reference <https://docutils.sourceforge.io/docs/ref/rst/directives.html>`_. Continue with `Extensions <extensions.rst>`_ for TP components and HTML elements.\n')
-(DOCS / 'base.rst').write_text(guide_page(''.join(page), 'base'))
+chapter = guide_page(''.join(page), 'base')
 (EXAMPLES / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
 print(f'Generated {len(manifest)} RST examples; source SHA-256 {hashlib.sha256(SOURCE.read_bytes()).hexdigest()}')

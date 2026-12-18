@@ -34,6 +34,8 @@ prefix = f'/tp-docs/{package}/'
 required = ['index.html', f'docs/sidebar.{ext}', 'api/index.html', 'api/modules.html',
             '@tp/tp-components/tp-loader.js', f'@tp/tp-components/components/{package}-multi-pages/{package}-multi-pages.js']
 if rst:
+    if not any("class Lorem(Directive)" in f.read_text() for f in (site / "@tp/tp-components/chunks").glob("restructuredtext*.js")):
+        sys.exit("The component runtime is missing the lorem directive")
     required += ['api/classes/TpRestructuredTextParser.html', 'usage/library.js', 'usage/list.rst']
 else:
     required += ['api/classes/TpAdocViewer.html', 'src/api-adocviewer.js', 'docs/usage-examples/list.adoc']

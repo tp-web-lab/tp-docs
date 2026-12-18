@@ -65,6 +65,9 @@ importers:
 
   packages/restructuredtext:
     dependencies:
+      highlight.js:
+        specifier: 11.11.1
+        version: 11.11.1
       '@tp/tp-restructuredtext':
         specifier: link:../../../tp-restructuredtext
         version: link:../../../tp-restructuredtext
