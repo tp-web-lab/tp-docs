@@ -20,10 +20,11 @@ const config = docsConfig('restructuredtext', {
 });
 const demos = readdirSync(new URL('./usage/', import.meta.url)).filter(file => file.endsWith('.html'));
 export default env => mergeConfig(config(env), {
+  // Resolve the examples locally until the package is published on the CDN.
   resolve: {
     alias: {
       'https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/common.js/+esm': 'highlight.js/lib/common',
-      'https://tp-web-lab.github.io/tp-docs/restructuredtext/usage/library.js': '@tp/tp-restructuredtext',
+      'https://cdn.jsdelivr.net/npm/@tp/tp-restructuredtext@1.0.0/+esm': '@tp/tp-restructuredtext',
     },
   },
   build: {
